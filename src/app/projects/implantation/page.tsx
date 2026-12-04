@@ -1,0 +1,13 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, Expand } from "lucide-react";
+const floors=[
+ {title:"Subsolo",src:"/tag-aclimacao/implantacao-subsolo.jpg"},
+ {title:"Térreo",src:"/tag-aclimacao/implantacao-terreo.jpg"},
+ {title:"1º pavimento",src:"/tag-aclimacao/implantacao-1-pavimento.jpg"},
+ {title:"2º pavimento",src:"/tag-aclimacao/implantacao-2-pavimento.jpg"},
+ {title:"3º pavimento",src:"/tag-aclimacao/implantacao-3-pavimento.jpg"},
+ {title:"4º ao 9º pavimento",src:"/tag-aclimacao/implantacao-4-ao-9-pavimento.jpg"},
+];
+export default function ImplantationPage(){const [index,setIndex]=useState(0),[expanded,setExpanded]=useState(false),floor=floors[index];return <main className="catalog-page"><header className="topline"><a href="/projects/tag-aclimacao" className="back-catalog"><ArrowLeft size={14}/> TAG Aclimação</a><div className="project-top-title"><b>IMPLANTAÇÃO</b><small>PLANTAS POR PAVIMENTO</small></div></header><div className="project-subpage"><div className="page-kicker">TAG ACLIMAÇÃO · MATERIAL DO PROJETO</div><div className="page-heading-row"><div><h1>Implantação por pavimento</h1><p>Selecione um pavimento para consultar a planta correspondente.</p></div></div><div className="gallery-category-bar">{floors.map((item,i)=><button key={item.title} onClick={()=>setIndex(i)} className={index===i?"active":""}>{item.title}</button>)}</div><section className="implantation-document"><div className="implantation-document-head"><div><span className="page-kicker">PLANTA DE IMPLANTAÇÃO</span><h2>{floor.title}</h2></div><div className="implantation-actions"><button onClick={()=>setIndex((index+floors.length-1)%floors.length)} aria-label="Pavimento anterior"><ChevronLeft/></button><button onClick={()=>setIndex((index+1)%floors.length)} aria-label="Próximo pavimento"><ChevronRight/></button><button onClick={()=>setExpanded(true)}><Expand size={15}/> Ampliar</button><a href={floor.src} download><Download size={15}/> Baixar</a></div></div><button className="implantation-image-frame" onClick={()=>setExpanded(true)}><img src={floor.src} alt={"Implantação do "+floor.title}/></button></section></div>{expanded&&<div className="lightbox" role="dialog" aria-modal="true"><button className="lightbox-close" onClick={()=>setExpanded(false)}>×</button><button className="lightbox-arrow left" onClick={()=>setIndex((index+floors.length-1)%floors.length)}><ChevronLeft/></button><figure><img src={floor.src} alt={floor.title}/><figcaption>{floor.title}<a href={floor.src} download><Download size={15}/> Baixar</a></figcaption></figure><button className="lightbox-arrow right" onClick={()=>setIndex((index+1)%floors.length)}><ChevronRight/></button></div>}</main>}
