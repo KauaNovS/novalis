@@ -1,250 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Building2,
-  Key,
-  CheckCircle2,
-  CircleDollarSign,
-  Users,
-  Briefcase,
-  TrendingUp,
-  Activity,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Building2, Grid2X2, Images, FileText, MapPin, CalendarDays, CircleHelp, ChartNoAxesColumn, Layers3 } from "lucide-react";
 
-interface UnitsByStatus {
-  status: string;
-  _count: number;
-}
-
-interface DashboardData {
-  totalProjects: number;
-  totalUnits: number;
-  availableUnits: number;
-  soldUnits: number;
-  totalClients: number;
-  totalDeals: number;
-  totalPipelineValue: number;
-  unitsByStatus: UnitsByStatus[];
-  recentProjects?: Array<{ id: string; name: string }>;
-  recentClients?: Array<{ id: string; name: string }>;
-  recentDeals?: Array<{ id: string; title: string; client?: { name: string } }>;
-}
-
-const statusLabels: Record<string, string> = {
-  AVAILABLE: "Disponíveis",
-  RESERVED: "Reservadas",
-  SOLD: "Vendidas",
-  BLOCKED: "Bloqueadas",
-  UNAVAILABLE: "Indisponíveis",
-};
-
-const statusBarColors: Record<string, string> = {
-  AVAILABLE: "bg-emerald-500/80",
-  RESERVED: "bg-amber-500/80",
-  SOLD: "bg-rose-500/80",
-  BLOCKED: "bg-violet-500/80",
-  UNAVAILABLE: "bg-gray-500/80",
-};
+const facts = [
+  {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
+  {label:"Unidades com preço na tabela", value:"145", detail:"127 linhas · referência Nov/2026", icon:ChartNoAxesColumn},
+  {label:"Unidades sem preço informado", value:"24", detail:"R2V não consta na tabela recebida", icon:CircleHelp},
+  {label:"Disponibilidade", value:"A confirmar", detail:"Aguardando espelho atualizado", icon:Layers3},
+];
 
 export default function DashboardPage() {
-  const [data, setData] = useState<DashboardData | null>(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    fetch("/api/dashboard")
-      .then((res) => res.json())
-      .then((json) => {
-        if (json.error) setError(json.error);
-        else setData(json);
-      })
-      .catch(() => setError("Erro ao carregar dados"));
-  }, []);
-
-  if (error) {
-    return (
-      <main className="min-h-screen bg-[#0f0f0f] p-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-8 text-center">
-            <p className="text-rose-400">{error}</p>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  if (!data) {
-    return (
-      <main className="min-h-screen bg-[#0f0f0f] p-8">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-6 animate-pulse">
-              <div className="h-3 bg-[#2a2a2a] rounded w-24 mb-3"></div>
-              <div className="h-7 bg-[#2a2a2a] rounded w-16"></div>
-            </div>
-          ))}
-        </div>
-      </main>
-    );
-  }
-
-  const metrics = [
-    { label: "Projetos", value: data.totalProjects, icon: Building2 },
-    { label: "Unidades", value: data.totalUnits, icon: Key },
-    { label: "Disponíveis", value: data.availableUnits, icon: CheckCircle2 },
-    { label: "Vendidas", value: data.soldUnits, icon: Briefcase },
-    { label: "Clientes", value: data.totalClients, icon: Users },
-    { label: "Negócios", value: data.totalDeals, icon: Activity },
-  ];
-
-  const totalUnits = data.unitsByStatus.reduce((acc, item) => acc + item._count, 0);
-
-  return (
-    <main className="min-h-screen bg-[#0f0f0f] p-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Cabeçalho */}
-        <div className="mb-8">
-          <h1 className="text-2xl font-medium text-white">Dashboard</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Visão geral da sua carteira imobiliária.
-          </p>
-        </div>
-
-        {/* Métricas */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
-          {metrics.map((metric) => {
-            const Icon = metric.icon;
-            return (
-              <div
-                key={metric.label}
-                className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-4 hover:border-gray-600 transition-colors"
-              >
-                <div className="flex items-center gap-2 mb-3">
-                  <Icon size={14} strokeWidth={1.5} className="text-gray-500" />
-                  <span className="text-xs text-gray-500">{metric.label}</span>
-                </div>
-                <p className="text-2xl font-semibold text-gray-200">
-                  {metric.value.toLocaleString("pt-BR")}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Funil e Status */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-          {/* Valor no funil */}
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <CircleDollarSign size={16} strokeWidth={1.5} className="text-gray-500" />
-              <h2 className="text-sm font-medium text-gray-300">Valor no Funil</h2>
-            </div>
-            <p className="text-3xl font-semibold text-emerald-400">
-              R$ {data.totalPipelineValue.toLocaleString("pt-BR")}
-            </p>
-            <p className="text-xs text-gray-600 mt-2">Negócios não perdidos</p>
-          </div>
-
-          {/* Unidades por status */}
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-6">
-            <div className="flex items-center gap-2 mb-4">
-              <TrendingUp size={16} strokeWidth={1.5} className="text-gray-500" />
-              <h2 className="text-sm font-medium text-gray-300">Unidades por Status</h2>
-            </div>
-            <div className="space-y-3">
-              {data.unitsByStatus.length === 0 ? (
-                <p className="text-xs text-gray-600">Nenhuma unidade cadastrada.</p>
-              ) : (
-                data.unitsByStatus.map((item) => {
-                  const percentage = totalUnits > 0 ? (item._count / totalUnits) * 100 : 0;
-                  return (
-                    <div key={item.status}>
-                      <div className="flex justify-between text-xs mb-1">
-                        <span className="text-gray-500">
-                          {statusLabels[item.status] || item.status}
-                        </span>
-                        <span className="text-gray-400">
-                          {item._count} · {percentage.toFixed(0)}%
-                        </span>
-                      </div>
-                      <div className="h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${statusBarColors[item.status] || "bg-gray-500"}`}
-                          style={{ width: `${percentage}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Atividades recentes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5">
-            <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
-              Últimos Projetos
-            </h3>
-            <div className="space-y-2">
-              {data.recentProjects?.length === 0 && <p className="text-xs text-gray-600">Nenhum projeto.</p>}
-              {data.recentProjects?.map((project) => (
-                <Link
-                  key={project.id}
-                  href={`/projects/${project.id}`}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#2a2a2a] transition-colors"
-                >
-                  <Building2 size={14} strokeWidth={1.5} className="text-gray-500 shrink-0" />
-                  <span className="text-sm text-gray-300 truncate">{project.name}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5">
-            <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
-              Últimos Clientes
-            </h3>
-            <div className="space-y-2">
-              {data.recentClients?.length === 0 && <p className="text-xs text-gray-600">Nenhum cliente.</p>}
-              {data.recentClients?.map((client) => (
-                <Link
-                  key={client.id}
-                  href={`/clients/${client.id}`}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#2a2a2a] transition-colors"
-                >
-                  <Users size={14} strokeWidth={1.5} className="text-gray-500 shrink-0" />
-                  <span className="text-sm text-gray-300 truncate">{client.name}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-2xl p-5">
-            <h3 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">
-              Últimos Negócios
-            </h3>
-            <div className="space-y-2">
-              {data.recentDeals?.length === 0 && <p className="text-xs text-gray-600">Nenhum negócio.</p>}
-              {data.recentDeals?.map((deal) => (
-                <Link
-                  key={deal.id}
-                  href={`/crm/${deal.id}`}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-[#2a2a2a] transition-colors"
-                >
-                  <Briefcase size={14} strokeWidth={1.5} className="text-gray-500 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm text-gray-300 truncate">{deal.title}</p>
-                    {deal.client && <p className="text-xs text-gray-600 truncate">{deal.client.name}</p>}
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
+  const [period, setPeriod] = useState("Atual");
+  return <main className="catalog-page">
+    <header className="topline"><div className="breadcrumb"><span>NOVALIS Imóveis</span><b>/</b><strong>Painel do empreendimento</strong></div><span className="environment-pill"><i/> Dados documentais</span></header>
+    <div className="catalog-content dashboard-content">
+      <div className="page-kicker">PAINEL DO EMPREENDIMENTO · ACLIMAÇÃO</div>
+      <div className="page-heading-row"><div><h1>TAG Aclimação</h1><p>Visão comercial e técnica baseada nos documentos do empreendimento.</p></div><div className="period-switch">{["Atual","Nov/2026"].map(v=><button key={v} onClick={()=>setPeriod(v)} className={period===v?"active":""}>{v}</button>)}</div></div>
+      <section className="project-hero">
+        <div className="hero-copy"><span className="live-badge"><i/> EMPREENDIMENTO PILOTO</span><h2>Uma leitura clara<br/>do TAG Aclimação.</h2><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="hero-companies"><span>INCORPORAÇÃO</span><b>Five Engenharia</b><b>Migras</b></div></div>
+        <div className="hero-visual"><div className="building-silhouette"><div/><div/><div/><div/><div/><div/><div/><div/><div/></div><span>TAG ACLIMAÇÃO</span></div>
+      </section>
+      <section className="metric-row dashboard-metrics" aria-label="Indicadores do TAG">{facts.map(({label,value,detail,icon:Icon})=><article key={label} className="metric-card interactive-metric"><div className="metric-top"><span>{label}</span><i><Icon size={16}/></i></div><strong>{value}</strong><small>{detail}</small></article>)}</section>
+      <div className="dashboard-columns">
+        <section className="panel-card inventory-panel"><div className="panel-heading"><div><span className="page-kicker">COMPOSIÇÃO DO PROJETO</span><h2>Unidades por enquadramento</h2></div><span className="document-tag"><FileText size={13}/> Memorial descritivo</span></div>
+          <div className="inventory-total"><strong>169</strong><span>unidades residenciais</span></div>
+          <div className="bar-group"><div><span><i className="his"/>HIS-2</span><b>128 <small>75,7%</small></b></div><div className="track"><i style={{width:"75.7%"}}/></div></div>
+          <div className="bar-group"><div><span><i className="r2v"/>R2V</span><b>24 <small>14,2%</small></b></div><div className="track"><i style={{width:"14.2%"}}/></div></div>
+          <div className="bar-group"><div><span><i className="nr"/>NR1-12</span><b>17 <small>10,1%</small></b></div><div className="track"><i style={{width:"10.1%"}}/></div></div>
+          <p className="source-caption">Classificação conforme memorial. O rótulo “NR” da tabela de preços permanece pendente de conciliação com “NR1-12”.</p>
+        </section>
+        <section className="panel-card price-panel"><div className="panel-heading"><div><span className="page-kicker">REFERÊNCIA COMERCIAL</span><h2>Tabela de preços</h2></div><CalendarDays size={17}/></div>
+          <p className="price-date">{period === "Atual" ? "Última referência documental" : "Novembro · 2026"}</p><strong className="price-range">R$ 290 mil <span>—</span> R$ 650 mil</strong><p className="source-caption">Faixa observada nas linhas recebidas em novembro/2026. Preço de tabela não representa valor vendido nem disponibilidade atual.</p>
+          <Link href="/units" className="text-link">Consultar valores por andar <ArrowUpRight size={15}/></Link>
+        </section>
       </div>
-    </main>
-  );
+      <section className="quick-links"><Link href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Matriz interativa por andar e final</small></div><ArrowUpRight size={16}/></Link><Link href="/projects"><span><Building2/></span><div><b>Ficha do empreendimento</b><small>Características, plantas e implantação</small></div><ArrowUpRight size={16}/></Link><Link href="/documents"><span><Images/></span><div><b>Galeria e materiais</b><small>Imagens, plantas e documentos</small></div><ArrowUpRight size={16}/></Link></section>
+      <div className="dashboard-foot"><CircleHelp size={15}/> Não há espelho oficial de disponibilidade carregado. As unidades não são marcadas como disponíveis, reservadas ou vendidas até a atualização dessa fonte.</div>
+    </div>
+  </main>;
 }
