@@ -7,7 +7,7 @@ type Media={title:string;src:string;category:string;page?:number};
 const categoryByPage:Record<number,string>={
  1:"Projeto",2:"Projeto",3:"Projeto",4:"Projeto",5:"Projeto",6:"Projeto",7:"Projeto",8:"Áreas comuns",9:"Projeto",
  10:"Áreas comuns",11:"Áreas comuns",12:"Áreas comuns",13:"Áreas comuns",14:"Áreas comuns",15:"Áreas comuns",16:"Áreas comuns",17:"Áreas comuns",18:"Áreas comuns",19:"Áreas comuns",20:"Áreas comuns",21:"Áreas comuns",22:"Áreas comuns",23:"Áreas comuns",
- 24:"Implantação",25:"Implantação",26:"Unidades",27:"Unidades",28:"Plantas",29:"Plantas",30:"Plantas",31:"Plantas",32:"Plantas",33:"Plantas",34:"Plantas",35:"Plantas",36:"Implantação",37:"Projeto",38:"Projeto"
+ 24:"Implantação",25:"Implantação",26:"Unidades",27:"Unidades",28:"Unidades",29:"Unidades",30:"Unidades",31:"Unidades",32:"Unidades",33:"Unidades",34:"Unidades",35:"Unidades",36:"Implantação",37:"Projeto",38:"Projeto"
 };
 const titles:Record<number,string>={
  1:"Capa do book",2:"Conceito TAG",3:"Estilo de vida",4:"O bairro da Aclimação",5:"Ficha técnica",6:"Perspectiva da fachada",7:"Acesso do empreendimento",8:"Lobby",
@@ -26,7 +26,6 @@ const implantPages:Media[]=[
 const plantVariants:Media[]=[
  {title:"Unidade · 1 dormitório padrão",src:"/tag-aclimacao/planta-1-dorm.jpg",category:"Plantas"},
  {title:"Unidade · 1 dormitório integrado ao living",src:"/tag-aclimacao/planta-1-dorm-decorada.jpg",category:"Plantas"},
- {title:"Unidade · 2 dormitórios",src:"/tag-aclimacao/planta-2-dorm.jpg",category:"Plantas"},
 ];
 const allMedia=[...bookPages,...implantPages];
 const categories=["Todas","Projeto","Áreas comuns","Unidades","Plantas","Implantação"];
