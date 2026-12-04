@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowRight, Building2, FileText, Grid2X2, Image as ImageIcon
 const links=[
  {title:"Painel do empreendimento",description:"Indicadores, estoque, enquadramentos e valores do TAG.",href:"/projects/dashboard",icon:Grid2X2,tone:"blue"},
  {title:"Espelho de unidades",description:"Consulte os finais por pavimento no formato do documento.",href:"/units",icon:Building2,tone:"violet"},
- {title:"Tabela de preços",description:"Valores de referência organizados por andar.",href:"/units",icon:Table2,tone:"green"},
+ {title:"Tabela de preços",description:"Valores de referência organizados por andar.",href:"/projects/prices",icon:Table2,tone:"green"},
  {title:"Galeria do projeto",description:"Áreas comuns, interiores, unidades e plantas.",href:"/projects/gallery",icon:ImageIcon,tone:"sand"},
- {title:"Implantação por andar",description:"Visualize as plantas de implantação do subsolo ao 9º.",href:"/projects/implantation",icon:Layers3,tone:"blue"},
+ {title:"Implantação por andar",description:"Visualize as plantas de implantação do subsolo ao 9º.",href:"/projects/implantation",icon:Layers3,tone:"blue"},\n {title:"Maquete 3D interativa",description:"Explore unidades, enquadramentos, terreno e insolação.",href:"/projects/model-3d",icon:Building2,tone:"violet"},
  {title:"Ficha técnica e materiais",description:"Características do projeto e documentos para consulta.",href:"/documents",icon:FileText,tone:"green"},
 ];
 export default function TagProjectPage(){return <main className="catalog-page">
