@@ -125,7 +125,7 @@ export default function DashboardPage() {
           <span className="portfolio-kpi-icon blue"><Grid2X2 size={18} /></span><span className="portfolio-kpi-label">Unidades no memorial</span><strong>169</strong><small>1 torre · 11 pavimentos</small><ArrowUpRight size={15} />
         </button>
         <button type="button" className="portfolio-kpi" onClick={() => { setFrame("Todas"); setFloor("Todos"); setSelectedUnit(null); }} aria-label="Mostrar unidades cobertas pela tabela de preços">
-          <span className="portfolio-kpi-icon green"><FileText size={18} /></span><span className="portfolio-kpi-label">Unidades comerciais</span><strong>145</strong><small>127 linhas na tabela · Nov/2026</small><ArrowUpRight size={15} />
+          <span className="portfolio-kpi-icon green"><FileText size={18} /></span><span className="portfolio-kpi-label">Unidades disponíveis</span><strong>145</strong><small>127 linhas na tabela · Nov/2026</small><ArrowUpRight size={15} />
         </button>
         <button type="button" className="portfolio-kpi" onClick={() => chooseFrame("R2V")} aria-label="Mostrar unidades sem preço na tabela">
           <span className="portfolio-kpi-icon violet"><HelpCircle size={18} /></span><span className="portfolio-kpi-label">Permuta</span><strong>24</strong><small>R2V · fora do estoque comercial</small><ArrowUpRight size={15} />
@@ -160,7 +160,7 @@ export default function DashboardPage() {
         <section className="portfolio-card portfolio-mix-card">
           <header className="portfolio-card-heading"><div><span className="page-kicker">COMPOSIÇÃO DO PROJETO</span><h2>Unidades por enquadramento</h2><p>Selecione um segmento para filtrar a tabela abaixo.</p></div><span className="portfolio-source-chip"><FileText size={12} /> Memorial</span></header>
           <MixChart selected={frame} onSelect={chooseFrame} />
-          <div className="portfolio-card-note">O espelho registra 145 unidades comerciais (127 HIS, 6 NR tipo e 12 NR garden) e 24 R2V em permuta. O memorial apresenta 128 HIS-2 e 17 NR1-12; os números permanecem atribuídos a cada fonte oficial.</div>
+          <div className="portfolio-card-note">O espelho registra 145 unidades disponíveis (127 HIS, 6 NR tipo e 12 NR garden) e 24 R2V em permuta. O memorial apresenta 128 HIS-2 e 17 NR1-12; os números permanecem atribuídos a cada fonte oficial.</div>
         </section>
 
         <section className="portfolio-card portfolio-floor-card">
@@ -214,7 +214,7 @@ export default function DashboardPage() {
         <div className="portfolio-table-footnote"><span><FileText size={13} /> Fonte: Tabela TAG Aclimação · novembro/2026.</span><span>Andar inferido pelo identificador. Estoque não é inferido a partir da tabela.</span></div>
       </section>
 
-      <footer className="portfolio-footer"><span><Check size={13} /> Empreendimento verificado com os materiais oficiais fornecidos.</span><span>Última tabela analisada: {priceData.tableDate} · Espelho com 145 comerciais e 24 permutas</span></footer>
+      <footer className="portfolio-footer"><span><Check size={13} /> Empreendimento verificado com os materiais oficiais fornecidos.</span><span>Última tabela analisada: {priceData.tableDate} · Espelho com 145 disponíveis e 24 permutas</span></footer>
     </div>
   </main>;
 }
