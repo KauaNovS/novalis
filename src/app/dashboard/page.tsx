@@ -6,7 +6,7 @@ import { ArrowUpRight, Building2, Grid2X2, Images, FileText, MapPin, CalendarDay
 
 const facts = [
   {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
-  {label:"Unidades com preço na tabela", value:"145", detail:"127 linhas · referência Nov/2026", icon:ChartNoAxesColumn},
+  {label:"Unidades com preço na tabela", value:"145", detail:"127 linhas · referência Nov/2026", icon:BarChart3},
   {label:"Unidades sem preço informado", value:"24", detail:"R2V não consta na tabela recebida", icon:CircleHelp},
   {label:"Disponibilidade", value:"A confirmar", detail:"Aguardando espelho atualizado", icon:Layers3},
 ];
