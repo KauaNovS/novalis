@@ -9,9 +9,9 @@ type PriceRow = (typeof priceData.rows)[number];
 type UnitItem = { id: number; code: string; floor: string; row: PriceRow };
 type FrameKey = "Todas" | "HIS-2" | "R2V" | "NR1-12";
 const officialMix: { key: Exclude<FrameKey, "Todas">; label: string; value: number; color: string; sourceLabel: string }[] = [
-  { key: "HIS-2", label: "HIS-2", value: 128, color: "#91c86b", sourceLabel: "HIS-2" },
-  { key: "R2V", label: "R2V", value: 24, color: "#9c81df", sourceLabel: "R2V" },
-  { key: "NR1-12", label: "NR1-12", value: 17, color: "#f2af68", sourceLabel: "NR na tabela" },
+  { key: "HIS-2", label: "HIS-2 · comercial", value: 127, color: "#91c86b", sourceLabel: "HIS-2" },
+  { key: "R2V", label: "R2V · permuta", value: 24, color: "#9c81df", sourceLabel: "R2V" },
+  { key: "NR1-12", label: "NR tipo + garden", value: 18, color: "#f2af68", sourceLabel: "NR na tabela" },
 ];
 const projectTotal = 169;
 const listedTotal = priceData.unitIdsCovered;
@@ -22,7 +22,7 @@ const priceUnits: UnitItem[] = priceData.rows.flatMap((row) => row.unitIds.map((
   row,
 })));
 const floorSort = (floor: string) => floor === "Subsolo" ? -2 : floor === "Térreo" ? -1 : parseInt(floor, 10) || 0;
-const floorOptions = [...new Set(priceUnits.map((unit) => unit.floor))].sort((a, b) => floorSort(a) - floorSort(b));
+const floorOptions = [...new Set(priceUnits.map((unit) => unit.floor))].sort((a, b) => floorSort(b) - floorSort(a));
 const fullPriceValue = priceUnits.reduce((sum, unit) => sum + unit.row.payments.price, 0);
 const averagePrice = Math.round(fullPriceValue / priceUnits.length);
 const money = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
@@ -125,13 +125,13 @@ export default function DashboardPage() {
           <span className="portfolio-kpi-icon blue"><Grid2X2 size={18} /></span><span className="portfolio-kpi-label">Unidades no memorial</span><strong>169</strong><small>1 torre · 11 pavimentos</small><ArrowUpRight size={15} />
         </button>
         <button type="button" className="portfolio-kpi" onClick={() => { setFrame("Todas"); setFloor("Todos"); setSelectedUnit(null); }} aria-label="Mostrar unidades cobertas pela tabela de preços">
-          <span className="portfolio-kpi-icon green"><FileText size={18} /></span><span className="portfolio-kpi-label">Com preço na tabela</span><strong>145</strong><small>127 linhas comerciais · Nov/2026</small><ArrowUpRight size={15} />
+          <span className="portfolio-kpi-icon green"><FileText size={18} /></span><span className="portfolio-kpi-label">Unidades comerciais</span><strong>145</strong><small>127 linhas na tabela · Nov/2026</small><ArrowUpRight size={15} />
         </button>
         <button type="button" className="portfolio-kpi" onClick={() => chooseFrame("R2V")} aria-label="Mostrar unidades sem preço na tabela">
-          <span className="portfolio-kpi-icon violet"><HelpCircle size={18} /></span><span className="portfolio-kpi-label">Sem preço na tabela</span><strong>24</strong><small>Enquadramento R2V · memorial</small><ArrowUpRight size={15} />
+          <span className="portfolio-kpi-icon violet"><HelpCircle size={18} /></span><span className="portfolio-kpi-label">Permuta</span><strong>24</strong><small>R2V · fora do estoque comercial</small><ArrowUpRight size={15} />
         </button>
         <button type="button" className="portfolio-kpi" onClick={() => setSelectedUnit(null)} aria-label="Consultar situação do estoque">
-          <span className="portfolio-kpi-icon amber"><Clock3 size={18} /></span><span className="portfolio-kpi-label">Disponibilidade</span><strong className="portfolio-kpi-status">A confirmar</strong><small>Espelho oficial não carregado</small><ArrowUpRight size={15} />
+          <span className="portfolio-kpi-icon amber"><Clock3 size={18} /></span><span className="portfolio-kpi-label">Disponíveis para comercialização</span><strong className="portfolio-kpi-status">145 unidades</strong><small>24 R2V em permuta, fora do comercial</small><ArrowUpRight size={15} />
         </button>
       </section>
 
@@ -160,7 +160,7 @@ export default function DashboardPage() {
         <section className="portfolio-card portfolio-mix-card">
           <header className="portfolio-card-heading"><div><span className="page-kicker">COMPOSIÇÃO DO PROJETO</span><h2>Unidades por enquadramento</h2><p>Selecione um segmento para filtrar a tabela abaixo.</p></div><span className="portfolio-source-chip"><FileText size={12} /> Memorial</span></header>
           <MixChart selected={frame} onSelect={chooseFrame} />
-          <div className="portfolio-card-note">O memorial registra 169 unidades. A tabela traz 145 identificadores; R2V não consta nela e “NR” ainda depende de conciliação com “NR1-12”.</div>
+          <div className="portfolio-card-note">O espelho registra 145 unidades comerciais (127 HIS, 6 NR tipo e 12 NR garden) e 24 R2V em permuta. O memorial apresenta 128 HIS-2 e 17 NR1-12; os números permanecem atribuídos a cada fonte oficial.</div>
         </section>
 
         <section className="portfolio-card portfolio-floor-card">
@@ -195,7 +195,7 @@ export default function DashboardPage() {
         <section className="portfolio-card portfolio-status-card">
           <header className="portfolio-card-heading"><div><span className="page-kicker">STATUS E ATUALIZAÇÃO</span><h2>Situação do empreendimento</h2><p>Informação comercial e estoque são fontes diferentes.</p></div><Clock3 size={17} /></header>
           <div className="portfolio-status-row"><span className="status-mark launch"><Building2 size={15} /></span><div><b>Lançamento residencial</b><small>Indicado no book comercial oficial</small></div><span className="status-tag">Documental</span></div>
-          <div className="portfolio-status-row"><span className="status-mark pending"><HelpCircle size={15} /></span><div><b>Estoque sem confirmação</b><small>Disponibilidade deve vir do espelho atualizado</small></div><Link href="/units" aria-label="Abrir espelho"><ArrowUpRight size={15} /></Link></div>
+          <div className="portfolio-status-row"><span className="status-mark pending"><HelpCircle size={15} /></span><div><b>145 unidades comerciais</b><small>24 unidades R2V reservadas a permuta</small></div><Link href="/units" aria-label="Abrir espelho"><ArrowUpRight size={15} /></Link></div>
           <div className="portfolio-status-row"><span className="status-mark pending"><CalendarDays size={15} /></span><div><b>Entrega a confirmar</b><small>Consultar o Quadro Resumo do contrato</small></div><Link href="/documents" aria-label="Abrir materiais"><ArrowUpRight size={15} /></Link></div>
         </section>
       </div>
@@ -214,7 +214,7 @@ export default function DashboardPage() {
         <div className="portfolio-table-footnote"><span><FileText size={13} /> Fonte: Tabela TAG Aclimação · novembro/2026.</span><span>Andar inferido pelo identificador. Estoque não é inferido a partir da tabela.</span></div>
       </section>
 
-      <footer className="portfolio-footer"><span><Check size={13} /> Empreendimento verificado com os materiais oficiais fornecidos.</span><span>Última tabela analisada: {priceData.tableDate} · Espelho de disponibilidade pendente</span></footer>
+      <footer className="portfolio-footer"><span><Check size={13} /> Empreendimento verificado com os materiais oficiais fornecidos.</span><span>Última tabela analisada: {priceData.tableDate} · Espelho com 145 comerciais e 24 permutas</span></footer>
     </div>
   </main>;
 }
