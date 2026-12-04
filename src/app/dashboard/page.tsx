@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Building2, Grid2X2, Images, FileText, MapPin, CalendarDays, CircleHelp, ChartNoAxesColumn, Layers3 } from "lucide-react";
+import { ArrowUpRight, Building2, Grid2X2, Images, FileText, MapPin, CalendarDays, CircleHelp, BarChart3, Layers3 } from "lucide-react";
 
 const facts = [
   {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
@@ -20,7 +20,7 @@ export default function DashboardPage() {
       <div className="page-heading-row"><div><h1>TAG Aclimação</h1><p>Visão comercial e técnica baseada nos documentos do empreendimento.</p></div><div className="period-switch">{["Atual","Nov/2026"].map(v=><button key={v} onClick={()=>setPeriod(v)} className={period===v?"active":""}>{v}</button>)}</div></div>
       <section className="project-hero">
         <div className="hero-copy"><span className="live-badge"><i/> EMPREENDIMENTO PILOTO</span><h2>Uma leitura clara<br/>do TAG Aclimação.</h2><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="hero-companies"><span>INCORPORAÇÃO</span><b>Five Engenharia</b><b>Migras</b></div></div>
-        <div className="hero-visual"><img src="/tag-aclimacao/facade.jpg" alt="Imagem oficial do empreendimento TAG Aclimação"/><span>TAG ACLIMAÇÃO</span></div>
+        <div className="hero-visual"><img className="hero-project-image" src="/tag-aclimacao/facade.jpg" alt="Imagem oficial do empreendimento TAG Aclimação"/><span>TAG ACLIMAÇÃO</span></div>
       </section>
       <section className="metric-row dashboard-metrics" aria-label="Indicadores do TAG">{facts.map(({label,value,detail,icon:Icon})=><article key={label} className="metric-card interactive-metric"><div className="metric-top"><span>{label}</span><i><Icon size={16}/></i></div><strong>{value}</strong><small>{detail}</small></article>)}</section>
       <div className="dashboard-columns">
