@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Building2, Grid2X2, Image as Images, FileText, MapPin, CalendarDays, CircleHelp, BarChart3, Layers3 } from "lucide-react";
+import { ArrowUpRight, Building2, Grid2X2, Image as Images, FileText, MapPin, CalendarDays, HelpCircle, BarChart3, Layers3 } from "lucide-react";
 
 const facts = [
   {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
   {label:"Unidades com preço na tabela", value:"145", detail:"127 linhas · referência Nov/2026", icon:BarChart3},
-  {label:"Unidades sem preço informado", value:"24", detail:"R2V não consta na tabela recebida", icon:CircleHelp},
+  {label:"Unidades sem preço informado", value:"24", detail:"R2V não consta na tabela recebida", icon:HelpCircle},
   {label:"Disponibilidade", value:"A confirmar", detail:"Aguardando espelho atualizado", icon:Layers3},
 ];
 
@@ -37,7 +37,7 @@ export default function DashboardPage() {
         </section>
       </div>
       <section className="quick-links"><Link href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Matriz interativa por andar e final</small></div><ArrowUpRight size={16}/></Link><Link href="/projects"><span><Building2/></span><div><b>Ficha do empreendimento</b><small>Características, plantas e implantação</small></div><ArrowUpRight size={16}/></Link><Link href="/documents"><span><Images/></span><div><b>Galeria e materiais</b><small>Imagens, plantas e documentos</small></div><ArrowUpRight size={16}/></Link></section>
-      <div className="dashboard-foot"><CircleHelp size={15}/> Não há espelho oficial de disponibilidade carregado. As unidades não são marcadas como disponíveis, reservadas ou vendidas até a atualização dessa fonte.</div>
+      <div className="dashboard-foot"><HelpCircle size={15}/> Não há espelho oficial de disponibilidade carregado. As unidades não são marcadas como disponíveis, reservadas ou vendidas até a atualização dessa fonte.</div>
     </div>
   </main>;
 }
