@@ -20,7 +20,7 @@ export default function DashboardPage() {
       <div className="page-heading-row"><div><h1>TAG Aclimação</h1><p>Visão comercial e técnica baseada nos documentos do empreendimento.</p></div><div className="period-switch">{["Atual","Nov/2026"].map(v=><button key={v} onClick={()=>setPeriod(v)} className={period===v?"active":""}>{v}</button>)}</div></div>
       <section className="project-hero">
         <div className="hero-copy"><span className="live-badge"><i/> EMPREENDIMENTO PILOTO</span><h2>Uma leitura clara<br/>do TAG Aclimação.</h2><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="hero-companies"><span>INCORPORAÇÃO</span><b>Five Engenharia</b><b>Migras</b></div></div>
-        <div className="hero-visual"><div className="building-silhouette"><div/><div/><div/><div/><div/><div/><div/><div/><div/></div><span>TAG ACLIMAÇÃO</span></div>
+        <div className="hero-visual"><img src="/tag-aclimacao/facade.jpg" alt="Imagem oficial do empreendimento TAG Aclimação"/><span>TAG ACLIMAÇÃO</span></div>
       </section>
       <section className="metric-row dashboard-metrics" aria-label="Indicadores do TAG">{facts.map(({label,value,detail,icon:Icon})=><article key={label} className="metric-card interactive-metric"><div className="metric-top"><span>{label}</span><i><Icon size={16}/></i></div><strong>{value}</strong><small>{detail}</small></article>)}</section>
       <div className="dashboard-columns">
