@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Download, Expand, MapPin, X, ChevronLeft, ChevronRight, Grid2X2, Image as ImageIcon, Layers3, Maximize2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Download, Expand, MapPin, X, ChevronLeft, ChevronRight, Grid2X2, Image as ImageIcon, Layers, Maximize2 } from "lucide-react";
 
 const gallery = [
   {title:"Fachada",src:"/tag-aclimacao/facade.jpg",category:"Projeto"},
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
    <section className="project-cover"><img src="/tag-aclimacao/facade.jpg" alt="Imagem do TAG Aclimação"/><div className="cover-shade"/><div className="cover-content"><span className="cover-eyebrow">EMPREENDIMENTO · ACLIMAÇÃO</span><h1>TAG Aclimação</h1><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="cover-tags"><span>Lançamento residencial</span><span>Five Engenharia + Migras</span></div></div><a href="#galeria" className="cover-expand"><Expand size={15}/> Ver galeria</a></section>
    <section className="project-facts">{[["Unidades","169","Memorial descritivo"],["Enquadramento","128 HIS-2 · 24 R2V · 17 NR1-12","Composição do memorial"],["Tabela de preços","Nov/2026","127 linhas · 145 unidades"],["Disponibilidade","A confirmar","Atualizar pelo espelho oficial"]].map(([label,value,source])=><article key={label}><span>{label}</span><strong>{value}</strong><small>{source}</small></article>)}</section>
    <div className="project-section-heading"><div><span className="page-kicker">MATERIAIS DO EMPREENDIMENTO</span><h2>Explore o TAG</h2><p>Imagens, implantação por pavimento e opções de planta.</p></div></div>
-   <section className="project-shortcuts"><a href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Consultar unidades e referências de preço</small></div><ArrowUpRight size={16}/></a><a href="#implantacao"><span><Layers3/></span><div><b>Implantação por pavimento</b><small>Consulte a posição das unidades em cada andar</small></div><ArrowUpRight size={16}/></a><a href="#galeria"><span><ImageIcon/></span><div><b>Galeria do projeto</b><small>Áreas comuns e perspectivas ilustrativas</small></div><ArrowUpRight size={16}/></a></section>
+   <section className="project-shortcuts"><a href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Consultar unidades e referências de preço</small></div><ArrowUpRight size={16}/></a><a href="#implantacao"><span><Layers/></span><div><b>Implantação por pavimento</b><small>Consulte a posição das unidades em cada andar</small></div><ArrowUpRight size={16}/></a><a href="#galeria"><span><ImageIcon/></span><div><b>Galeria do projeto</b><small>Áreas comuns e perspectivas ilustrativas</small></div><ArrowUpRight size={16}/></a></section>
 
    <section id="galeria" className="project-media-section"><div className="project-section-heading"><div><span className="page-kicker">GALERIA DO EMPREENDIMENTO</span><h2>Imagens do projeto</h2><p>Perspectivas e ambientes conforme o book oficial.</p></div></div>
     <div className="gallery-toolbar"><div>{["Todas","Projeto","Áreas comuns","Interiores"].map(v=><button key={v} className={category===v?"active":""} onClick={()=>setCategory(v)}>{v}</button>)}</div><span>{images.length} imagens</span></div>
