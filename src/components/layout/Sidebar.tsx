@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { LayoutDashboard, Building2, Layers, Grid2X2, FileText, LogOut, Shield, Users } from "lucide-react";
 
 const items = [
-  { href: "/dashboard", label: "Painel TAG", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Painel geral", icon: LayoutDashboard },
   { href: "/developers", label: "Incorporadoras", icon: Building2 },
-  { href: "/projects", label: "Empreendimento", icon: Layers },
+  { href: "/projects", label: "Empreendimentos", icon: Layers },
   { href: "/units", label: "Espelho de unidades", icon: Grid2X2 },
   { href: "/documents", label: "Materiais", icon: FileText },
 ];
@@ -29,7 +29,7 @@ export default function Sidebar() {
   return (
     <aside className="novalis-rail">
       <Link href="/dashboard" className="rail-brand" aria-label="NOVALIS início"><span>✦</span></Link>
-      <div className="rail-caption">TAG ACLIMAÇÃO</div>
+      <div className="rail-caption">PORTFÓLIO GLOBAL</div>
       <nav className="rail-nav" aria-label="Navegação principal">
         {items.map(({href,label,icon:Icon}) => {
           const active = pathname === href || pathname.startsWith(href + "/");
