@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Building2, Grid2X2, Images, FileText, MapPin, CalendarDays, CircleHelp, BarChart3, Layers3 } from "lucide-react";
+import { ArrowUpRight, Building2, Grid2X2, Image as Images, FileText, MapPin, CalendarDays, CircleHelp, BarChart3, Layers3 } from "lucide-react";
 
 const facts = [
   {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
