@@ -41,23 +41,31 @@ export default function TagModel3DPage(){
   // Lote simples com desnível conceitual; não substitui levantamento topográfico.
   poly([project(0,0,.1),project(48,0,.1),project(48,39,.1),project(0,39,.1)],"#b9c99a","#94a57b");
   // Somente a torre e seu embasamento.
+  box(8,7,37,30,-2.8,.1,"#858f98","#7b8791","#9aa4ab");
   box(8,7,37,30,.1,3.25,"#d7d8d4","#b9c0c3","#e8e9e4");
-  const maxByCut=floor==="Todos"?9:floor==="Térreo"?0:Math.min(9,Math.max(1,parseInt(floor,10)||9));
+  const levelOf=(value:string)=>value==="Subsolo"?-1:value==="Térreo"?0:(parseInt(value,10)||0);
+  const maxByCut=floor==="Todos"?9:levelOf(floor);
   const maxLevel=cut?maxByCut:9;
   for(let level=1;level<=maxLevel;level++){
    const base=3.25+(level-1)*3.0;box(8,7,37,30,base,base+2.75,level%2?"#d8dfe3":"#cbd5dc","#aebbc3","#e1e7e7");
   }
-  const roofZ=3.25+9*3;box(8,7,37,30,roofZ,roofZ+2.4,"#bac4c9","#98a6ac","#d7dfdf");poly([project(8,7,roofZ+2.4),project(37,7,roofZ+2.4),project(37,30,roofZ+2.4),project(8,30,roofZ+2.4)],"#d7dfdf","#667281");
+  const roofLevel=cut?Math.max(0,maxLevel):9;
+  const roofZ=3.25+roofLevel*3;box(8,7,37,30,roofZ,roofZ+2.4,"#bac4c9","#98a6ac","#d7dfdf");poly([project(8,7,roofZ+2.4),project(37,7,roofZ+2.4),project(37,30,roofZ+2.4),project(8,30,roofZ+2.4)],"#d7dfdf","#667281");
   targets.current=[];
-  for(let level=1;level<=maxLevel;level++){
-   const row=rows.find(item=>parseInt(item.floor,10)===level);if(!row)continue;
-   const z=3.25+(level-1)*3+0.9;
-   row.units.forEach((unit,index)=>{if(!unit)return;const margin=.55,unitW=(29-2*margin)/row.units.length, x1=8+margin+index*unitW+.04,x2=x1+unitW-.09;
+  for(const row of rows){
+   const level=levelOf(row.floor);
+   if(level>maxLevel)continue;
+   const z=level===-1?-1.82:level===0?1.08:3.25+(level-1)*3+0.9;
+   row.units.forEach((unit,index)=>{if(!unit)return;
+    const margin=.55,unitW=(29-2*margin)/row.units.length,x1=8+margin+index*unitW+.04,x2=x1+unitW-.09;
     const p1=project(x1,6.96,z),p2=project(x2,6.96,z),p3=project(x2,6.96,z+1.25),p4=project(x1,6.96,z+1.25),quad=[p1,p2,p3,p4];
-    poly(quad,colors[unit.category],picked?.floor===level+"º"&&picked.final===index+1?"#fef08a":"#ffffff70");
-    const num=level*100+index+1;targets.current.push({poly:quad,unit:{number:String(num).padStart(4,"0"),floor:level+"º",final:index+1,area:unit.area,category:unit.category}});
+    poly(quad,colors[unit.category],picked?.floor===row.floor&&picked.final===index+1?"#fef08a":"#ffffff70");
+    const number=level===-1?10000+index+1:level===0?index+1:level*100+index+1;
+    const formatted=level===-1?String(number):String(number).padStart(4,"0");
+    targets.current.push({poly:quad,unit:{number:formatted,floor:row.floor,final:index+1,area:unit.area,category:unit.category}});
    });
   }
+
   // Posição solar aproximada calculada por latitude de São Paulo, data sazonal e horário.
   const seasonInfo=seasons.find(item=>item.id===season)||seasons[0],lat=-23.55*Math.PI/180,dec=23.44*Math.sin((2*Math.PI/365)*(284+seasonInfo.day))*Math.PI/180,ha=(hour-12)*15*Math.PI/180;
   const elev=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha));
@@ -74,7 +82,7 @@ export default function TagModel3DPage(){
   <div className="model3d-content">
    <div className="model3d-heading"><div><span className="page-kicker">TAG ACLIMAÇÃO · EXPLORAÇÃO ESPACIAL</span><h1>Maquete 3D interativa</h1><p>Arraste para girar · role para aproximar · selecione uma unidade no modelo.</p></div><div className="model3d-north"><span>NORTE</span><Compass size={46}/><i style={{transform:"rotate("+(-yaw*57.2958)+"deg)"}}>↑</i></div></div>
    <div className="model3d-toolbar"><label>Pavimento<select value={floor} onChange={e=>setFloor(e.target.value)}><option>Todos</option>{rows.map(row=><option key={row.floor}>{row.floor}</option>)}</select></label><label className="model-check"><input type="checkbox" checked={cut} onChange={e=>setCut(e.target.checked)}/> Cortar acima do pavimento</label><button onClick={()=>setTopography(!topography)}>{topography?"Ocultar relevo":"Mostrar relevo"}</button><button onClick={()=>{setYaw(-.55);setPitch(.12);setZoom(1)}}><RotateCcw size={14}/> Recentrar</button><span><button onClick={()=>setZoom(Math.max(.7,zoom-.1))} aria-label="Afastar"><ZoomOut size={15}/></button><button onClick={()=>setZoom(Math.min(1.5,zoom+.1))} aria-label="Aproximar"><ZoomIn size={15}/></button></span></div>
-   <div className="model3d-stage"><canvas ref={canvasRef} aria-label="Maquete 3D do TAG Aclimação. Arraste para girar e clique nas unidades." onWheel={e=>{e.preventDefault();setZoom(Math.max(.7,Math.min(1.5,zoom+(e.deltaY<0?.06:-.06))))}} onPointerDown={e=>{drag.current={active:true,x:e.clientX,y:e.clientY,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!drag.current.active)return;const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.current.moved=true;drag.current.x=e.clientX;drag.current.y=e.clientY;setYaw(v=>v+dx*.008);setPitch(v=>Math.max(-.15,Math.min(.5,v+dy*.002)))}} onPointerUp={e=>{drag.current.active=false;if(drag.current.moved)return;const p=pointLabel(e);const hit=[...targets.current].reverse().find(item=>inside(p,item.poly));if(hit)setPicked(hit.unit)}}/>
+   <div className="model3d-stage"><canvas ref={canvasRef} aria-label="Maquete 3D do TAG Aclimação. Arraste para girar e clique nas unidades." onWheel={e=>{e.preventDefault();setZoom(Math.max(.7,Math.min(1.5,zoom+(e.deltaY<0?.06:-.06))))}} onPointerDown={e=>{drag.current={active:true,x:e.clientX,y:e.clientY,moved:false};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!drag.current.active)return;const dx=e.clientX-drag.current.x,dy=e.clientY-drag.current.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.current.moved=true;drag.current.x=e.clientX;drag.current.y=e.clientY;setYaw(v=>v+dx*.008);setPitch(v=>Math.max(-.15,Math.min(.5,v+dy*.002)))}} onPointerUp={e=>{drag.current.active=false;if(drag.current.moved)return;const p=pointLabel(e);const hit=[...targets.current].reverse().find(item=>inside(p,item.poly));if(hit)setPicked(hit.unit)}} onClick={e=>{if(drag.current.moved)return;const p=pointLabel(e);const hit=[...targets.current].reverse().find(item=>inside(p,item.poly));if(hit)setPicked(hit.unit)}}/>
     <div className="model3d-stage-caption"><b>TAG Aclimação</b><span>Rua Cruz e Souza × Av. Armando Ferentini</span></div>
     {picked&&<div className="model3d-unit-pop"><button onClick={()=>setPicked(null)} aria-label="Fechar">×</button><span>UNIDADE SELECIONADA</span><b>{picked.number} · {picked.floor}</b><p>{picked.area.toLocaleString("pt-BR",{minimumFractionDigits:2})} m² · {names[picked.category]}</p><a href="/units">Abrir espelho de unidades</a></div>}
     <div className="model3d-legend"><span><i style={{background:colors.h}}/>HIS-2</span><span><i style={{background:colors.p}}/>R2V · permuta</span><span><i style={{background:colors.n}}/>NR tipo</span><span><i style={{background:colors.g}}/>NR garden</span></div>
