@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";\nimport type { PointerEvent } from "react";
 import mirrorRows from "@/data/tag-units.json";
 import { ArrowLeft, Compass, RotateCcw, Sun, ZoomIn, ZoomOut } from "lucide-react";
 
@@ -21,7 +21,7 @@ export default function TagModel3DPage(){
   canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));
   const ctx=canvas.getContext("2d");if(!ctx)return;ctx.scale(dpr,dpr);
   const W=rect.width,H=rect.height,s=Math.min(W/84,H/72)*zoom,cx=W*.51,cy=H*.67,cs=Math.cos(yaw),sn=Math.sin(yaw);
-  const project=(x:number,y:number,z:number)=>{const xx=x-24,yy=y-17,rx=xx*cs-yy*sn,ry=xx*sn+yy*cs;return{x:cx+rx*s,y:cy+ry*s*.43-z*s*.88+ry*s*-.1}};
+  const project=(x:number,y:number,z:number)=>{const xx=x-24,yy=y-17,rx=xx*cs-yy*sn,ry=xx*sn+yy*cs;return{x:cx+rx*s,y:cy+ry*s*.43-z*s*.88+ry*s*pitch}};
   const path=(pts:{x:number;y:number}[])=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath()};
   const poly=(pts:{x:number;y:number}[],fill:string,stroke?:string)=>{path(pts);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}};
   const box=(x1:number,y1:number,x2:number,y2:number,z1:number,z2:number,front:string,side:string,top:string)=>{
@@ -67,7 +67,7 @@ export default function TagModel3DPage(){
   const glow=ctx.createRadialGradient(sun.x,sun.y,3,sun.x,sun.y,26);glow.addColorStop(0,"#fff8bd");glow.addColorStop(.35,"#f6bd45");glow.addColorStop(1,"#f6bd4500");ctx.fillStyle=glow;ctx.beginPath();ctx.arc(sun.x,sun.y,26,0,Math.PI*2);ctx.fill();ctx.fillStyle="#f5b83d";ctx.beginPath();ctx.arc(sun.x,sun.y,8,0,Math.PI*2);ctx.fill();ctx.restore();
   const label=project(3,3,2);ctx.fillStyle="#122033";ctx.font="700 11px Arial";ctx.fillText("TAG ACLIMAÇÃO",label.x,label.y);
  },[yaw,pitch,zoom,hour,season,floor,cut,topography,picked]);
- const pointLabel=(event:React.PointerEvent<HTMLCanvasElement>)=>{const rect=event.currentTarget.getBoundingClientRect();return{x:event.clientX-rect.left,y:event.clientY-rect.top}};
+ const pointLabel=(event:PointerEvent<HTMLCanvasElement>)=>{const rect=event.currentTarget.getBoundingClientRect();return{x:event.clientX-rect.left,y:event.clientY-rect.top}};
  return <main className="catalog-page">
   <header className="topline"><a href="/projects/tag-aclimacao" className="back-catalog"><ArrowLeft size={14}/> TAG Aclimação</a><div className="project-top-title"><b>MAQUETE INTERATIVA</b><small>UNIDADES · IMPLANTAÇÃO · INSOLAÇÃO</small></div><span className="environment-pill"><i/> Simulação ilustrativa</span></header>
   <div className="model3d-content">
