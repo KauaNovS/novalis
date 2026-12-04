@@ -33,6 +33,7 @@ export default function DevelopersPage() {
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [requestVersion, setRequestVersion] = useState(0);
 
   useEffect(() => {
     setLoading(true);
@@ -48,7 +49,7 @@ export default function DevelopersPage() {
       })
       .catch((err: Error) => setError(err.message || "Erro ao carregar incorporadoras."))
       .finally(() => setLoading(false));
-  }, [searchQuery]);
+  }, [searchQuery, requestVersion]);
 
   const visibleDevelopers = developers.filter((developer) => {
     if (statusFilter === "active") return developer.active;
@@ -162,7 +163,7 @@ export default function DevelopersPage() {
         ) : error ? (
           <div className="rounded-xl border border-[#f0d9d9] bg-white p-8 text-center">
             <p className="text-sm text-[#a34343]">{error}</p>
-            <button onClick={() => setSearchQuery("")} className="mt-4 text-xs font-medium text-[#315f9e] hover:underline">
+            <button onClick={() => setRequestVersion((version) => version + 1)} className="mt-4 text-xs font-medium text-[#315f9e] hover:underline">
               Limpar busca e tentar novamente
             </button>
           </div>
