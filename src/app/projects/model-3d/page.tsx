@@ -36,8 +36,8 @@ export default function TagModel3DPage(){
   // Duas vias identificadas no material do projeto; nenhuma edificação vizinha desenhada.
   poly([project(-9,-8,0),project(0,-8,0),project(0,39,0),project(-9,39,0)],"#4a515b");
   poly([project(-9,39,0),project(57,39,0),project(57,48,0),project(-9,48,0)],"#4a515b");
-  const roadLabel=(txt:string,x:number,y:number)=>{const q=project(x,y,.08);ctx.save();ctx.translate(q.x,q.y);ctx.fillStyle="#fff";ctx.font="600 12px Arial";ctx.textAlign="center";ctx.fillText(txt,0,0);ctx.restore()};
-  roadLabel("AV. ARMANDO FERENTINI",-4,15);roadLabel("RUA CRUZ E SOUZA",26,44);
+  const roadLabel=(txt:string,x:number,y:number,angle=0,font="600 11px Arial")=>{const q=project(x,y,.08);ctx.save();ctx.translate(q.x,q.y);ctx.rotate(angle);ctx.fillStyle="#fff";ctx.font=font;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(txt,0,0);ctx.restore()};
+  roadLabel("AV. ARMANDO FERENTINI",-4,18,Math.atan2(cs*.43,-sn),"700 9px Arial");roadLabel("RUA CRUZ E SOUZA",26,44,Math.atan2(sn*.43,cs),"700 10px Arial");
   // Lote simples com desnível conceitual; não substitui levantamento topográfico.
   poly([project(0,0,.1),project(48,0,.1),project(48,39,.1),project(0,39,.1)],"#b9c99a","#94a57b");
   // Somente a torre e seu embasamento.
