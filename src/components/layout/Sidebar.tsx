@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Building2, Layers3, Grid2X2, FileText, LogOut, Shield, Users } from "lucide-react";
+import { LayoutDashboard, Building2, Layers, Grid2X2, FileText, LogOut, Shield, Users } from "lucide-react";
 
 const items = [
   { href: "/dashboard", label: "Painel TAG", icon: LayoutDashboard },
   { href: "/developers", label: "Incorporadoras", icon: Building2 },
-  { href: "/projects", label: "Empreendimento", icon: Layers3 },
+  { href: "/projects", label: "Empreendimento", icon: Layers },
   { href: "/units", label: "Espelho de unidades", icon: Grid2X2 },
   { href: "/documents", label: "Materiais", icon: FileText },
 ];
