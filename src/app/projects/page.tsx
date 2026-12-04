@@ -37,7 +37,7 @@ export default function ProjectsPage() {
  const activeImage=lightbox ? gallery.findIndex(x=>x.src===lightbox.src) : -1;
  function showImage(next:number){const image=gallery[(next+gallery.length)%gallery.length];setLightbox({src:image.src,title:image.title});}
  useEffect(()=>{function onKey(e:KeyboardEvent){if(!lightbox)return;if(e.key==="Escape")setLightbox(null);if(e.key==="ArrowRight")showImage(activeImage+1);if(e.key==="ArrowLeft")showImage(activeImage-1)}window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[lightbox,activeImage]);
- const tabs=[["Visão geral","#inicio"],["Galeria","#galeria"],["Implantação","#implantacao"],["Plantas","#plantas"],["Unidades","/units"]];
+ const tabs=[["Visão geral","#inicio"],["Painel do empreendimento","/projects/dashboard"],["Galeria","#galeria"],["Implantação","#implantacao"],["Plantas","#plantas"],["Unidades","/units"]];
  return <main className="catalog-page">
   <header className="topline project-topline"><a href="/developers" className="back-catalog"><ArrowLeft size={14}/> Incorporadoras</a><div className="project-top-title"><b>TAG ACLIMAÇÃO</b><small>FIVE ENGENHARIA · MIGRAS</small></div><nav>{tabs.map(([label,href])=><a key={label} href={href} className={label==="Visão geral"?"current":""}>{label}</a>)}</nav></header>
   <div className="project-content" id="inicio">
