@@ -28,7 +28,7 @@ export default function TagModel3DPage(){
   const box=(x1:number,y1:number,x2:number,y2:number,z1:number,z2:number,front:string,side:string,top:string)=>{
    const a=project(x1,y1,z1),b=project(x2,y1,z1),c=project(x2,y2,z1),d=project(x1,y2,z1);
    const az=project(x1,y1,z2),bz=project(x2,y1,z2),cz=project(x2,y2,z2),dz=project(x1,y2,z2);
-   poly([b,c,cz,bz],side,"#566170");poly([a,b,bz,az],front,"#637080");poly([az,bz,cz,dz],top,"#667281");
+   poly([b,c,cz,bz],side,"#566170");poly([a,b,bz,az],front,"#637080");
   };
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#dceeff");sky.addColorStop(.65,"#edf4f7");sky.addColorStop(1,"#e5e9dc");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   poly([project(-30,-20,0),project(60,-20,0),project(60,55,0),project(-30,55,0)],"#dfe5d1");
@@ -47,7 +47,7 @@ export default function TagModel3DPage(){
   for(let level=1;level<=maxLevel;level++){
    const base=3.25+(level-1)*3.0;box(8,7,37,30,base,base+2.75,level%2?"#d8dfe3":"#cbd5dc","#aebbc3","#e1e7e7");
   }
-  const roofZ=3.25+9*3;box(8,7,37,30,roofZ,roofZ+2.4,"#bac4c9","#98a6ac","#d7dfdf");
+  const roofZ=3.25+9*3;box(8,7,37,30,roofZ,roofZ+2.4,"#bac4c9","#98a6ac","#d7dfdf");poly([project(8,7,roofZ+2.4),project(37,7,roofZ+2.4),project(37,30,roofZ+2.4),project(8,30,roofZ+2.4)],"#d7dfdf","#667281");
   targets.current=[];
   for(let level=1;level<=maxLevel;level++){
    const row=rows.find(item=>parseInt(item.floor,10)===level);if(!row)continue;
