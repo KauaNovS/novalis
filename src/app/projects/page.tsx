@@ -1,255 +1,65 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import {
-  Plus,
-  Search,
-  Building2,
-  HardHat,
-  Home,
-  MapPin,
-  Layers,
-  Key,
-} from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Download, Expand, MapPin, X, ChevronLeft, ChevronRight, Grid2X2, Image as ImageIcon, Layers3, Maximize2 } from "lucide-react";
 
-interface Project {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-  status: string;
-  address: string | null;
-  addressNumber: string | null;
-  neighborhood: string | null;
-  city: string | null;
-  state: string | null;
-  totalUnits: number;
-  totalTowers: number;
-  imageUrl?: string | null;
-  developer?: { name: string } | null;
-  builder?: { name: string } | null;
-  _count?: { units: number; towers: number };
-}
-
-const statusConfig: Record<string, { label: string; color: string; dot: string }> = {
-  ACTIVE: { label: "Ativo", color: "bg-emerald-500/10 text-emerald-400", dot: "bg-emerald-500" },
-  DRAFT: { label: "Rascunho", color: "bg-gray-500/10 text-gray-400", dot: "bg-gray-500" },
-  COMPLETED: { label: "Concluído", color: "bg-blue-500/10 text-blue-400", dot: "bg-blue-500" },
-  ARCHIVED: { label: "Arquivado", color: "bg-rose-500/10 text-rose-400", dot: "bg-rose-500" },
-};
+const gallery = [
+  {title:"Fachada",src:"/tag-aclimacao/facade.jpg",category:"Projeto"},
+  {title:"Piscina",src:"/tag-aclimacao/piscina.jpg",category:"Áreas comuns"},
+  {title:"Deck da piscina",src:"/tag-aclimacao/deck.jpg",category:"Áreas comuns"},
+  {title:"Lobby",src:"/tag-aclimacao/lobby.jpg",category:"Áreas comuns"},
+  {title:"Espaço gourmet",src:"/tag-aclimacao/gourmet.jpg",category:"Áreas comuns"},
+  {title:"Academia",src:"/tag-aclimacao/academia.jpg",category:"Áreas comuns"},
+  {title:"Coworking",src:"/tag-aclimacao/coworking.jpg",category:"Áreas comuns"},
+  {title:"Pet place",src:"/tag-aclimacao/pet-place.jpg",category:"Áreas comuns"},
+  {title:"Rooftop",src:"/tag-aclimacao/rooftop.jpg",category:"Áreas comuns"},
+  {title:"Apartamento decorado",src:"/tag-aclimacao/apartamento.jpg",category:"Interiores"},
+];
+const plans = [
+  {title:"Planta · 1 dormitório",src:"/tag-aclimacao/planta-1-dorm.jpg",description:"Opção padrão"},
+  {title:"Planta · 1 dormitório integrado",src:"/tag-aclimacao/planta-1-dorm-decorada.jpg",description:"Variação de layout"},
+  {title:"Planta · 2 dormitórios",src:"/tag-aclimacao/planta-2-dorm.jpg",description:"Opção de 2 dormitórios"},
+];
+const implantations = [
+  {title:"Subsolo",src:"/tag-aclimacao/implantacao-subsolo.jpg"},
+  {title:"Térreo",src:"/tag-aclimacao/implantacao-terreo.jpg"},
+  {title:"1º pavimento",src:"/tag-aclimacao/implantacao-1-pavimento.jpg"},
+  {title:"2º pavimento",src:"/tag-aclimacao/implantacao-2-pavimento.jpg"},
+  {title:"3º pavimento",src:"/tag-aclimacao/implantacao-3-pavimento.jpg"},
+  {title:"4º ao 9º pavimento",src:"/tag-aclimacao/implantacao-4-ao-9-pavimento.jpg"},
+];
 
 export default function ProjectsPage() {
-  const router = useRouter();
+ const [category,setCategory]=useState("Todas");
+ const [lightbox,setLightbox]=useState<{src:string,title:string}|null>(null);
+ const [implant,setImplant]=useState(0);
+ const images=useMemo(()=>category==="Todas"?gallery:gallery.filter(image=>image.category===category),[category]);
+ const activeImage=lightbox ? gallery.findIndex(x=>x.src===lightbox.src) : -1;
+ function showImage(next:number){const image=gallery[(next+gallery.length)%gallery.length];setLightbox({src:image.src,title:image.title});}
+ useEffect(()=>{function onKey(e:KeyboardEvent){if(!lightbox)return;if(e.key==="Escape")setLightbox(null);if(e.key==="ArrowRight")showImage(activeImage+1);if(e.key==="ArrowLeft")showImage(activeImage-1)}window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[lightbox,activeImage]);
+ const tabs=[["Visão geral","#inicio"],["Galeria","#galeria"],["Implantação","#implantacao"],["Plantas","#plantas"],["Unidades","/units"]];
+ return <main className="catalog-page">
+  <header className="topline project-topline"><a href="/developers" className="back-catalog"><ArrowLeft size={14}/> Incorporadoras</a><div className="project-top-title"><b>TAG ACLIMAÇÃO</b><small>FIVE ENGENHARIA · MIGRAS</small></div><nav>{tabs.map(([label,href])=><a key={label} href={href} className={label==="Visão geral"?"current":""}>{label}</a>)}</nav></header>
+  <div className="project-content" id="inicio">
+   <section className="project-cover"><img src="/tag-aclimacao/facade.jpg" alt="Imagem do TAG Aclimação"/><div className="cover-shade"/><div className="cover-content"><span className="cover-eyebrow">EMPREENDIMENTO · ACLIMAÇÃO</span><h1>TAG Aclimação</h1><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="cover-tags"><span>Lançamento residencial</span><span>Five Engenharia + Migras</span></div></div><a href="#galeria" className="cover-expand"><Expand size={15}/> Ver galeria</a></section>
+   <section className="project-facts">{[["Unidades","169","Memorial descritivo"],["Enquadramento","128 HIS-2 · 24 R2V · 17 NR1-12","Composição do memorial"],["Tabela de preços","Nov/2026","127 linhas · 145 unidades"],["Disponibilidade","A confirmar","Atualizar pelo espelho oficial"]].map(([label,value,source])=><article key={label}><span>{label}</span><strong>{value}</strong><small>{source}</small></article>)}</section>
+   <div className="project-section-heading"><div><span className="page-kicker">MATERIAIS DO EMPREENDIMENTO</span><h2>Explore o TAG</h2><p>Imagens, implantação por pavimento e opções de planta.</p></div></div>
+   <section className="project-shortcuts"><a href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Consultar unidades e referências de preço</small></div><ArrowUpRight size={16}/></a><a href="#implantacao"><span><Layers3/></span><div><b>Implantação por pavimento</b><small>Consulte a posição das unidades em cada andar</small></div><ArrowUpRight size={16}/></a><a href="#galeria"><span><ImageIcon/></span><div><b>Galeria do projeto</b><small>Áreas comuns e perspectivas ilustrativas</small></div><ArrowUpRight size={16}/></a></section>
 
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+   <section id="galeria" className="project-media-section"><div className="project-section-heading"><div><span className="page-kicker">GALERIA DO EMPREENDIMENTO</span><h2>Imagens do projeto</h2><p>Perspectivas e ambientes conforme o book oficial.</p></div></div>
+    <div className="gallery-toolbar"><div>{["Todas","Projeto","Áreas comuns","Interiores"].map(v=><button key={v} className={category===v?"active":""} onClick={()=>setCategory(v)}>{v}</button>)}</div><span>{images.length} imagens</span></div>
+    <div className="tag-gallery">{images.map((image,index)=><button key={image.src} className={index===0?"gallery-feature":""} onClick={()=>setLightbox(image)}><img src={image.src} alt={image.title}/><span>{image.title}<small>{image.category}</small></span><Maximize2 size={15}/></button>)}</div>
+   </section>
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+   <section id="implantacao" className="project-media-section"><div className="project-section-heading"><div><span className="page-kicker">IMPLANTAÇÃO POR PAVIMENTO</span><h2>Localize cada final</h2><p>Selecione o andar para consultar a implantação correspondente.</p></div><span className="source-pill">Material oficial</span></div>
+    <div className="implantation-view"><div className="implant-tabs">{implantations.map((item,i)=><button key={item.title} className={implant===i?"active":""} onClick={()=>setImplant(i)}>{item.title}</button>)}</div><button className="implant-image" onClick={()=>setLightbox(implantations[implant])}><img src={implantations[implant].src} alt={"Implantação "+implantations[implant].title}/><span><Expand size={15}/> Ampliar planta</span></button></div>
+   </section>
 
-  useEffect(() => {
-    fetchProjects();
-  }, [searchQuery, statusFilter]);
-
-  const fetchProjects = () => {
-    setLoading(true);
-    const params = new URLSearchParams();
-    if (searchQuery) params.append("search", searchQuery);
-    if (statusFilter) params.append("status", statusFilter);
-
-    fetch(`/api/projects?${params.toString()}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.error) {
-          setError(data.error);
-        } else if (Array.isArray(data)) {
-          setProjects(data);
-        } else if (data.data) {
-          setProjects(data.data);
-        }
-      })
-      .catch(() => setError("Erro ao carregar projetos"))
-      .finally(() => setLoading(false));
-  };
-
-  const clearFilters = () => {
-    setSearchQuery("");
-    setStatusFilter("");
-  };
-
-  return (
-    <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Cabeçalho */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-          <div>
-            <h1 className="text-2xl font-medium text-white">Projetos</h1>
-            <p className="text-sm text-gray-500 mt-1">
-              Gerencie seus empreendimentos imobiliários.
-            </p>
-          </div>
-          <Link
-            href="/projects/new"
-            className="mt-4 md:mt-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition"
-          >
-            <Plus size={16} strokeWidth={1.5} />
-            Novo Projeto
-          </Link>
-        </div>
-
-        {/* Busca e filtros */}
-        <div className="flex flex-col md:flex-row gap-3 mb-6">
-          <div className="relative flex-1">
-            <Search
-              size={16}
-              strokeWidth={1.5}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-600"
-            />
-            <input
-              type="text"
-              placeholder="Buscar por nome, bairro ou cidade..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-600 transition"
-            />
-          </div>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600"
-          >
-            <option value="">Todos status</option>
-            <option value="ACTIVE">Ativo</option>
-            <option value="DRAFT">Rascunho</option>
-            <option value="COMPLETED">Concluído</option>
-            <option value="ARCHIVED">Arquivado</option>
-          </select>
-
-          {(searchQuery || statusFilter) && (
-            <button
-              onClick={clearFilters}
-              className="px-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-400 hover:text-gray-200 hover:border-gray-600 transition"
-            >
-              Limpar
-            </button>
-          )}
-        </div>
-
-        {/* Conteúdo */}
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(6)].map((_, i) => (
-              <div key={i} className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl overflow-hidden animate-pulse">
-                <div className="h-48 bg-[#2a2a2a]"></div>
-                <div className="p-6 space-y-3">
-                  <div className="h-5 bg-[#2a2a2a] rounded w-3/4"></div>
-                  <div className="h-4 bg-[#2a2a2a] rounded w-1/2"></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : error ? (
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-8 text-center">
-            <p className="text-rose-400">{error}</p>
-          </div>
-        ) : projects.length === 0 ? (
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-12 text-center">
-            <div className="text-5xl mb-4">🏗️</div>
-            <h3 className="text-lg font-medium text-gray-300 mb-2">
-              Nenhum projeto encontrado
-            </h3>
-            <p className="text-sm text-gray-600">
-              Ajuste os filtros ou crie um novo projeto.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => {
-              const status = statusConfig[project.status] || statusConfig.DRAFT;
-              const unitsCount = project._count?.units ?? project.totalUnits;
-              const towersCount = project._count?.towers ?? project.totalTowers;
-
-              return (
-                <div
-                  key={project.id}
-                  onClick={() => router.push(`/projects/${project.id}`)}
-                  className="group bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl overflow-hidden cursor-pointer hover:border-gray-600 transition-all duration-200"
-                >
-                  {/* Capa */}
-                  <div className="h-48 bg-[#222] relative overflow-hidden">
-                    {project.imageUrl ? (
-                      <img
-                        src={project.imageUrl}
-                        alt={project.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Building2 size={48} strokeWidth={1.5} className="text-gray-700" />
-                      </div>
-                    )}
-                    {/* Badge de status */}
-                    <div className="absolute top-3 right-3">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${status.color}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>
-                        {status.label}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Conteúdo */}
-                  <div className="p-6">
-                    <h2 className="text-lg font-medium text-gray-200 truncate">
-                      {project.name}
-                    </h2>
-
-                    <div className="flex items-center gap-2 mt-2 text-sm text-gray-500">
-                      <MapPin size={14} strokeWidth={1.5} className="shrink-0" />
-                      <span className="truncate">
-                        {project.neighborhood || project.city
-                          ? `${project.neighborhood || ""}${project.neighborhood && project.city ? ", " : ""}${project.city || ""}${project.state ? `/${project.state}` : ""}`
-                          : "Localização não informada"}
-                      </span>
-                    </div>
-
-                    {/* Incorporadora e construtora */}
-                    <div className="flex flex-col gap-1 mt-3 text-sm text-gray-500">
-                      {project.developer && (
-                        <span className="flex items-center gap-1.5 truncate">
-                          <HardHat size={14} strokeWidth={1.5} className="shrink-0" />
-                          {project.developer.name}
-                        </span>
-                      )}
-                      {project.builder && (
-                        <span className="flex items-center gap-1.5 truncate">
-                          <Home size={14} strokeWidth={1.5} className="shrink-0" />
-                          {project.builder.name}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Métricas */}
-                    <div className="flex items-center gap-4 mt-4 pt-4 border-t border-[#2a2a2a] text-sm text-gray-500">
-                      <span className="flex items-center gap-1.5">
-                        <Layers size={14} strokeWidth={1.5} />
-                        {towersCount} torres
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Key size={14} strokeWidth={1.5} />
-                        {unitsCount} unidades
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </main>
-  );
+   <section id="plantas" className="project-media-section"><div className="project-section-heading"><div><span className="page-kicker">TIPOLOGIAS E PLANTAS</span><h2>Opções de planta</h2><p>As variações de 1 dormitório ficam separadas da galeria de áreas comuns.</p></div></div>
+    <div className="plans-grid">{plans.map(plan=><button key={plan.src} onClick={()=>setLightbox(plan)}><img src={plan.src} alt={plan.title}/><span><b>{plan.title}</b><small>{plan.description}</small></span><Expand size={15}/></button>)}</div>
+   </section>
+   <div className="project-source-note">Memorial descritivo e tabela comercial de novembro/2026 são exibidos como fontes oficiais. Preços são referência documental; valores vendidos e estoque dependem de fontes próprias e atualizadas.</div>
+  </div>
+  {lightbox&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={lightbox.title}><button className="lightbox-close" onClick={()=>setLightbox(null)} aria-label="Fechar"><X/></button><button className="lightbox-arrow left" onClick={()=>showImage(activeImage-1)} aria-label="Imagem anterior"><ChevronLeft/></button><figure><img src={lightbox.src} alt={lightbox.title}/><figcaption>{lightbox.title}<a href={lightbox.src} download><Download size={15}/> Baixar</a></figcaption></figure><button className="lightbox-arrow right" onClick={()=>showImage(activeImage+1)} aria-label="Próxima imagem"><ChevronRight/></button><div className="lightbox-count">{Math.max(activeImage+1,1)} / {gallery.length}</div></div>}
+ </main>;
 }
