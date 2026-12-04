@@ -452,3 +452,11 @@
 .global-mix>button:focus-visible,.global-metrics>button:focus-visible,.global-floor-chart>button:focus-visible,.unit-mirror-summary button:focus-visible{outline:2px solid #7893ee;outline-offset:2px}
 @media(max-width:1100px){.global-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.global-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mirror-legend{width:100%;margin-top:9px}.mirror-title{align-items:flex-start!important;flex-direction:column}.global-content-grid{grid-template-columns:1fr}}
+
+/* Base do aplicativo: sem utilitários CSS implícitos */
+html,body{min-height:100%;margin:0}
+body{overflow-x:hidden;background:#f3f5f8}
+.novalis-app-shell{display:flex;min-height:100vh;width:100%;background:#f3f5f8}
+.novalis-app-main{min-width:0;flex:1}
+.novalis-app-main>.catalog-page{min-height:100vh}
+@media(max-width:620px){.novalis-app-shell{padding-bottom:64px}.novalis-app-main{width:100%}}
