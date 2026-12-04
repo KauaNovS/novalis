@@ -19,16 +19,23 @@ const balconySide: Record<number,[number,number]> = {1:[0,1],2:[0,1],3:[0,1],4:[
 const seasons = [{key:"verão",label:"Verão",decl:-23.44},{key:"outono",label:"Outono",decl:0},{key:"inverno",label:"Inverno",decl:23.44},{key:"primavera",label:"Primavera",decl:0}];
 const floorLevel = (value:string) => value==="Subsolo" ? -1 : value==="Térreo" ? 0 : Number.parseInt(value,10) || 0;
 const floorName = (value:string) => value==="Subsolo" || value==="Térreo" ? value : value.replace("º","º andar");
-const codeFor = (floor:string, final:number) => floor==="Subsolo" ? "S"+String(final).padStart(2,"0") : floor==="Térreo" ? "T"+String(final).padStart(2,"0") : String(floorLevel(floor)).padStart(2,"0")+String(final).padStart(2,"0");
 const areaText = (area:number) => area.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const brl = (value?:number) => value == null ? "Consultar tabela" : new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}).format(value);
 const pricesById = new Map<string,number>();
 for (const row of prices.rows) for (const id of row.unitIds) pricesById.set(String(id),row.payments.price);
+const facePhotos = [
+ {title:"Apartamento decorado",src:"/tag-aclimacao/book/page-27.jpg"},
+ {title:"Planta · 1 dormitório",src:"/tag-aclimacao/book/page-28.jpg"},
+ {title:"Planta · dormitório integrado",src:"/tag-aclimacao/book/page-29.jpg"},
+ {title:"Planta · 2 dormitórios",src:"/tag-aclimacao/book/page-32.jpg"},
+ {title:"Planta · 2 dormitórios integrada",src:"/tag-aclimacao/book/page-33.jpg"},
+ {title:"Apartamento decorado · ambientes",src:"/tag-aclimacao/apartamento.jpg"}
+];
 const allUnits:UnitRecord[] = floors.flatMap(row=>row.units.flatMap((unit,index)=>{
   if (!unit) return [];
   const final=index+1, key=row.floor+"|"+final;
   const numeric=row.floor==="Subsolo"?10000+final:row.floor==="Térreo"?final:floorLevel(row.floor)*100+final;
-  const id=row.floor==="Subsolo"||row.floor==="Térreo"?codeFor(row.floor,final):String(numeric).padStart(4,"0");
+  const id=String(numeric).padStart(4,"0");
   return [{key,number:id,final,floor:floorName(row.floor),rawFloor:row.floor,area:unit.area,category:unit.category,bedrooms:(final===2||final===3||(row.floor==="Subsolo"&&final===8)?2:1) as 1|2,price:pricesById.get(String(numeric))}];
 }));
 const plantImage = (unit:UnitRecord, variant:"padrao"|"integrado") => unit.bedrooms===2 ? "/tag-aclimacao/planta-2-dorm.jpg" : variant==="integrado" ? "/tag-aclimacao/planta-1-dorm-decorada.jpg" : "/tag-aclimacao/planta-1-dorm.jpg";
@@ -113,14 +120,13 @@ function ThreeView({mode,selected,onSelect,season,hour,variant}:{mode:"building"
     canvas.addEventListener("pointerdown",onDown);canvas.addEventListener("pointermove",onMove);canvas.addEventListener("pointerup",onUp);canvas.addEventListener("wheel",onWheel,{passive:false});
     const resize=()=>{if(!host.current?.clientWidth||!host.current.clientHeight)return;renderer.setSize(host.current.clientWidth,host.current.clientHeight);camera.aspect=host.current.clientWidth/host.current.clientHeight;camera.updateProjectionMatrix()};
     observer=new ResizeObserver(resize);observer.observe(host.current);resize();updateSun();
-    const draw=()=>{raf=requestAnimationFrame(draw);const unit=props.current.selected;for(const mesh of units)mesh.material.emissive.setHex(mesh.userData.unit.key===unit?.key?0x493600:0);camera.position.set(orbit.r*Math.sin(orbit.phi)*Math.sin(orbit.theta),orbit.r*Math.cos(orbit.phi),orbit.r*Math.sin(orbit.phi)*Math.cos(orbit.theta));camera.lookAt(target);renderer.render(scene,camera)};
     const frame=()=>{raf=requestAnimationFrame(frame);updateSun();const unit=props.current.selected;for(const mesh of units)mesh.material.emissive.setHex(mesh.userData.unit.key===unit?.key?0x493600:0);camera.position.set(orbit.r*Math.sin(orbit.phi)*Math.sin(orbit.theta),orbit.r*Math.cos(orbit.phi),orbit.r*Math.sin(orbit.phi)*Math.cos(orbit.theta));camera.lookAt(target);renderer.render(scene,camera)};
     frame();
    }catch(error){if(!disposed&&host.current)host.current.innerHTML="<div class='tag-model-fallback'>A maquete 3D não carregou. O espelho e as plantas permanecem disponíveis.</div>"}
   };
   start();
   return ()=>{disposed=true;cancelAnimationFrame(raf);observer?.disconnect();renderer?.dispose();units=[];if(host.current)host.current.replaceChildren()};
- },[mode,variant,selected?.key]);
+ },[mode,variant]);
  return <div ref={host} className={"tag-three-view "+(mode==="interior"?"interior-three-view":"")} aria-label={mode==="building"?"Maquete 3D interativa do TAG Aclimação":"Modelo interno da planta do book"}/>;
 }
 
