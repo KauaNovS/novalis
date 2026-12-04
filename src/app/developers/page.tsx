@@ -60,7 +60,7 @@ export default function DevelopersPage() {
             <div className="project-thumb"><Building2 size={26}/><span>TAG</span></div>
             <div className="project-summary"><span>EMPREENDIMENTO VINCULADO</span><h3>TAG Aclimação</h3><p><MapPin size={14}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p></div>
             <div className="project-units"><strong>169</strong><small>unidades</small></div>
-            <a href="/projects" className="open-project">Abrir empreendimento <ArrowRight size={15}/></a>
+            <a href="/projects/tag-aclimacao" className="open-project">Abrir empreendimento <ArrowRight size={15}/></a>
           </div>
           <div className="source-note"><span className="source-dot"/> Cadastro demonstrativo restrito ao projeto TAG Aclimação. Valores de venda e disponibilidade dependem das fontes atualizadas do projeto.</div>
         </section>}
