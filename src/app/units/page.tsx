@@ -2,7 +2,7 @@
 
 import prices from "@/data/tag-aclimacao-prices.json";
 import { useMemo, useState } from "react";
-import { ArrowLeft, BedDouble, CarFront, CheckCircle2, ChevronDown, CircleHelp, FileText, Grid2X2, MapPin, Maximize2, Ruler, Search, X } from "lucide-react";
+import { ArrowLeft, BedDouble, CarFront, ChevronDown, CircleHelp, FileText, Grid2X2, MapPin, Ruler, Search, X } from "lucide-react";
 
 type PriceRow=(typeof prices.rows)[number];
 type UnitView={id:number;number:string;final:string;floor:string;row:PriceRow};
