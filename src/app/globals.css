@@ -469,3 +469,9 @@ body{overflow-x:hidden;background:#f3f5f8}
  .portfolio-kpi{grid-template-columns:36px minmax(0,1fr) 16px}
  .portfolio-kpi-label,.portfolio-kpi>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+.global-metrics>button>i{grid-column:1;grid-row:1/4}
+.global-metrics>button>span{grid-column:2;grid-row:1;min-width:0}
+.global-metrics>button>strong{grid-column:2;grid-row:2;align-self:end}
+.global-metrics>button>small{grid-column:2;grid-row:3;min-width:0}
+.global-metrics>button>svg{grid-column:3;grid-row:1}
