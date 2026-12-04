@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";\nimport type { PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 import mirrorRows from "@/data/tag-units.json";
 import { ArrowLeft, Compass, RotateCcw, Sun, ZoomIn, ZoomOut } from "lucide-react";
 
