@@ -1,0 +1,2963 @@
+{
+  "sourceFile": "Tabela TAG ACLIMAÇÃO - Nov26.pdf",
+  "tableDate": "Novembro/2026",
+  "sourceRows": 127,
+  "unitIdsCovered": 145,
+  "groupedRows": 9,
+  "usageCounts": {
+    "HIS-2": 128,
+    "NR": 17
+  },
+  "rows": [
+    {
+      "unitLabel": "10004",
+      "unitIds": [
+        10004
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 37.03,
+      "payments": {
+        "ato": 46800,
+        "monthly": 500,
+        "annual": 3900,
+        "single": 3900,
+        "bankFinancing": 312000,
+        "price": 390000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10004 NR 1 DORM 37,03 46.800 500 3.900 3.900 312.000 390.000"
+    },
+    {
+      "unitLabel": "10005",
+      "unitIds": [
+        10005
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 34.69,
+      "payments": {
+        "ato": 42000,
+        "monthly": 449,
+        "annual": 3500,
+        "single": 3500,
+        "bankFinancing": 280000,
+        "price": 350000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10005 NR 1 DORM 34,69 42.000 449 3.500 3.500 280.000 350.000"
+    },
+    {
+      "unitLabel": "10006",
+      "unitIds": [
+        10006
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 32.67,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10006 NR 1 DORM 32,67 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "10007",
+      "unitIds": [
+        10007
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 30.8,
+      "payments": {
+        "ato": 39600,
+        "monthly": 423,
+        "annual": 3300,
+        "single": 3300,
+        "bankFinancing": 264000,
+        "price": 330000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10007 NR 1 DORM 30,80 39.600 423 3.300 3.300 264.000 330.000"
+    },
+    {
+      "unitLabel": "10008",
+      "unitIds": [
+        10008
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "EXTRAÍDO DA LINHA",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 2,
+      "areaM2": 75.84,
+      "payments": {
+        "ato": 78000,
+        "monthly": 833,
+        "annual": 6500,
+        "single": 6500,
+        "bankFinancing": 520000,
+        "price": 650000
+      },
+      "sourcePage": 1,
+      "sourceLine": "SUBSOLO 10008 NR 2 DORM 75,84 78.000 833 6.500 6.500 520.000 650.000"
+    },
+    {
+      "unitLabel": "10009",
+      "unitIds": [
+        10009
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 44.16,
+      "payments": {
+        "ato": 54000,
+        "monthly": 577,
+        "annual": 4500,
+        "single": 4500,
+        "bankFinancing": 360000,
+        "price": 450000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10009 NR 1 DORM 44,16 54.000 577 4.500 4.500 360.000 450.000"
+    },
+    {
+      "unitLabel": "10011",
+      "unitIds": [
+        10011
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 44.26,
+      "payments": {
+        "ato": 54000,
+        "monthly": 577,
+        "annual": 4500,
+        "single": 4500,
+        "bankFinancing": 360000,
+        "price": 450000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10011 NR 1 DORM 44,26 54.000 577 4.500 4.500 360.000 450.000"
+    },
+    {
+      "unitLabel": "10013",
+      "unitIds": [
+        10013
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 44.2,
+      "payments": {
+        "ato": 54000,
+        "monthly": 577,
+        "annual": 4500,
+        "single": 4500,
+        "bankFinancing": 360000,
+        "price": 450000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10013 NR 1 DORM 44,20 54.000 577 4.500 4.500 360.000 450.000"
+    },
+    {
+      "unitLabel": "10015",
+      "unitIds": [
+        10015
+      ],
+      "grouped": false,
+      "floor": "Subsolo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 48.83,
+      "payments": {
+        "ato": 56400,
+        "monthly": 603,
+        "annual": 4700,
+        "single": 4700,
+        "bankFinancing": 376000,
+        "price": 470000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10015 NR 1 DORM 48,83 56.400 603 4.700 4.700 376.000 470.000"
+    },
+    {
+      "unitLabel": "7",
+      "unitIds": [
+        7
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 1,
+      "sourceLine": "7 NR 1 DORM 28,25 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "8",
+      "unitIds": [
+        8
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 40.6,
+      "payments": {
+        "ato": 55200,
+        "monthly": 590,
+        "annual": 4600,
+        "single": 4600,
+        "bankFinancing": 368000,
+        "price": 460000
+      },
+      "sourcePage": 1,
+      "sourceLine": "8 NR 1 DORM 40,60 55.200 590 4.600 4.600 368.000 460.000"
+    },
+    {
+      "unitLabel": "9",
+      "unitIds": [
+        9
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.76,
+      "payments": {
+        "ato": 34800,
+        "monthly": 372,
+        "annual": 2900,
+        "single": 2900,
+        "bankFinancing": 232000,
+        "price": 290000
+      },
+      "sourcePage": 1,
+      "sourceLine": "9 HIS-2 1 DORM 27,76 34.800 372 2.900 2.900 232.000 290.000"
+    },
+    {
+      "unitLabel": "10",
+      "unitIds": [
+        10
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.11,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "10 HIS-2 1 DORM 28,11 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "11",
+      "unitIds": [
+        11
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.72,
+      "payments": {
+        "ato": 34800,
+        "monthly": 372,
+        "annual": 2900,
+        "single": 2900,
+        "bankFinancing": 232000,
+        "price": 290000
+      },
+      "sourcePage": 1,
+      "sourceLine": "11 HIS-2 1 DORM 27,72 34.800 372 2.900 2.900 232.000 290.000"
+    },
+    {
+      "unitLabel": "12",
+      "unitIds": [
+        12
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.72,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "12 HIS-2 1 DORM 27,72 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "13",
+      "unitIds": [
+        13
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.37,
+      "payments": {
+        "ato": 34800,
+        "monthly": 372,
+        "annual": 2900,
+        "single": 2900,
+        "bankFinancing": 232000,
+        "price": 290000
+      },
+      "sourcePage": 1,
+      "sourceLine": "13 HIS-2 1 DORM 28,37 34.800 372 2.900 2.900 232.000 290.000"
+    },
+    {
+      "unitLabel": "14",
+      "unitIds": [
+        14
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.37,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "14 HIS-2 1 DORM 28,37 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "15",
+      "unitIds": [
+        15
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.37,
+      "payments": {
+        "ato": 34800,
+        "monthly": 372,
+        "annual": 2900,
+        "single": 2900,
+        "bankFinancing": 232000,
+        "price": 290000
+      },
+      "sourcePage": 1,
+      "sourceLine": "15 HIS-2 1 DORM 28,37 34.800 372 2.900 2.900 232.000 290.000"
+    },
+    {
+      "unitLabel": "16",
+      "unitIds": [
+        16
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.37,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "16 HIS-2 1 DORM 28,37 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "17",
+      "unitIds": [
+        17
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 46.57,
+      "payments": {
+        "ato": 55200,
+        "monthly": 590,
+        "annual": 4600,
+        "single": 4600,
+        "bankFinancing": 368000,
+        "price": 460000
+      },
+      "sourcePage": 1,
+      "sourceLine": "17 NR 1 DORM 46,57 55.200 590 4.600 4.600 368.000 460.000"
+    },
+    {
+      "unitLabel": "18",
+      "unitIds": [
+        18
+      ],
+      "grouped": false,
+      "floor": "Térreo",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 38.37,
+      "payments": {
+        "ato": 46800,
+        "monthly": 500,
+        "annual": 3900,
+        "single": 3900,
+        "bankFinancing": 312000,
+        "price": 390000
+      },
+      "sourcePage": 1,
+      "sourceLine": "18 NR 1 DORM 38,37 46.800 500 3.900 3.900 312.000 390.000"
+    },
+    {
+      "unitLabel": "101",
+      "unitIds": [
+        101
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 1,
+      "sourceLine": "101 HIS-2 1 DORM 28,98 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "102",
+      "unitIds": [
+        102
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 2,
+      "areaM2": 39.71,
+      "payments": {
+        "ato": 57600,
+        "monthly": 615,
+        "annual": 4800,
+        "single": 4800,
+        "bankFinancing": 384000,
+        "price": 480000
+      },
+      "sourcePage": 1,
+      "sourceLine": "102 NR 2 DORM 39,71 57.600 615 4.800 4.800 384.000 480.000"
+    },
+    {
+      "unitLabel": "103",
+      "unitIds": [
+        103
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 2,
+      "areaM2": 39.76,
+      "payments": {
+        "ato": 57600,
+        "monthly": 615,
+        "annual": 4800,
+        "single": 4800,
+        "bankFinancing": 384000,
+        "price": 480000
+      },
+      "sourcePage": 1,
+      "sourceLine": "103 NR 2 DORM 39,76 57.600 615 4.800 4.800 384.000 480.000"
+    },
+    {
+      "unitLabel": "104, 105, 106",
+      "unitIds": [
+        104,
+        105,
+        106
+      ],
+      "grouped": true,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 1,
+      "sourceLine": "104, 105, 106 HIS-2 1 DORM 27,41 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "107",
+      "unitIds": [
+        107
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 1,
+      "sourceLine": "107 HIS-2 1 DORM 27,56 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "108",
+      "unitIds": [
+        108
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 40.31,
+      "payments": {
+        "ato": 55200,
+        "monthly": 590,
+        "annual": 4600,
+        "single": 4600,
+        "bankFinancing": 368000,
+        "price": 460000
+      },
+      "sourcePage": 1,
+      "sourceLine": "108 NR 1 DORM 40,31 55.200 590 4.600 4.600 368.000 460.000"
+    },
+    {
+      "unitLabel": "109",
+      "unitIds": [
+        109
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "109 HIS-2 1 DORM 27,46 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "110",
+      "unitIds": [
+        110
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 1,
+      "sourceLine": "110 HIS-2 1 DORM 27,80 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "111",
+      "unitIds": [
+        111
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "111 HIS-2 1 DORM 27,41 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "112",
+      "unitIds": [
+        112
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 1,
+      "sourceLine": "112 HIS-2 1 DORM 27,41 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "113",
+      "unitIds": [
+        113
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "113 HIS-2 1 DORM 27,87 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "114",
+      "unitIds": [
+        114
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 1,
+      "sourceLine": "114 HIS-2 1 DORM 27,87 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "115",
+      "unitIds": [
+        115
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "115 HIS-2 1 DORM 27,87 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "116",
+      "unitIds": [
+        116
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "116 HIS-2 1 DORM 27,87 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "117",
+      "unitIds": [
+        117
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.86,
+      "payments": {
+        "ato": 38400,
+        "monthly": 410,
+        "annual": 3200,
+        "single": 3200,
+        "bankFinancing": 256000,
+        "price": 320000
+      },
+      "sourcePage": 1,
+      "sourceLine": "117 HIS-2 1 DORM 27,86 38.400 410 3.200 3.200 256.000 320.000"
+    },
+    {
+      "unitLabel": "118",
+      "unitIds": [
+        118
+      ],
+      "grouped": false,
+      "floor": "1º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "NR",
+      "useNormalizationStatus": "PENDENTE DE CONCILIAÇÃO",
+      "bedrooms": 1,
+      "areaM2": 31.9,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 1,
+      "sourceLine": "118 NR 1 DORM 31,90 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "201",
+      "unitIds": [
+        201
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "201 HIS-2 1 DORM 28,98 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "204, 205, 206",
+      "unitIds": [
+        204,
+        205,
+        206
+      ],
+      "grouped": true,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "204, 205, 206 HIS-2 1 DORM 27,41 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "207",
+      "unitIds": [
+        207
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "207 HIS-2 1 DORM 27,56 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "208",
+      "unitIds": [
+        208
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 38.26,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 2,
+      "sourceLine": "208 HIS-2 1 DORM 38,26 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "209",
+      "unitIds": [
+        209
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 2,
+      "sourceLine": "209 HIS-2 1 DORM 27,46 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "210",
+      "unitIds": [
+        210
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "210 HIS-2 1 DORM 27,80 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "211",
+      "unitIds": [
+        211
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 2,
+      "sourceLine": "211 HIS-2 1 DORM 27,41 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "212",
+      "unitIds": [
+        212
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "212 HIS-2 1 DORM 27,41 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "213",
+      "unitIds": [
+        213
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 2,
+      "sourceLine": "213 HIS-2 1 DORM 27,87 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "214",
+      "unitIds": [
+        214
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "214 HIS-2 1 DORM 27,87 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "215",
+      "unitIds": [
+        215
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 2,
+      "sourceLine": "215 HIS-2 1 DORM 27,87 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "216",
+      "unitIds": [
+        216
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 39468,
+        "monthly": 422,
+        "annual": 3289,
+        "single": 3289,
+        "bankFinancing": 263120,
+        "price": 328900
+      },
+      "sourcePage": 2,
+      "sourceLine": "216 HIS-2 1 DORM 27,87 39.468 422 3.289 3.289 263.120 328.900"
+    },
+    {
+      "unitLabel": "217",
+      "unitIds": [
+        217
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.86,
+      "payments": {
+        "ato": 39000,
+        "monthly": 417,
+        "annual": 3250,
+        "single": 3250,
+        "bankFinancing": 260000,
+        "price": 325000
+      },
+      "sourcePage": 2,
+      "sourceLine": "217 HIS-2 1 DORM 27,86 39.000 417 3.250 3.250 260.000 325.000"
+    },
+    {
+      "unitLabel": "218",
+      "unitIds": [
+        218
+      ],
+      "grouped": false,
+      "floor": "2º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 31.9,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 2,
+      "sourceLine": "218 HIS-2 1 DORM 31,90 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "301",
+      "unitIds": [
+        301
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 42000,
+        "monthly": 449,
+        "annual": 3500,
+        "single": 3500,
+        "bankFinancing": 280000,
+        "price": 350000
+      },
+      "sourcePage": 2,
+      "sourceLine": "301 HIS-2 1 DORM 28,98 42.000 449 3.500 3.500 280.000 350.000"
+    },
+    {
+      "unitLabel": "304, 305, 306",
+      "unitIds": [
+        304,
+        305,
+        306
+      ],
+      "grouped": true,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "304, 305, 306 HIS-2 1 DORM 27,41 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "307",
+      "unitIds": [
+        307
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "307 HIS-2 1 DORM 27,56 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "308",
+      "unitIds": [
+        308
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 2,
+      "sourceLine": "308 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "309",
+      "unitIds": [
+        309
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "309 HIS-2 1 DORM 27,46 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "310",
+      "unitIds": [
+        310
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "310 HIS-2 1 DORM 27,80 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "311",
+      "unitIds": [
+        311
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "311 HIS-2 1 DORM 27,41 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "312",
+      "unitIds": [
+        312
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "312 HIS-2 1 DORM 27,41 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "313",
+      "unitIds": [
+        313
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "313 HIS-2 1 DORM 27,87 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "314",
+      "unitIds": [
+        314
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 40800,
+        "monthly": 436,
+        "annual": 3400,
+        "single": 3400,
+        "bankFinancing": 272000,
+        "price": 340000
+      },
+      "sourcePage": 2,
+      "sourceLine": "314 HIS-2 1 DORM 27,87 40.800 436 3.400 3.400 272.000 340.000"
+    },
+    {
+      "unitLabel": "315",
+      "unitIds": [
+        315
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 40200,
+        "monthly": 429,
+        "annual": 3350,
+        "single": 3350,
+        "bankFinancing": 268000,
+        "price": 335000
+      },
+      "sourcePage": 2,
+      "sourceLine": "315 HIS-2 1 DORM 28,25 40.200 429 3.350 3.350 268.000 335.000"
+    },
+    {
+      "unitLabel": "316",
+      "unitIds": [
+        316
+      ],
+      "grouped": false,
+      "floor": "3º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "316 HIS-2 1 DORM 28,25 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "401",
+      "unitIds": [
+        401
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 2,
+      "sourceLine": "401 HIS-2 1 DORM 28,98 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "404, 405, 406",
+      "unitIds": [
+        404,
+        405,
+        406
+      ],
+      "grouped": true,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "404, 405, 406 HIS-2 1 DORM 27,41 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "407",
+      "unitIds": [
+        407
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "407 HIS-2 1 DORM 27,56 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "408",
+      "unitIds": [
+        408
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 2,
+      "sourceLine": "408 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "409",
+      "unitIds": [
+        409
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "409 HIS-2 1 DORM 27,46 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "410",
+      "unitIds": [
+        410
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "410 HIS-2 1 DORM 27,80 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "411",
+      "unitIds": [
+        411
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "411 HIS-2 1 DORM 27,41 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "412",
+      "unitIds": [
+        412
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "412 HIS-2 1 DORM 27,41 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "413",
+      "unitIds": [
+        413
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 2,
+      "sourceLine": "413 HIS-2 1 DORM 27,87 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "414",
+      "unitIds": [
+        414
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 42000,
+        "monthly": 449,
+        "annual": 3500,
+        "single": 3500,
+        "bankFinancing": 280000,
+        "price": 350000
+      },
+      "sourcePage": 2,
+      "sourceLine": "414 HIS-2 1 DORM 27,87 42.000 449 3.500 3.500 280.000 350.000"
+    },
+    {
+      "unitLabel": "415",
+      "unitIds": [
+        415
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 41400,
+        "monthly": 442,
+        "annual": 3450,
+        "single": 3450,
+        "bankFinancing": 276000,
+        "price": 345000
+      },
+      "sourcePage": 3,
+      "sourceLine": "415 HIS-2 1 DORM 28,25 41.400 442 3.450 3.450 276.000 345.000"
+    },
+    {
+      "unitLabel": "416",
+      "unitIds": [
+        416
+      ],
+      "grouped": false,
+      "floor": "4º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 32.29,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "416 HIS-2 1 DORM 32,29 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "501",
+      "unitIds": [
+        501
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 44280,
+        "monthly": 473,
+        "annual": 3690,
+        "single": 3690,
+        "bankFinancing": 295200,
+        "price": 369000
+      },
+      "sourcePage": 3,
+      "sourceLine": "501 HIS-2 1 DORM 28,98 44.280 473 3.690 3.690 295.200 369.000"
+    },
+    {
+      "unitLabel": "504, 505, 506",
+      "unitIds": [
+        504,
+        505,
+        506
+      ],
+      "grouped": true,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 3,
+      "sourceLine": "504, 505, 506 HIS-2 1 DORM 27,41 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "507",
+      "unitIds": [
+        507
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 3,
+      "sourceLine": "507 HIS-2 1 DORM 27,56 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "508",
+      "unitIds": [
+        508
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "508 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "509",
+      "unitIds": [
+        509
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 42600,
+        "monthly": 455,
+        "annual": 3550,
+        "single": 3550,
+        "bankFinancing": 284000,
+        "price": 355000
+      },
+      "sourcePage": 3,
+      "sourceLine": "509 HIS-2 1 DORM 27,46 42.600 455 3.550 3.550 284.000 355.000"
+    },
+    {
+      "unitLabel": "510",
+      "unitIds": [
+        510
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 3,
+      "sourceLine": "510 HIS-2 1 DORM 27,80 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "511",
+      "unitIds": [
+        511
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 42600,
+        "monthly": 455,
+        "annual": 3550,
+        "single": 3550,
+        "bankFinancing": 284000,
+        "price": 355000
+      },
+      "sourcePage": 3,
+      "sourceLine": "511 HIS-2 1 DORM 27,41 42.600 455 3.550 3.550 284.000 355.000"
+    },
+    {
+      "unitLabel": "512",
+      "unitIds": [
+        512
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 3,
+      "sourceLine": "512 HIS-2 1 DORM 27,41 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "513",
+      "unitIds": [
+        513
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 42600,
+        "monthly": 455,
+        "annual": 3550,
+        "single": 3550,
+        "bankFinancing": 284000,
+        "price": 355000
+      },
+      "sourcePage": 3,
+      "sourceLine": "513 HIS-2 1 DORM 27,87 42.600 455 3.550 3.550 284.000 355.000"
+    },
+    {
+      "unitLabel": "514",
+      "unitIds": [
+        514
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 43200,
+        "monthly": 462,
+        "annual": 3600,
+        "single": 3600,
+        "bankFinancing": 288000,
+        "price": 360000
+      },
+      "sourcePage": 3,
+      "sourceLine": "514 HIS-2 1 DORM 27,87 43.200 462 3.600 3.600 288.000 360.000"
+    },
+    {
+      "unitLabel": "515",
+      "unitIds": [
+        515
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 42600,
+        "monthly": 455,
+        "annual": 3550,
+        "single": 3550,
+        "bankFinancing": 284000,
+        "price": 355000
+      },
+      "sourcePage": 3,
+      "sourceLine": "515 HIS-2 1 DORM 28,25 42.600 455 3.550 3.550 284.000 355.000"
+    },
+    {
+      "unitLabel": "516",
+      "unitIds": [
+        516
+      ],
+      "grouped": false,
+      "floor": "5º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 32.29,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "516 HIS-2 1 DORM 32,29 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "601",
+      "unitIds": [
+        601
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 45240,
+        "monthly": 483,
+        "annual": 3770,
+        "single": 3770,
+        "bankFinancing": 301600,
+        "price": 377000
+      },
+      "sourcePage": 3,
+      "sourceLine": "601 HIS-2 1 DORM 28,98 45.240 483 3.770 3.770 301.600 377.000"
+    },
+    {
+      "unitLabel": "604, 605, 606",
+      "unitIds": [
+        604,
+        605,
+        606
+      ],
+      "grouped": true,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "604, 605, 606 HIS-2 1 DORM 27,41 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "607",
+      "unitIds": [
+        607
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "607 HIS-2 1 DORM 27,56 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "608",
+      "unitIds": [
+        608
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "608 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "609",
+      "unitIds": [
+        609
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "609 HIS-2 1 DORM 27,46 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "610",
+      "unitIds": [
+        610
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "610 HIS-2 1 DORM 27,80 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "611",
+      "unitIds": [
+        611
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "611 HIS-2 1 DORM 27,41 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "612",
+      "unitIds": [
+        612
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "612 HIS-2 1 DORM 27,41 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "613",
+      "unitIds": [
+        613
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "613 HIS-2 1 DORM 27,87 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "614",
+      "unitIds": [
+        614
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "614 HIS-2 1 DORM 27,87 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "615",
+      "unitIds": [
+        615
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 43800,
+        "monthly": 468,
+        "annual": 3650,
+        "single": 3650,
+        "bankFinancing": 292000,
+        "price": 365000
+      },
+      "sourcePage": 3,
+      "sourceLine": "615 HIS-2 1 DORM 28,25 43.800 468 3.650 3.650 292.000 365.000"
+    },
+    {
+      "unitLabel": "616",
+      "unitIds": [
+        616
+      ],
+      "grouped": false,
+      "floor": "6º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 32.29,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "616 HIS-2 1 DORM 32,29 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "701",
+      "unitIds": [
+        701
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "701 HIS-2 1 DORM 28,98 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "704, 705, 706",
+      "unitIds": [
+        704,
+        705,
+        706
+      ],
+      "grouped": true,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "704, 705, 706 HIS-2 1 DORM 27,41 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "707",
+      "unitIds": [
+        707
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "707 HIS-2 1 DORM 27,56 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "708",
+      "unitIds": [
+        708
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "708 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "709",
+      "unitIds": [
+        709
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "709 HIS-2 1 DORM 27,46 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "710",
+      "unitIds": [
+        710
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "710 HIS-2 1 DORM 27,80 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "711",
+      "unitIds": [
+        711
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "711 HIS-2 1 DORM 27,41 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "712",
+      "unitIds": [
+        712
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "712 HIS-2 1 DORM 27,41 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "713",
+      "unitIds": [
+        713
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "713 HIS-2 1 DORM 27,87 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "714",
+      "unitIds": [
+        714
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 45000,
+        "monthly": 481,
+        "annual": 3750,
+        "single": 3750,
+        "bankFinancing": 300000,
+        "price": 375000
+      },
+      "sourcePage": 3,
+      "sourceLine": "714 HIS-2 1 DORM 27,87 45.000 481 3.750 3.750 300.000 375.000"
+    },
+    {
+      "unitLabel": "715",
+      "unitIds": [
+        715
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.25,
+      "payments": {
+        "ato": 44400,
+        "monthly": 474,
+        "annual": 3700,
+        "single": 3700,
+        "bankFinancing": 296000,
+        "price": 370000
+      },
+      "sourcePage": 3,
+      "sourceLine": "715 HIS-2 1 DORM 28,25 44.400 474 3.700 3.700 296.000 370.000"
+    },
+    {
+      "unitLabel": "716",
+      "unitIds": [
+        716
+      ],
+      "grouped": false,
+      "floor": "7º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 32.29,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "716 HIS-2 1 DORM 32,29 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "801",
+      "unitIds": [
+        801
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "801 HIS-2 1 DORM 28,98 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "804, 805, 806",
+      "unitIds": [
+        804,
+        805,
+        806
+      ],
+      "grouped": true,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 3,
+      "sourceLine": "804, 805, 806 HIS-2 1 DORM 27,41 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "807",
+      "unitIds": [
+        807
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 3,
+      "sourceLine": "807 HIS-2 1 DORM 27,56 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "808",
+      "unitIds": [
+        808
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 3,
+      "sourceLine": "808 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "809",
+      "unitIds": [
+        809
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 45000,
+        "monthly": 481,
+        "annual": 3750,
+        "single": 3750,
+        "bankFinancing": 300000,
+        "price": 375000
+      },
+      "sourcePage": 3,
+      "sourceLine": "809 HIS-2 1 DORM 27,46 45.000 481 3.750 3.750 300.000 375.000"
+    },
+    {
+      "unitLabel": "810",
+      "unitIds": [
+        810
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 3,
+      "sourceLine": "810 HIS-2 1 DORM 27,80 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "811",
+      "unitIds": [
+        811
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 45000,
+        "monthly": 481,
+        "annual": 3750,
+        "single": 3750,
+        "bankFinancing": 300000,
+        "price": 375000
+      },
+      "sourcePage": 4,
+      "sourceLine": "811 HIS-2 1 DORM 27,41 45.000 481 3.750 3.750 300.000 375.000"
+    },
+    {
+      "unitLabel": "813",
+      "unitIds": [
+        813
+      ],
+      "grouped": false,
+      "floor": "8º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 45000,
+        "monthly": 481,
+        "annual": 3750,
+        "single": 3750,
+        "bankFinancing": 300000,
+        "price": 375000
+      },
+      "sourcePage": 4,
+      "sourceLine": "813 HIS-2 1 DORM 27,87 45.000 481 3.750 3.750 300.000 375.000"
+    },
+    {
+      "unitLabel": "901",
+      "unitIds": [
+        901
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 28.98,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 4,
+      "sourceLine": "901 HIS-2 1 DORM 28,98 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "904, 905, 906",
+      "unitIds": [
+        904,
+        905,
+        906
+      ],
+      "grouped": true,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 4,
+      "sourceLine": "904, 905, 906 HIS-2 1 DORM 27,41 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "907",
+      "unitIds": [
+        907
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.56,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 4,
+      "sourceLine": "907 HIS-2 1 DORM 27,56 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "908",
+      "unitIds": [
+        908
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 33.34,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 4,
+      "sourceLine": "908 HIS-2 1 DORM 33,34 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "909",
+      "unitIds": [
+        909
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.46,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 4,
+      "sourceLine": "909 HIS-2 1 DORM 27,46 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "910",
+      "unitIds": [
+        910
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.8,
+      "payments": {
+        "ato": 46032,
+        "monthly": 492,
+        "annual": 3836,
+        "single": 3836,
+        "bankFinancing": 306880,
+        "price": 383600
+      },
+      "sourcePage": 4,
+      "sourceLine": "910 HIS-2 1 DORM 27,80 46.032 492 3.836 3.836 306.880 383.600"
+    },
+    {
+      "unitLabel": "911",
+      "unitIds": [
+        911
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.41,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 4,
+      "sourceLine": "911 HIS-2 1 DORM 27,41 45.600 487 3.800 3.800 304.000 380.000"
+    },
+    {
+      "unitLabel": "913",
+      "unitIds": [
+        913
+      ],
+      "grouped": false,
+      "floor": "9º andar",
+      "floorStatus": "INFERIDO PELO IDENTIFICADOR",
+      "use": "HIS-2",
+      "useNormalizationStatus": "EXTRAÍDO",
+      "bedrooms": 1,
+      "areaM2": 27.87,
+      "payments": {
+        "ato": 45600,
+        "monthly": 487,
+        "annual": 3800,
+        "single": 3800,
+        "bankFinancing": 304000,
+        "price": 380000
+      },
+      "sourcePage": 4,
+      "sourceLine": "913 HIS-2 1 DORM 27,87 45.600 487 3.800 3.800 304.000 380.000"
+    }
+  ],
+  "priceRange": {
+    "min": 290000,
+    "max": 650000
+  },
+  "paymentCounts": {
+    "ato": 1,
+    "monthly": 39,
+    "annual": 2,
+    "single": 1,
+    "bankFinancing": 1
+  }
+}
