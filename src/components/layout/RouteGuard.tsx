@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Sidebar from "@/components/layout/Sidebar";
+import AIAssistant from "@/components/ai/AIAssistant";
 
 const publicRoutes = ["/login", "/register"];
 
@@ -20,9 +22,21 @@ export default function RouteGuard({ children }: { children: React.ReactNode }) 
     }
   }, [pathname, router]);
 
-  if (!authorized && !publicRoutes.includes(pathname)) {
-    return null; // ou um loading
+  const isPublicRoute = publicRoutes.includes(pathname);
+
+  if (!authorized && !isPublicRoute) {
+    return null;
   }
 
-  return <>{children}</>;
+  if (isPublicRoute) return <>{children}</>;
+
+  return (
+    <>
+      <div className="novalis-app-shell">
+        <Sidebar />
+        <main className="novalis-app-main">{children}</main>
+      </div>
+      <AIAssistant />
+    </>
+  );
 }
