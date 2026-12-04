@@ -23,9 +23,9 @@ export default function RootLayout({
       <body className={inter.className}>
         <Providers>
           <RouteGuard>
-            <div className="flex min-h-screen bg-gray-50">
+            <div className="novalis-app-shell">
               <Sidebar />
-              <main className="flex-1">{children}</main>
+              <main className="novalis-app-main">{children}</main>
             </div>
             <AIAssistant />
           </RouteGuard>
