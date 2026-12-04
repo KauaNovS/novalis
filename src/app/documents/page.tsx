@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, BookOpen, Building2, FileText, Image as ImageIcon, LockKeyhole, Map, Table2 } from "lucide-react";
+import { ArrowUpRight, BookOpen, Building2, FileText, Image as ImageIcon, Lock, Map, Table2 } from "lucide-react";
 
 const materials=[
  {title:"Book de corretores",type:"Apresentação",detail:"Perspectivas, ambientes e informações do TAG Aclimação.",icon:BookOpen,href:"/projects#galeria",action:"Ver galeria",tone:"blue"},
@@ -17,7 +17,7 @@ export default function DocumentsPage(){
   <div className="catalog-content materials-content">
    <div className="page-kicker">BIBLIOTECA DO EMPREENDIMENTO</div><div className="page-heading-row"><div><h1>Materiais do TAG</h1><p>Consulte os materiais oficiais e navegue para os dados que eles alimentam.</p></div><span className="verified-tag"><Building2 size={14}/> TAG Aclimação</span></div>
    <section className="materials-grid">{materials.map(({title,type,detail,icon:Icon,href,action,tone})=><article key={title} className="material-card"><div className={`material-icon ${tone}`}><Icon size={19}/></div><span className="material-type">{type}</span><h2>{title}</h2><p>{detail}</p><a href={href}>{action}<ArrowUpRight size={14}/></a></article>)}</section>
-   <section className="restricted-materials"><div><span className="page-kicker">DOCUMENTOS DE ACESSO CONTROLADO</span><h2>Materiais jurídicos</h2><p>Os arquivos recebidos estão identificados, mas não foram publicados como links abertos.</p></div><div className="restricted-list">{restricted.map(title=><div key={title}><span><LockKeyhole size={15}/>{title}</span><small>Arquivo oficial recebido · requer acesso autenticado</small></div>)}</div></section>
+   <section className="restricted-materials"><div><span className="page-kicker">DOCUMENTOS DE ACESSO CONTROLADO</span><h2>Materiais jurídicos</h2><p>Os arquivos recebidos estão identificados, mas não foram publicados como links abertos.</p></div><div className="restricted-list">{restricted.map(title=><div key={title}><span><Lock size={15}/>{title}</span><small>Arquivo oficial recebido · requer acesso autenticado</small></div>)}</div></section>
    <div className="library-note"><FileText size={15}/><span>A tabela de preços está referenciada como novembro/2026. Os valores e a disponibilidade não são tratados como atuais sem uma nova tabela e o espelho oficial correspondente.</span></div>
   </div>
  </main>
