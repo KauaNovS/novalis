@@ -43,12 +43,12 @@ export default function DevelopersPage() {
         </section>
 
         <div className={`company-grid ${layout === "list" ? "list-view" : ""}`}>
-          {filtered.map(company => <button key={company.id} className={`company-card ${selected===company.id ? "company-selected" : ""}`} onClick={()=>setSelected(selected===company.id ? null : company.id)} aria-expanded={selected===company.id}>
+          {filtered.map(company => <a key={company.id} href={`/developers/${company.id}`} className="company-card">
             <span className={`company-mark ${company.tone}`}>{company.initials}</span>
             <span className="company-copy"><strong>{company.name}</strong><small>{company.role}</small></span>
             <span className="company-project-count"><b>1</b><small>empreendimento</small></span>
             <ArrowUpRight size={18} className="company-arrow"/>
-          </button>)}
+          </a>)}
           {!filtered.length && <div className="empty-card"><Building2 size={25}/><strong>Nenhuma incorporadora encontrada</strong><span>Tente outro nome na busca.</span></div>}
         </div>
 
