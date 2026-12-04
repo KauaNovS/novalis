@@ -1,43 +1,220 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, Building2, Grid2X2, Image as Images, FileText, MapPin, CalendarDays, HelpCircle, BarChart3, Layers3 } from "lucide-react";
+import { useMemo, useState } from "react";
+import priceData from "@/data/tag-aclimacao-prices.json";
+import { ArrowRight, ArrowUpRight, BarChart3, BedDouble, Building2, CalendarDays, Check, ChevronDown, Clock3, FileText, Grid2X2, HelpCircle, Image as ImageIcon, MapPin, Search, SlidersHorizontal, TrendingUp, Users, X } from "lucide-react";
 
-const facts = [
-  {label:"Unidades no memorial", value:"169", detail:"128 HIS-2 · 24 R2V · 17 NR1-12", icon:Grid2X2},
-  {label:"Unidades com preço na tabela", value:"145", detail:"127 linhas · referência Nov/2026", icon:BarChart3},
-  {label:"Unidades sem preço informado", value:"24", detail:"R2V não consta na tabela recebida", icon:HelpCircle},
-  {label:"Disponibilidade", value:"A confirmar", detail:"Aguardando espelho atualizado", icon:Layers3},
+type PriceRow = (typeof priceData.rows)[number];
+type UnitItem = { id: number; code: string; floor: string; row: PriceRow };
+type FrameKey = "Todas" | "HIS-2" | "R2V" | "NR1-12";
+const officialMix: { key: Exclude<FrameKey, "Todas">; label: string; value: number; color: string; sourceLabel: string }[] = [
+  { key: "HIS-2", label: "HIS-2", value: 128, color: "#91c86b", sourceLabel: "HIS-2" },
+  { key: "R2V", label: "R2V", value: 24, color: "#9c81df", sourceLabel: "R2V" },
+  { key: "NR1-12", label: "NR1-12", value: 17, color: "#f2af68", sourceLabel: "NR na tabela" },
 ];
+const projectTotal = 169;
+const listedTotal = priceData.unitIdsCovered;
+const priceUnits: UnitItem[] = priceData.rows.flatMap((row) => row.unitIds.map((id) => ({
+  id,
+  code: String(id).padStart(4, "0"),
+  floor: row.floor,
+  row,
+})));
+const floorSort = (floor: string) => floor === "Subsolo" ? -2 : floor === "Térreo" ? -1 : parseInt(floor, 10) || 0;
+const floorOptions = [...new Set(priceUnits.map((unit) => unit.floor))].sort((a, b) => floorSort(a) - floorSort(b));
+const fullPriceValue = priceUnits.reduce((sum, unit) => sum + unit.row.payments.price, 0);
+const averagePrice = Math.round(fullPriceValue / priceUnits.length);
+const money = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }).format(value);
+const compactMoney = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", notation: "compact", maximumFractionDigits: 1 }).format(value);
+const share = (value: number) => ((value / projectTotal) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+const formatArea = (value: number) => value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function MixChart({ selected, onSelect }: { selected: FrameKey; onSelect: (value: FrameKey) => void }) {
+  const circumference = 2 * Math.PI * 70;
+  let used = 0;
+  return <div className="portfolio-mix-layout">
+    <div className="portfolio-donut-wrap">
+      <svg className="portfolio-donut" viewBox="0 0 190 190" role="img" aria-label="Composição das 169 unidades por enquadramento">
+        <circle cx="95" cy="95" r="70" fill="none" stroke="#edf0f4" strokeWidth="23" />
+        {officialMix.map((segment) => {
+          const dash = circumference * segment.value / projectTotal;
+          const offset = used;
+          used += dash;
+          return <circle key={segment.key} cx="95" cy="95" r="70" fill="none" stroke={segment.color} strokeWidth={selected === "Todas" || selected === segment.key ? 23 : 15} strokeDasharray={dash + " " + (circumference - dash)} strokeDashoffset={-offset} transform="rotate(-90 95 95)" className="portfolio-donut-segment" onClick={() => onSelect(selected === segment.key ? "Todas" : segment.key)} tabIndex={0} role="button" aria-label={segment.label + ": " + segment.value + " unidades"} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(selected === segment.key ? "Todas" : segment.key); }}>
+            <title>{segment.label}: {segment.value} unidades · {share(segment.value)}</title>
+          </circle>;
+        })}
+        <text x="95" y="89" textAnchor="middle" className="portfolio-donut-total">169</text>
+        <text x="95" y="109" textAnchor="middle" className="portfolio-donut-caption">unidades</text>
+      </svg>
+    </div>
+    <div className="portfolio-mix-legend">{officialMix.map((segment) => <button type="button" key={segment.key} className={selected === segment.key ? "is-selected" : ""} onClick={() => onSelect(selected === segment.key ? "Todas" : segment.key)}>
+      <span className="mix-label"><i style={{ background: segment.color }} />{segment.label}</span><strong>{segment.value}</strong><small>{share(segment.value)}</small>
+    </button>)}</div>
+  </div>;
+}
 
 export default function DashboardPage() {
-  const [period, setPeriod] = useState("Atual");
-  return <main className="catalog-page">
-    <header className="topline"><div className="breadcrumb"><span>NOVALIS Imóveis</span><b>/</b><strong>Painel do empreendimento</strong></div><span className="environment-pill"><i/> Dados documentais</span></header>
-    <div className="catalog-content dashboard-content">
-      <div className="page-kicker">PAINEL DO EMPREENDIMENTO · ACLIMAÇÃO</div>
-      <div className="page-heading-row"><div><h1>TAG Aclimação</h1><p>Visão comercial e técnica baseada nos documentos do empreendimento.</p></div><div className="period-switch">{["Atual","Nov/2026"].map(v=><button key={v} onClick={()=>setPeriod(v)} className={period===v?"active":""}>{v}</button>)}</div></div>
-      <section className="project-hero">
-        <div className="hero-copy"><span className="live-badge"><i/> EMPREENDIMENTO PILOTO</span><h2>Uma leitura clara<br/>do TAG Aclimação.</h2><p><MapPin size={15}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="hero-companies"><span>INCORPORAÇÃO</span><b>Five Engenharia</b><b>Migras</b></div></div>
-        <div className="hero-visual"><img className="hero-project-image" src="/tag-aclimacao/facade.jpg" alt="Imagem oficial do empreendimento TAG Aclimação"/><span>TAG ACLIMAÇÃO</span></div>
+  const [query, setQuery] = useState("");
+  const [frame, setFrame] = useState<FrameKey>("Todas");
+  const [floor, setFloor] = useState("Todos");
+  const [bedrooms, setBedrooms] = useState<"Todos" | "1" | "2">("Todos");
+  const [chartMode, setChartMode] = useState<"unidades" | "preco">("unidades");
+  const [selectedUnit, setSelectedUnit] = useState<UnitItem | null>(null);
+  const [activeCompany, setActiveCompany] = useState<string | null>(null);
+
+  const chartUnits = useMemo(() => priceUnits.filter((unit) => {
+    const normalizedUse = unit.row.use === "NR" ? "NR1-12" : unit.row.use;
+    const matchesFrame = frame === "Todas" || (frame === "R2V" ? false : normalizedUse === frame);
+    const matchesBedrooms = bedrooms === "Todos" || String(unit.row.bedrooms) === bedrooms;
+    const term = query.trim().toLowerCase();
+    const matchesQuery = !term || unit.code.toLowerCase().includes(term) || unit.floor.toLowerCase().includes(term) || unit.row.unitLabel.toLowerCase().includes(term);
+    return matchesFrame && matchesBedrooms && matchesQuery;
+  }), [frame, bedrooms, query]);
+
+  const visibleUnits = useMemo(() => chartUnits.filter((unit) => floor === "Todos" || unit.floor === floor), [chartUnits, floor]);
+  const floorData = useMemo(() => floorOptions.map((label) => {
+    const items = chartUnits.filter((unit) => unit.floor === label);
+    const total = items.reduce((sum, unit) => sum + unit.row.payments.price, 0);
+    return { label, count: items.length, average: items.length ? Math.round(total / items.length) : 0 };
+  }).filter((item) => item.count > 0), [chartUnits]);
+  const chartMax = Math.max(1, ...floorData.map((item) => chartMode === "unidades" ? item.count : item.average));
+  const selectedMix = officialMix.find((item) => item.key === frame);
+  const noPriceSelected = frame === "R2V";
+  const hasFilters = query.trim() || floor !== "Todos" || bedrooms !== "Todos" || frame !== "Todas";
+
+  function clearFilters() {
+    setQuery("");
+    setFloor("Todos");
+    setBedrooms("Todos");
+    setFrame("Todas");
+    setSelectedUnit(null);
+  }
+  function chooseFrame(key: FrameKey) {
+    setFrame(key === frame ? "Todas" : key);
+    setSelectedUnit(null);
+  }
+
+  return <main className="catalog-page portfolio-dashboard">
+    <header className="topline portfolio-topline">
+      <div className="breadcrumb"><span>NOVALIS</span><b>/</b><strong>Visão geral</strong></div>
+      <label className="portfolio-global-search"><Search size={15} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar unidade, andar ou enquadramento" aria-label="Buscar no painel" />{query && <button type="button" onClick={() => setQuery("")} aria-label="Limpar busca"><X size={14} /></button>}</label>
+      <div className="portfolio-top-actions"><span className="portfolio-period"><CalendarDays size={14} /> Tabela · Nov/2026</span><span className="portfolio-user">KS</span></div>
+    </header>
+
+    <div className="portfolio-shell">
+      <div className="portfolio-title-row">
+        <div><div className="page-kicker">PAINEL GERAL · PORTFÓLIO NOVALIS</div><h1>Visão geral</h1><p>O catálogo está operando com um empreendimento validado: TAG Aclimação.</p></div>
+        <label className="portfolio-project-select"><span>EMPREENDIMENTO</span><select aria-label="Empreendimento selecionado" value="tag-aclimacao" onChange={() => clearFilters()}><option value="tag-aclimacao">TAG Aclimação · São Paulo</option></select><ChevronDown size={14} /></label>
+      </div>
+
+      <section className="portfolio-hero">
+        <img src="/tag-aclimacao/facade.jpg" alt="Perspectiva oficial da fachada do TAG Aclimação" />
+        <div className="portfolio-hero-shade" />
+        <div className="portfolio-hero-content">
+          <div className="portfolio-hero-overline"><span><i /> PROJETO EM DESTAQUE</span><b><Check size={12} /> Fonte oficial</b></div>
+          <div className="portfolio-hero-main"><div><h2>TAG Aclimação</h2><p><MapPin size={15} /> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p></div><span className="portfolio-stage"><span>FASE INFORMADA</span><strong>Lançamento residencial</strong><small>Book comercial</small></span></div>
+          <div className="portfolio-hero-bottom"><span><Building2 size={15} /> Realização compartilhada</span><a href="/developers">Five Engenharia <b>·</b> Migras <ArrowUpRight size={14} /></a><a href="/projects">Ficha do projeto <ArrowRight size={14} /></a></div>
+        </div>
       </section>
-      <section className="metric-row dashboard-metrics" aria-label="Indicadores do TAG">{facts.map(({label,value,detail,icon:Icon})=><article key={label} className="metric-card interactive-metric"><div className="metric-top"><span>{label}</span><i><Icon size={16}/></i></div><strong>{value}</strong><small>{detail}</small></article>)}</section>
-      <div className="dashboard-columns">
-        <section className="panel-card inventory-panel"><div className="panel-heading"><div><span className="page-kicker">COMPOSIÇÃO DO PROJETO</span><h2>Unidades por enquadramento</h2></div><span className="document-tag"><FileText size={13}/> Memorial descritivo</span></div>
-          <div className="inventory-total"><strong>169</strong><span>unidades residenciais</span></div>
-          <div className="bar-group"><div><span><i className="his"/>HIS-2</span><b>128 <small>75,7%</small></b></div><div className="track"><i style={{width:"75.7%"}}/></div></div>
-          <div className="bar-group"><div><span><i className="r2v"/>R2V</span><b>24 <small>14,2%</small></b></div><div className="track"><i style={{width:"14.2%"}}/></div></div>
-          <div className="bar-group"><div><span><i className="nr"/>NR1-12</span><b>17 <small>10,1%</small></b></div><div className="track"><i style={{width:"10.1%"}}/></div></div>
-          <p className="source-caption">Classificação conforme memorial. O rótulo “NR” da tabela de preços permanece pendente de conciliação com “NR1-12”.</p>
+
+      <div className="portfolio-section-label"><span>INDICADORES DO EMPREENDIMENTO</span><small>Dados documentais · tabela de referência em novembro de 2026</small></div>
+      <section className="portfolio-kpis">
+        <button type="button" className="portfolio-kpi" onClick={clearFilters} aria-label="Limpar filtros e ver todas as unidades">
+          <span className="portfolio-kpi-icon blue"><Grid2X2 size={18} /></span><span className="portfolio-kpi-label">Unidades no memorial</span><strong>169</strong><small>1 torre · 11 pavimentos</small><ArrowUpRight size={15} />
+        </button>
+        <button type="button" className="portfolio-kpi" onClick={() => { setFrame("Todas"); setFloor("Todos"); setSelectedUnit(null); }} aria-label="Mostrar unidades cobertas pela tabela de preços">
+          <span className="portfolio-kpi-icon green"><FileText size={18} /></span><span className="portfolio-kpi-label">Com preço na tabela</span><strong>145</strong><small>127 linhas comerciais · Nov/2026</small><ArrowUpRight size={15} />
+        </button>
+        <button type="button" className="portfolio-kpi" onClick={() => chooseFrame("R2V")} aria-label="Mostrar unidades sem preço na tabela">
+          <span className="portfolio-kpi-icon violet"><HelpCircle size={18} /></span><span className="portfolio-kpi-label">Sem preço na tabela</span><strong>24</strong><small>Enquadramento R2V · memorial</small><ArrowUpRight size={15} />
+        </button>
+        <button type="button" className="portfolio-kpi" onClick={() => setSelectedUnit(null)} aria-label="Consultar situação do estoque">
+          <span className="portfolio-kpi-icon amber"><Clock3 size={18} /></span><span className="portfolio-kpi-label">Disponibilidade</span><strong className="portfolio-kpi-status">A confirmar</strong><small>Espelho oficial não carregado</small><ArrowUpRight size={15} />
+        </button>
+      </section>
+
+      <section className="portfolio-data-strip">
+        <article><span><TrendingUp size={15} /> Valor nominal coberto pela tabela</span><strong>{compactMoney(fullPriceValue)}</strong><small>145 unidades · não representa valor vendido</small></article>
+        <article><span><BarChart3 size={15} /> Preço médio de tabela</span><strong>{money(averagePrice)}</strong><small>Preço por identificador · referência Nov/2026</small></article>
+        <article><span><HelpCircle size={15} /> Valor vendido no Novalis</span><strong className="portfolio-unavailable">Sem registro confirmado</strong><small>Negócios ainda não vinculados às unidades do TAG</small></article>
+        <article><span><CalendarDays size={15} /> Data de entrega</span><strong className="portfolio-unavailable">Consultar Quadro Resumo</strong><small>Data não cadastrada neste painel</small></article>
+      </section>
+
+      <div className="portfolio-filterbar">
+        <div className="portfolio-filter-title"><SlidersHorizontal size={15} /><strong>Filtros do painel</strong></div>
+        <div className="portfolio-filter-group" aria-label="Filtrar enquadramento">
+          <span>Enquadramento</span>
+          {(["Todas", "HIS-2", "R2V", "NR1-12"] as FrameKey[]).map((key) => <button type="button" key={key} className={frame === key ? "active" : ""} onClick={() => setFrame(key)}>{key === "Todas" ? "Todos" : key === "NR1-12" ? "NR · tabela" : key}</button>)}
+        </div>
+        <div className="portfolio-filter-group" aria-label="Filtrar tipologia">
+          <span>Tipologia</span>
+          {(["Todos", "1", "2"] as const).map((key) => <button type="button" key={key} className={bedrooms === key ? "active" : ""} onClick={() => setBedrooms(key)}>{key === "Todos" ? "Todas" : key + " dorm."}</button>)}
+        </div>
+        <label className="portfolio-floor-filter"><span>Pavimento</span><select value={floor} onChange={(event) => setFloor(event.target.value)}><option>Todos</option>{floorOptions.map((option) => <option key={option}>{option}</option>)}</select><ChevronDown size={13} /></label>
+        {hasFilters && <button type="button" className="portfolio-clear-filter" onClick={clearFilters}><X size={13} /> Limpar</button>}
+      </div>
+
+      <div className="portfolio-chart-grid">
+        <section className="portfolio-card portfolio-mix-card">
+          <header className="portfolio-card-heading"><div><span className="page-kicker">COMPOSIÇÃO DO PROJETO</span><h2>Unidades por enquadramento</h2><p>Selecione um segmento para filtrar a tabela abaixo.</p></div><span className="portfolio-source-chip"><FileText size={12} /> Memorial</span></header>
+          <MixChart selected={frame} onSelect={chooseFrame} />
+          <div className="portfolio-card-note">O memorial registra 169 unidades. A tabela traz 145 identificadores; R2V não consta nela e “NR” ainda depende de conciliação com “NR1-12”.</div>
         </section>
-        <section className="panel-card price-panel"><div className="panel-heading"><div><span className="page-kicker">REFERÊNCIA COMERCIAL</span><h2>Tabela de preços</h2></div><CalendarDays size={17}/></div>
-          <p className="price-date">{period === "Atual" ? "Última referência documental" : "Novembro · 2026"}</p><strong className="price-range">R$ 290 mil <span>—</span> R$ 650 mil</strong><p className="source-caption">Faixa observada nas linhas recebidas em novembro/2026. Preço de tabela não representa valor vendido nem disponibilidade atual.</p>
-          <Link href="/units" className="text-link">Consultar valores por andar <ArrowUpRight size={15}/></Link>
+
+        <section className="portfolio-card portfolio-floor-card">
+          <header className="portfolio-card-heading"><div><span className="page-kicker">TABELA OFICIAL · NOV/2026</span><h2>Referência por pavimento</h2><p>Os pavimentos são inferidos pelo identificador da unidade.</p></div><div className="portfolio-chart-mode"><button type="button" className={chartMode === "unidades" ? "active" : ""} onClick={() => setChartMode("unidades")}>Unidades</button><button type="button" className={chartMode === "preco" ? "active" : ""} onClick={() => setChartMode("preco")}>Preço médio</button></div></header>
+          <div className="portfolio-floor-chart">
+            {floorData.map((item) => <button type="button" key={item.label} className={"portfolio-floor-row" + (floor === item.label ? " selected" : "")} onClick={() => setFloor(floor === item.label ? "Todos" : item.label)} title={"Filtrar " + item.label}>
+              <span className="portfolio-floor-name">{item.label}</span><span className="portfolio-floor-track"><i style={{ width: Math.max(3, (chartMode === "unidades" ? item.count : item.average) / chartMax * 100) + "%" }} /></span><strong>{chartMode === "unidades" ? item.count + " un." : compactMoney(item.average)}</strong><small>{chartMode === "unidades" ? compactMoney(item.average) : item.count + " un."}</small>
+            </button>)}
+            {!floorData.length && <div className="portfolio-chart-empty"><HelpCircle size={18} /><b>Sem unidades nessa combinação.</b><span>A tabela não possui preço registrado para o enquadramento R2V.</span></div>}
+          </div>
+          <div className="portfolio-card-note">Média calculada com as unidades identificadas na tabela. Selecione uma barra para limitar a busca ao andar.</div>
         </section>
       </div>
-      <section className="quick-links"><Link href="/units"><span><Grid2X2/></span><div><b>Espelho de unidades</b><small>Matriz interativa por andar e final</small></div><ArrowUpRight size={16}/></Link><Link href="/projects"><span><Building2/></span><div><b>Ficha do empreendimento</b><small>Características, plantas e implantação</small></div><ArrowUpRight size={16}/></Link><Link href="/documents"><span><Images/></span><div><b>Galeria e materiais</b><small>Imagens, plantas e documentos</small></div><ArrowUpRight size={16}/></Link></section>
-      <div className="dashboard-foot"><HelpCircle size={15}/> Não há espelho oficial de disponibilidade carregado. As unidades não são marcadas como disponíveis, reservadas ou vendidas até a atualização dessa fonte.</div>
+
+      <section className="portfolio-card portfolio-typology-card">
+        <header className="portfolio-card-heading"><div><span className="page-kicker">TIPOLOGIAS DO MEMORIAL</span><h2>Distribuição por dormitórios</h2><p>Contagem oficial do empreendimento; não depende da tabela de preço.</p></div><span className="portfolio-source-chip"><FileText size={12} /> Memorial</span></header>
+        <div className="portfolio-typology-grid">
+          <button type="button" className={bedrooms === "1" ? "selected" : ""} onClick={() => setBedrooms(bedrooms === "1" ? "Todos" : "1")}><i><BedDouble size={19} /></i><span>1 dormitório</span><strong>148</strong><small>unidades · {share(148)}</small><b className="typology-track"><i style={{ width: share(148) }} /></b></button>
+          <button type="button" className={bedrooms === "2" ? "selected" : ""} onClick={() => setBedrooms(bedrooms === "2" ? "Todos" : "2")}><i><BedDouble size={19} /></i><span>2 dormitórios</span><strong>21</strong><small>unidades · {share(21)}</small><b className="typology-track"><i style={{ width: share(21) }} /></b></button>
+          <div className="portfolio-typology-note"><b>Plantas e variações</b><p>As plantas padrão e integradas estão disponíveis na ficha do projeto. O material não associa cada variação a todos os finais.</p><Link href="/projects#plantas">Abrir plantas <ArrowUpRight size={14} /></Link></div>
+        </div>
+      </section>
+
+      <div className="portfolio-lower-grid">
+        <section className="portfolio-card portfolio-responsibles">
+          <header className="portfolio-card-heading"><div><span className="page-kicker">EMPRESAS DO PROJETO</span><h2>Incorporadoras e realização</h2><p>O TAG é apresentado como empreendimento compartilhado.</p></div><Users size={17} /></header>
+          <div className="portfolio-company-list">
+            {["Five Engenharia", "Migras"].map((company, index) => <Link key={company} href="/developers" onClick={() => setActiveCompany(company)} className={activeCompany === company ? "selected" : ""}><span className={"portfolio-company-mark company-" + index}>{company.slice(0, 1)}</span><span><b>{company}</b><small>{index === 0 ? "Realização / incorporação" : "Realização / incorporação"}</small></span><ArrowUpRight size={15} /></Link>)}
+          </div>
+          {activeCompany && <div className="portfolio-company-feedback"><Check size={13} /> {activeCompany} selecionada · dados vinculados ao TAG Aclimação.</div>}
+        </section>
+        <section className="portfolio-card portfolio-status-card">
+          <header className="portfolio-card-heading"><div><span className="page-kicker">STATUS E ATUALIZAÇÃO</span><h2>Situação do empreendimento</h2><p>Informação comercial e estoque são fontes diferentes.</p></div><Clock3 size={17} /></header>
+          <div className="portfolio-status-row"><span className="status-mark launch"><Building2 size={15} /></span><div><b>Lançamento residencial</b><small>Indicado no book comercial oficial</small></div><span className="status-tag">Documental</span></div>
+          <div className="portfolio-status-row"><span className="status-mark pending"><HelpCircle size={15} /></span><div><b>Estoque sem confirmação</b><small>Disponibilidade deve vir do espelho atualizado</small></div><Link href="/units" aria-label="Abrir espelho"><ArrowUpRight size={15} /></Link></div>
+          <div className="portfolio-status-row"><span className="status-mark pending"><CalendarDays size={15} /></span><div><b>Entrega a confirmar</b><small>Consultar o Quadro Resumo do contrato</small></div><Link href="/documents" aria-label="Abrir materiais"><ArrowUpRight size={15} /></Link></div>
+        </section>
+      </div>
+
+      <section className="portfolio-card portfolio-units-card">
+        <header className="portfolio-card-heading"><div><span className="page-kicker">CONSULTA RÁPIDA</span><h2>Unidades na tabela</h2><p>{visibleUnits.length} de {listedTotal} identificadores após filtros · preços de referência, não disponibilidade.</p></div><Link href="/units" className="portfolio-open-table">Abrir espelho completo <ArrowRight size={14} /></Link></header>
+        <div className="portfolio-units-table-wrap">
+          <table className="portfolio-units-table"><thead><tr><th>Unidade</th><th>Pavimento</th><th>Tipologia</th><th>Área</th><th>Enquadramento</th><th>Preço tabela</th><th /></tr></thead><tbody>
+          {visibleUnits.slice(0, 10).map((unit) => <tr key={unit.id} className={selectedUnit?.id === unit.id ? "selected" : ""} onClick={() => setSelectedUnit(unit)}>
+            <td><button type="button" onClick={(event) => { event.stopPropagation(); setSelectedUnit(unit); }}>{unit.code}</button></td><td>{unit.floor}</td><td>{unit.row.bedrooms} dorm.</td><td>{formatArea(unit.row.areaM2)} m²</td><td><span className={"portfolio-frame-pill " + (unit.row.use === "HIS-2" ? "his" : "nr")}>{unit.row.use === "NR" ? "NR · tabela" : unit.row.use}</span></td><td><strong>{money(unit.row.payments.price)}</strong></td><td><ArrowUpRight size={14} /></td>
+          </tr>)}
+          {!visibleUnits.length && <tr><td colSpan={7} className="portfolio-no-results">{noPriceSelected ? "As 24 unidades R2V do memorial não possuem preço ou identificador nesta tabela." : "Nenhuma unidade encontrada. Ajuste os filtros."}</td></tr>}
+          </tbody></table>
+        </div>
+        {selectedUnit && <div className="portfolio-unit-selection"><img src={selectedUnit.row.bedrooms === 2 ? "/tag-aclimacao/planta-2-dorm.jpg" : "/tag-aclimacao/planta-1-dorm.jpg"} alt={"Planta de " + selectedUnit.row.bedrooms + " dormitório(s)"} /><div><span className="page-kicker">UNIDADE SELECIONADA</span><h3>Unidade {selectedUnit.code} · {selectedUnit.floor}</h3><p>{selectedUnit.row.bedrooms} dormitório(s) · {formatArea(selectedUnit.row.areaM2)} m² · enquadramento {selectedUnit.row.use === "NR" ? "NR da tabela (em conciliação)" : selectedUnit.row.use}</p><strong>{money(selectedUnit.row.payments.price)} <small>valor de tabela · Nov/2026</small></strong><span className="portfolio-unit-pending"><HelpCircle size={13} /> Disponibilidade a confirmar pelo espelho atualizado</span></div><button type="button" onClick={() => setSelectedUnit(null)} aria-label="Fechar unidade"><X size={16} /></button></div>}
+        <div className="portfolio-table-footnote"><span><FileText size={13} /> Fonte: Tabela TAG Aclimação · novembro/2026.</span><span>Andar inferido pelo identificador. Estoque não é inferido a partir da tabela.</span></div>
+      </section>
+
+      <footer className="portfolio-footer"><span><Check size={13} /> Empreendimento verificado com os materiais oficiais fornecidos.</span><span>Última tabela analisada: {priceData.tableDate} · Espelho de disponibilidade pendente</span></footer>
     </div>
   </main>;
 }
