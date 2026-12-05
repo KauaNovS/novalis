@@ -96,8 +96,6 @@ export default function ProjectDocumentsPage() {
     formData.append("name", docName || file.name);
     formData.append("type", getDocumentType(file.type, file.name));
     formData.append("projectId", id as string);
-    formData.append("uploadedBy", "admin@demo.com");
-
     try {
       const res = await fetch("/api/documents/upload", {
         method: "POST",

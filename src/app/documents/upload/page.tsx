@@ -58,8 +58,6 @@ function UploadDocumentForm() {
     formData.append("name", name || file.name);
     formData.append("type", type);
     formData.append("projectId", projectId);
-    formData.append("uploadedBy", "admin@demo.com");
-
     try {
       const res = await fetch("/api/documents/upload", {
         method: "POST",
