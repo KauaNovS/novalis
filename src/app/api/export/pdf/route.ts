@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import { getUserFromRequest } from '@/lib/auth';
+import { unitTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -48,7 +49,7 @@ async function GETHandler(req: NextRequest) {
       case 'units':
         title = 'Relatório de Unidades';
         records = await prisma.unit.findMany({
-          where,
+          where: unitTenantWhere(user, where),
           select: { id: true, unitNumber: true, status: true },
           orderBy: { createdAt: 'desc' },
           take: 100,

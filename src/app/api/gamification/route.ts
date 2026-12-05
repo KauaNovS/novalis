@@ -8,7 +8,9 @@ async function GETHandler(req: NextRequest) {
     const user = await getUserFromRequest(req);
     if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const profiles = await prisma.gamificationProfile.findMany({
-      where: user.role === 'MASTER' ? {} : { user: { organizationId: user.organizationId || '__no_organization__' } },
+      where: user.role === 'MASTER' ? {} : user.organizationId
+        ? { user: { organizationId: user.organizationId } }
+        : { user: { id: { in: [] } } },
       include: {
         user: {
           select: { name: true },

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
+import { canReadUnit } from '@/lib/api-auth';
 
 async function GETHandler(
   req: NextRequest,
@@ -30,6 +31,10 @@ async function GETHandler(
 
     if (!deal) {
       return NextResponse.json({ error: 'Negócio não encontrado' }, { status: 404 });
+    }
+
+    if (deal.unitId && !(await canReadUnit(req, deal.unitId))) {
+      return NextResponse.json({ ...deal, unit: null });
     }
 
     return NextResponse.json(deal);
@@ -60,6 +65,12 @@ async function PATCHHandler(
     const data: Record<string, unknown> = {};
     for (const field of ['title', 'stage', 'value', 'probability', 'unitId'] as const) {
       if (field in body) data[field] = body[field];
+    }
+    if (typeof body.unitId === 'string' && body.unitId && !(await canReadUnit(req, body.unitId))) {
+      return NextResponse.json({ error: 'Unidade não encontrada' }, { status: 404 });
+    }
+    if (body.unitId !== undefined && body.unitId !== null && typeof body.unitId !== 'string') {
+      return NextResponse.json({ error: 'Unidade inválida' }, { status: 400 });
     }
     const deal = await prisma.deal.update({ where: { id }, data });
 

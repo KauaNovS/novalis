@@ -37,6 +37,10 @@ PostgreSQL/Prisma é o estado declarado no repositório. Row-Level Security pode
 - Tornar obrigatório gradualmente, monitorando violações.
 - Manter migração reversível quando possível; não usar `db push --accept-data-loss` em produção.
 
+## Estado aplicado na Etapa 05
+
+Sem alteração estrutural, os filtros Prisma limitam `Project`/`Unit` à organização do usuário e tratam `MASTER` explicitamente. Fichas ativas sem vínculo de tenant oferecem somente dados descritivos de catálogo; preço, status de estoque, planta privada e documentos não entram nesse acesso. A relação atual de parceria não aponta para `Project`; portanto, corretores de organizações diferentes ainda não recebem acesso granular. Não relaxar o filtro com base apenas em `PartnerProject.name`.
+
 ## Testes mínimos
 
 - Usuário da organização A não lê/edita/exporta documentos, clientes, unidades internas ou atividades de B.

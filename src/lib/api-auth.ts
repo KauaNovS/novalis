@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getPartnerFromRequest, getUserFromRequest } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { projectTenantWhere, unitTenantWhere } from '@/lib/tenant-scope.mjs';
 
 type ApiHandler = (...args: any[]) => Promise<Response> | Response;
 
@@ -37,11 +38,30 @@ export async function canWriteProject(request: Request, projectId: string): Prom
   const user = await getUserFromRequest(request);
   if (!user) return false;
   const project = await prisma.project.findFirst({
-    where: { id: projectId, status: { not: 'ARCHIVED' } },
+    where: projectTenantWhere(user, { id: projectId, status: { not: 'ARCHIVED' } }),
     select: { id: true, organizationId: true },
   });
-  if (!project) return false;
-  return user.role === 'MASTER' || Boolean(user.organizationId && project.organizationId === user.organizationId);
+  return Boolean(project);
+}
+
+export async function canReadProject(request: Request, projectId: string): Promise<boolean> {
+  const user = await getUserFromRequest(request);
+  if (!user) return false;
+  const project = await prisma.project.findFirst({
+    where: projectTenantWhere(user, { id: projectId, status: { not: 'ARCHIVED' } }),
+    select: { id: true },
+  });
+  return Boolean(project);
+}
+
+export async function canReadUnit(request: Request, unitId: string): Promise<boolean> {
+  const user = await getUserFromRequest(request);
+  if (!user) return false;
+  const unit = await prisma.unit.findFirst({
+    where: unitTenantWhere(user, { id: unitId, status: { not: 'ARCHIVED' } }),
+    select: { id: true },
+  });
+  return Boolean(unit);
 }
 
 export async function canWriteUnit(request: Request, unitId: string): Promise<boolean> {

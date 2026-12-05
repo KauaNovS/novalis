@@ -10,7 +10,7 @@ async function GETHandler(req: NextRequest) {
   }
 
     const orgs = await prisma.organization.findMany({
-    where: user.role === 'MASTER' ? {} : { id: user.organizationId || '__no_organization__' },
+    where: user.role === 'MASTER' ? {} : user.organizationId ? { id: user.organizationId } : { id: { in: [] } },
     select: {
       id: true,
       name: true,

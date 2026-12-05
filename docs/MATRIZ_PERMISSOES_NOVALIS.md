@@ -24,3 +24,10 @@ Legenda: **próprio** = atribuído ao usuário; **equipe** = equipe autorizada; 
 - Definir dados sensíveis e quem pode exportá-los.
 - Converter cada célula em policy testável e casos de autorização/negação.
 
+## Aplicado no código atual (Etapa 05)
+
+- A ficha ativa do catálogo é descritiva e compartilhada; a leitura de unidades, documentos, torres e estoque fica limitada à organização proprietária ou `MASTER`.
+- Parceiros autenticados continuam no modelo legado e só consultam seus próprios registros `PartnerProject`; não recebem acesso ao catálogo nem às unidades até existir concessão relacional aprovada.
+- Clientes, negócios e atividades permanecem limitados ao usuário atribuído nesta etapa.
+- `MASTER` é obtido da conta ativa no banco; ações administrativas ainda precisam de MFA e auditoria durável.
+

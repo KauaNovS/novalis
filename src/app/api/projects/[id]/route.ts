@@ -1,7 +1,9 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { canWriteProject } from '@/lib/api-auth';
+import { canReadProject, canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(
   req: NextRequest,
@@ -9,9 +11,28 @@ async function GETHandler(
 ) {
   try {
     const { id } = await params;
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+
+    const canReadPrivateData = await canReadProject(req, id);
+    if (!canReadPrivateData) {
+      const publicProject = await prisma.project.findFirst({
+        where: { id, status: 'ACTIVE' },
+        select: {
+          id: true, name: true, slug: true, description: true, projectStage: true,
+          address: true, addressNumber: true, neighborhood: true, city: true, state: true,
+          deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true,
+          developer: { select: { id: true, name: true } },
+          builder: { select: { id: true, name: true } },
+          images: { orderBy: { order: 'asc' } },
+        },
+      });
+      if (!publicProject) return NextResponse.json({ error: 'Projeto não encontrado' }, { status: 404 });
+      return NextResponse.json({ ...publicProject, units: [], towers: [], documents: [], isPublicCatalogOnly: true });
+    }
 
     const project = await prisma.project.findFirst({
-      where: { id, status: { not: 'ARCHIVED' } },
+      where: projectTenantWhere(user, { id, status: { not: 'ARCHIVED' } }),
       include: {
         developer: { select: { id: true, name: true } },
         builder: { select: { id: true, name: true } },

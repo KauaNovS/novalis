@@ -12,7 +12,7 @@ O NOVALIS tem uma aplicação Next.js com Prisma/PostgreSQL, módulos de catálo
 
 - Branch local: `codex/novalis-incorporadoras-ui`.
 - HEAD: `c10e717 chore: stabilize core build and dependencies`.
-- Commits locais à frente do upstream: `a01d10e` e `c10e717` (2 commits).
+- No retrato original deste relatório: `a01d10e` e `c10e717` (2 commits). Após o commit `fb7615b` de documentação, o checkout ficou 3 commits à frente de `origin/codex/novalis-incorporadoras-ui`.
 - Upstream configurado: `origin/codex/novalis-incorporadoras-ui`.
 - Checkout sem alterações locais ou arquivos não rastreados na inspeção.
 - O checkout é shallow: o histórico completo não está disponível localmente.
@@ -45,7 +45,7 @@ O NOVALIS tem uma aplicação Next.js com Prisma/PostgreSQL, módulos de catálo
 - Entidades Prisma incluem `User`, `Team`, `Organization`, `Project`, `Developer`, `Builder`, `PartnerCompany`, `PartnerProject`, `Tower`, `Unit`, `PriceHistory`, `StatusHistory`, `Document`, `Planta`, `Importacao` e `ImportEvidence`, além de entidades de CRM.
 - Existem dados de demonstração explícitos no seed (`demo-org`, `admin@demo.com`, `broker@demo.com`, `cliente@demo.com`). Isso não confirma que os dados TAG vistos na interface sejam lidos do banco de produção.
 - A tela de incorporadoras descreve cadastro demonstrativo limitado ao TAG Aclimação.
-- As páginas de envio de documentos ainda montam `uploadedBy=admin@demo.com`, embora a rota de API substitua o valor recebido pelo usuário autenticado. Deve-se remover essa inconsistência da interface.
+- As páginas de envio de documentos montavam `uploadedBy=admin@demo.com` antes de `fb7615b`; esse commit removeu o valor fixo e a API associa o documento à identidade autenticada.
 - TAG oficial continua sendo a referência de negócio informada pelo usuário: 169 unidades no total e categorias 128 HIS-2, 24 R2V e 17 NR. Essa informação não foi reconciliada com o banco remoto nesta inspeção.
 
 ## Automação e qualidade
@@ -68,6 +68,7 @@ O NOVALIS tem uma aplicação Next.js com Prisma/PostgreSQL, módulos de catálo
 9. Revisão estática independente encontrou rotas autenticadas sem filtro de tenant em projetos, projeto por ID, unidades e equipes; equipe também pode aceitar vínculo de usuário sem validar organização. Login sozinho não protege dados entre empresas.
 10. `User` concentra um único `organizationId` e `teamId`; isso não representa usuário com múltiplos vínculos. `Project` tem uma única organização e `PartnerProject` mantém nome de projeto textual separado do catálogo real.
 11. Atualização administrativa de usuário aceita papel/organização/equipe do corpo da requisição e exige validação de compatibilidade e de permissão por escopo.
+12. Arquivos enviados ficavam em `public/uploads`, permitindo leitura direta por URL; não havia endpoint de download que verificasse autorização. A etapa 05 criou reescrita protegida e consulta de vínculo antes de servir arquivos.
 
 ## Decisões imediatas
 

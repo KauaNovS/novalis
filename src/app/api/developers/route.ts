@@ -6,8 +6,12 @@ import { prisma } from '@/lib/prisma';
 async function GETHandler(req: NextRequest) {
   try {
     const developers = await prisma.developer.findMany({
+      where: { active: true },
       orderBy: { name: 'asc' },
-      include: { _count: { select: { projects: true } } },
+      select: {
+        id: true, name: true, description: true, website: true, logo: true,
+        _count: { select: { projects: { where: { status: 'ACTIVE' } } } },
+      },
     });
     return NextResponse.json(developers);
   } catch (error: any) {

@@ -2,6 +2,7 @@ import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
+import { projectTenantWhere, unitTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -20,10 +21,10 @@ async function GETHandler(req: NextRequest) {
       recentClients,
       recentDeals,
     ] = await Promise.all([
-      prisma.project.count({ where: { status: { not: 'ARCHIVED' } } }),
-      prisma.unit.count({ where: { project: { status: { not: 'ARCHIVED' } } } }),
-      prisma.unit.count({ where: { status: 'AVAILABLE', project: { status: { not: 'ARCHIVED' } } } }),
-      prisma.unit.count({ where: { status: 'SOLD', project: { status: { not: 'ARCHIVED' } } } }),
+      prisma.project.count({ where: projectTenantWhere(user, { status: { not: 'ARCHIVED' } }) }),
+      prisma.unit.count({ where: unitTenantWhere(user, { project: { is: { status: { not: 'ARCHIVED' } } } }) }),
+      prisma.unit.count({ where: unitTenantWhere(user, { status: 'AVAILABLE', project: { is: { status: { not: 'ARCHIVED' } } } }) }),
+      prisma.unit.count({ where: unitTenantWhere(user, { status: 'SOLD', project: { is: { status: { not: 'ARCHIVED' } } } }) }),
       prisma.client.count({ where: { assignedTo: user.id } }),
       prisma.deal.count({ where: { assignedTo: user.id } }),
       prisma.deal.aggregate({
@@ -33,8 +34,10 @@ async function GETHandler(req: NextRequest) {
       prisma.unit.groupBy({
         by: ['status'],
         _count: true,
+        where: unitTenantWhere(user),
       }),
       prisma.project.findMany({
+        where: projectTenantWhere(user),
         orderBy: { createdAt: 'desc' },
         take: 5,
       }),

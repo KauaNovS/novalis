@@ -2,6 +2,8 @@ import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { unitTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -12,7 +14,9 @@ async function GETHandler(req: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');
 
-    const where: any = { status: { not: 'ARCHIVED' }, project: { status: { not: 'ARCHIVED' } } };
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const where: any = unitTenantWhere(user, { status: { not: 'ARCHIVED' }, project: { is: { status: { not: 'ARCHIVED' } } } });
 
     if (status) where.status = status;
     if (projectId) where.projectId = projectId;

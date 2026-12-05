@@ -1,7 +1,7 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { canWriteUnit } from '@/lib/api-auth';
+import { canReadUnit, canWriteUnit } from '@/lib/api-auth';
 
 async function GETHandler(
   req: NextRequest,
@@ -9,6 +9,7 @@ async function GETHandler(
 ) {
   try {
     const { id } = await params;
+    if (!(await canReadUnit(req, id))) return NextResponse.json({ error: 'Unidade não encontrada' }, { status: 404 });
 
     const unit = await prisma.unit.findUnique({
       where: { id },

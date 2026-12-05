@@ -4,13 +4,22 @@ import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
 import { createNotification } from '@/lib/notifications';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const projects = await prisma.project.findMany({
-      where: { status: { not: 'ARCHIVED' } },
+      // ACTIVE é a ficha pública do catálogo; DRAFT e dados internos ficam no tenant.
+      where: user.role === 'MASTER'
+        ? { status: { not: 'ARCHIVED' } }
+        : { status: 'ACTIVE' },
       orderBy: { createdAt: 'desc' },
-      include: {
+      select: {
+        id: true, name: true, slug: true, description: true, status: true, projectStage: true,
+        address: true, addressNumber: true, neighborhood: true, city: true, state: true,
+        deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true, createdAt: true,
         _count: { select: { units: true, towers: true } },
         developer: { select: { id: true, name: true } },
         builder: { select: { id: true, name: true } },

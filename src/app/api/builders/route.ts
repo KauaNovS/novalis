@@ -5,9 +5,11 @@ import { prisma } from '@/lib/prisma';
 async function GETHandler(req: NextRequest) {
   try {
     const builders = await prisma.builder.findMany({
+      where: { active: true },
       orderBy: { name: 'asc' },
-      include: {
-        _count: { select: { projects: true } },
+      select: {
+        id: true, name: true, description: true, website: true, logo: true,
+        _count: { select: { projects: { where: { status: 'ACTIVE' } } } },
       },
     });
     return NextResponse.json(builders);

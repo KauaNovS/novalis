@@ -2,6 +2,8 @@ import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -11,6 +13,10 @@ async function GETHandler(req: NextRequest) {
     if (!projectId) {
       return NextResponse.json({ error: 'projectId é obrigatório' }, { status: 400 });
     }
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const project = await prisma.project.findFirst({ where: projectTenantWhere(user, { id: projectId, status: { not: 'ARCHIVED' } }), select: { id: true } });
+    if (!project) return NextResponse.json({ error: 'Empreendimento não encontrado' }, { status: 404 });
 
     const towers = await prisma.tower.findMany({
       where: { projectId },

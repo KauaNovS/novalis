@@ -10,12 +10,17 @@ async function GETHandler(
   try {
     const { id } = await params;
 
-    const builder = await prisma.builder.findUnique({
+    const builder = await prisma.builder.findFirst({
       where: { id },
-      include: {
+      select: {
+        id: true, name: true, description: true, website: true, logo: true, active: true,
         projects: {
+          where: { status: 'ACTIVE' },
           orderBy: { createdAt: 'desc' },
-          include: {
+          select: {
+            id: true, name: true, slug: true, description: true, status: true,
+            projectStage: true, neighborhood: true, city: true, state: true,
+            deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true,
             _count: { select: { units: true } },
             developer: {
               select: { id: true, name: true, logo: true },
