@@ -5,6 +5,7 @@ node_modules/
 
 # Testing
 /coverage
+/backend/coverage/
 .nyc_output
 
 # Production
@@ -52,6 +53,7 @@ uploads/
 # Cache
 .cache
 .parcel-cache
+.npm-cache/
 
 # Prisma
 .env.*.local
