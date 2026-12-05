@@ -1,7 +1,8 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const projectId = searchParams.get('projectId');
@@ -21,3 +22,5 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message || 'Erro ao carregar documentos' }, { status: 500 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);

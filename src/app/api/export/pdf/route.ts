@@ -1,9 +1,13 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const { searchParams } = new URL(req.url);
     const type = searchParams.get('type') || 'clients';
     const startDate = searchParams.get('start');
@@ -26,7 +30,7 @@ export async function GET(req: NextRequest) {
       case 'clients':
         title = 'Relatório de Clientes';
         records = await prisma.client.findMany({
-          where,
+          where: { ...where, assignedTo: user.id },
           select: { id: true, name: true, status: true },
           orderBy: { createdAt: 'desc' },
           take: 100, // limita para não pesar
@@ -35,7 +39,7 @@ export async function GET(req: NextRequest) {
       case 'deals':
         title = 'Relatório de Negócios';
         records = await prisma.deal.findMany({
-          where,
+          where: { ...where, assignedTo: user.id },
           select: { id: true, title: true, stage: true },
           orderBy: { createdAt: 'desc' },
           take: 100,
@@ -105,3 +109,5 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message || 'Erro ao gerar PDF' }, { status: 500 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);

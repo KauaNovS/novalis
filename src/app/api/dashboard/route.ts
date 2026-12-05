@@ -1,8 +1,12 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const [
       totalProjects,
       totalUnits,
@@ -16,15 +20,15 @@ export async function GET(req: NextRequest) {
       recentClients,
       recentDeals,
     ] = await Promise.all([
-      prisma.project.count(),
-      prisma.unit.count(),
-      prisma.unit.count({ where: { status: 'AVAILABLE' } }),
-      prisma.unit.count({ where: { status: 'SOLD' } }),
-      prisma.client.count(),
-      prisma.deal.count(),
+      prisma.project.count({ where: { status: { not: 'ARCHIVED' } } }),
+      prisma.unit.count({ where: { project: { status: { not: 'ARCHIVED' } } } }),
+      prisma.unit.count({ where: { status: 'AVAILABLE', project: { status: { not: 'ARCHIVED' } } } }),
+      prisma.unit.count({ where: { status: 'SOLD', project: { status: { not: 'ARCHIVED' } } } }),
+      prisma.client.count({ where: { assignedTo: user.id } }),
+      prisma.deal.count({ where: { assignedTo: user.id } }),
       prisma.deal.aggregate({
         _sum: { value: true },
-        where: { stage: { not: 'CLOSED_LOST' } },
+        where: { stage: { not: 'CLOSED_LOST' }, assignedTo: user.id },
       }),
       prisma.unit.groupBy({
         by: ['status'],
@@ -35,10 +39,12 @@ export async function GET(req: NextRequest) {
         take: 5,
       }),
       prisma.client.findMany({
+        where: { assignedTo: user.id },
         orderBy: { createdAt: 'desc' },
         take: 5,
       }),
       prisma.deal.findMany({
+        where: { assignedTo: user.id },
         orderBy: { createdAt: 'desc' },
         take: 5,
         include: { client: { select: { name: true } } },
@@ -65,3 +71,5 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);

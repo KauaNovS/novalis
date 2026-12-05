@@ -1,3 +1,4 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 
 const fmtBACEN = (d: Date) =>
@@ -94,7 +95,7 @@ const HISTORICO_OFICIAL = {
   ],
 };
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     // Séries recentes do BACEN (últimos 14 meses)
     // 432   = Meta Selic % a.a. (COPOM) — valor direto em % a.a.
@@ -267,3 +268,5 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message || 'Erro interno' }, { status: 500 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);

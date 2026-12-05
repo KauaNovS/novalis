@@ -1,8 +1,9 @@
+import { withRoles } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -41,3 +42,5 @@ export async function PUT(
 
   return NextResponse.json(updated);
 }
+
+export const PUT = withRoles(['MASTER'], PUTHandler);

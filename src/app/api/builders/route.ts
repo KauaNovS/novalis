@@ -1,7 +1,8 @@
+import { withRoles, withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const builders = await prisma.builder.findMany({
       orderBy: { name: 'asc' },
@@ -15,7 +16,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const { name, legalName, document, description, website, logo } = body;
@@ -40,3 +41,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withRoles(['MASTER'], POSTHandler);

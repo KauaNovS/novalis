@@ -3,7 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
-import pino from 'pino';
+import { pino } from 'pino';
 import intelligenceRouter from './modules/api/intelligenceRoutes.js';
 
 dotenv.config();

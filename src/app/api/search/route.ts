@@ -1,7 +1,9 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const q = searchParams.get('q')?.trim() || '';
 
@@ -10,9 +12,12 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const [projects, units, clients, documents] = await Promise.all([
       prisma.project.findMany({
         where: {
+          status: { not: 'ARCHIVED' },
           OR: [
             { name: { contains: q } },
             { city: { contains: q } },
@@ -23,6 +28,7 @@ export async function GET(req: NextRequest) {
       }),
       prisma.unit.findMany({
         where: {
+          project: { status: { not: 'ARCHIVED' } },
           OR: [
             { unitNumber: { contains: q } },
             { typology: { contains: q } },
@@ -33,6 +39,7 @@ export async function GET(req: NextRequest) {
       }),
       prisma.client.findMany({
         where: {
+          assignedTo: user.id,
           OR: [
             { name: { contains: q } },
             { email: { contains: q } },
@@ -41,7 +48,7 @@ export async function GET(req: NextRequest) {
         take: 5,
       }),
       prisma.document.findMany({
-        where: { name: { contains: q } },
+        where: { name: { contains: q }, status: { not: 'ARCHIVED' } },
         take: 5,
       }),
     ]);
@@ -51,3 +58,5 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);

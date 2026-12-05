@@ -21,9 +21,12 @@ export default function Sidebar() {
   useEffect(() => {
     try { setUser(JSON.parse(localStorage.getItem("user") || "null")); } catch { setUser(null); }
   }, []);
-  function logout() {
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("partnerToken");
+    localStorage.removeItem("partnerCompany");
     router.push("/login");
   }
   return (

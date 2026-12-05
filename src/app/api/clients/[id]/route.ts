@@ -1,16 +1,19 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
 
-    const client = await prisma.client.findUnique({
-      where: { id },
+    const client = await prisma.client.findFirst({
+      where: { id, assignedTo: user.id },
       include: {
         assignedUser: { select: { name: true } },
         unitsOfInterest: {
@@ -41,7 +44,7 @@ export async function GET(
   }
 }
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -53,6 +56,9 @@ export async function PUT(
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
     }
+
+    const ownedClient = await prisma.client.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!ownedClient) return NextResponse.json({ error: 'Cliente não encontrado' }, { status: 404 });
 
     // Sanitizar os dados de entrada — apenas campos permitidos
     const allowedFields = [
@@ -135,7 +141,7 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -146,6 +152,9 @@ export async function DELETE(
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
     }
+
+    const ownedClient = await prisma.client.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!ownedClient) return NextResponse.json({ error: 'Cliente não encontrado' }, { status: 404 });
 
     // Deletar todas as interações relacionadas
     await prisma.clientInteraction.deleteMany({
@@ -186,3 +195,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withUserAuth(PUTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

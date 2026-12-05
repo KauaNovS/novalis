@@ -1,9 +1,10 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { unlink } from 'fs/promises';
-import path from 'path';
+import { getUserFromRequest } from '@/lib/auth';
+import { canWriteProject } from '@/lib/api-auth';
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -17,20 +18,11 @@ export async function DELETE(
     if (!document) {
       return NextResponse.json({ error: 'Documento não encontrado' }, { status: 404 });
     }
-
-    // Tentar remover o arquivo físico
-    try {
-      const filePath = path.join(process.cwd(), 'public', document.path);
-      await unlink(filePath);
-    } catch {
-      // Ignora se o arquivo não existir
-    }
-
-    await prisma.document.delete({
-      where: { id },
-    });
-
-    return NextResponse.json({ success: true });
+    const user = await getUserFromRequest(req);
+    const allowed = document.projectId ? await canWriteProject(req, document.projectId) : user?.role === 'MASTER';
+    if (!allowed) return NextResponse.json({ error: 'Sem permissão para este material' }, { status: 403 });
+    await prisma.document.update({ where: { id }, data: { status: 'ARCHIVED' } });
+    return NextResponse.json({ success: true, archived: true });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao excluir documento' },
@@ -38,3 +30,5 @@ export async function DELETE(
     );
   }
 }
+
+export const DELETE = withUserAuth(DELETEHandler);

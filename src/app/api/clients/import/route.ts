@@ -1,8 +1,9 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
-import { notifyAllUsers } from '@/lib/notifications';
+import { createNotification } from '@/lib/notifications';
 
 interface ImportRow {
   name: string;
@@ -10,7 +11,7 @@ interface ImportRow {
 }
 
 // POST - Importar clientes em lote via CSV (apenas nome + telefone)
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const user = await getUserFromRequest(req);
     if (!user) {
@@ -50,9 +51,10 @@ export async function POST(req: NextRequest) {
     const result = await prisma.client.createMany({ data });
 
     // Uma única notificação resumindo a importação (evita spam por cliente).
-    await notifyAllUsers(
+    await createNotification(
+      user.id,
       'Importação de clientes',
-      `${result.count} clientes foram importados via lista por ${user.name}.`
+      `${result.count} clientes foram importados da sua lista.`
     );
 
     // XP único pela ação de importar (não multiplicado por cliente, para não pesar no banco).
@@ -70,3 +72,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const POST = withUserAuth(POSTHandler);

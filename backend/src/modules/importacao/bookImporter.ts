@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '../../../generated/client/index.js';
 
 export interface PlantaImportInput {
   nome: string;

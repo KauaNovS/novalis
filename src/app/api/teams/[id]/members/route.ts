@@ -1,9 +1,10 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
 // POST - Adiciona um membro à equipe (atualiza teamId do usuário)
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -39,7 +40,7 @@ export async function POST(
 }
 
 // DELETE - Remove um membro da equipe (define teamId = null)
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -67,3 +68,6 @@ export async function DELETE(
 
   return NextResponse.json({ message: 'Membro removido' });
 }
+
+export const POST = withUserAuth(POSTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

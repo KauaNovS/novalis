@@ -1,67 +1,48 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { getUserFromRequest } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
 
-export async function GET(req: NextRequest) {
-  try {
-    const authHeader = req.headers.get('authorization') || '';
-    const token = authHeader.replace('Bearer ', '');
-    if (!token) {
-      return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'segredo-super-secreto-2026') as any;
-    const user = await prisma.user.findUnique({
-      where: { id: decoded.userId },
-      select: { id: true, name: true, email: true, phone: true, avatar: true, role: true },
-    });
-
-    if (!user) {
-      return NextResponse.json({ error: 'Usuário não encontrado' }, { status: 404 });
-    }
-
-    return NextResponse.json(user);
-  } catch (error: any) {
-    return NextResponse.json({ error: 'Token inválido' }, { status: 401 });
-  }
+async function GETHandler(req: NextRequest) {
+  const user = await getUserFromRequest(req);
+  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+  return NextResponse.json(user);
 }
 
-export async function PUT(req: NextRequest) {
+async function PUTHandler(req: NextRequest) {
+  const user = await getUserFromRequest(req);
+  if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+
   try {
-    const authHeader = req.headers.get('authorization') || '';
-    const token = authHeader.replace('Bearer ', '');
-    if (!token) {
-      return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
-    }
+    const body = await req.json();
+    const data: { name?: string; email?: string; phone?: string | null; avatar?: string | null; password?: string } = {};
+    if (typeof body.name === 'string' && body.name.trim()) data.name = body.name.trim();
+    if (typeof body.email === 'string' && body.email.trim()) data.email = body.email.trim().toLowerCase();
+    if (typeof body.phone === 'string' || body.phone === null) data.phone = body.phone;
+    if (typeof body.avatar === 'string' || body.avatar === null) data.avatar = body.avatar;
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'segredo-super-secreto-2026') as any;
-    const { name, email, phone, avatar, currentPassword, newPassword } = await req.json();
-
-    const data: any = {};
-    if (name) data.name = name;
-    if (email) data.email = email;
-    if (phone) data.phone = phone;
-    if (avatar) data.avatar = avatar;
-
-    if (currentPassword && newPassword) {
-      const user = await prisma.user.findUnique({ where: { id: decoded.userId } });
-      if (!user) return NextResponse.json({ error: 'Usuário não encontrado' }, { status: 404 });
-
-      const valid = await bcrypt.compare(currentPassword, user.password);
-      if (!valid) return NextResponse.json({ error: 'Senha atual incorreta' }, { status: 400 });
-
-      data.password = await bcrypt.hash(newPassword, 10);
+    if (body.currentPassword || body.newPassword) {
+      if (typeof body.currentPassword !== 'string' || typeof body.newPassword !== 'string' || body.newPassword.length < 12) {
+        return NextResponse.json({ error: 'A nova senha precisa ter pelo menos 12 caracteres e a senha atual é obrigatória' }, { status: 400 });
+      }
+      const current = await prisma.user.findUnique({ where: { id: user.id }, select: { password: true } });
+      if (!current || !(await bcrypt.compare(body.currentPassword, current.password))) {
+        return NextResponse.json({ error: 'Senha atual incorreta' }, { status: 400 });
+      }
+      data.password = await bcrypt.hash(body.newPassword, 12);
     }
 
     const updated = await prisma.user.update({
-      where: { id: decoded.userId },
+      where: { id: user.id },
       data,
-      select: { id: true, name: true, email: true, phone: true, avatar: true, role: true },
+      select: { id: true, name: true, email: true, phone: true, role: true, organizationId: true },
     });
-
     return NextResponse.json(updated);
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Erro ao atualizar' }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Não foi possível atualizar o perfil' }, { status: 400 });
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withUserAuth(PUTHandler);

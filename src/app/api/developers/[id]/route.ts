@@ -1,7 +1,8 @@
+import { withRoles, withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -39,7 +40,7 @@ export async function GET(
   }
 }
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -74,7 +75,7 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -98,3 +99,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withRoles(['MASTER'], PUTHandler);
+export const DELETE = withRoles(['MASTER'], DELETEHandler);

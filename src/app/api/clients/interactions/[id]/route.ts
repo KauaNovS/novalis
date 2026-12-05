@@ -1,3 +1,4 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
@@ -8,7 +9,7 @@ import { getUserFromRequest } from '@/lib/auth';
 // (POST em /api/clients/[id]/interactions) estava implementada.
 // Por isso editar ou excluir uma interação sempre falhava (404).
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -18,6 +19,14 @@ export async function PUT(
 
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+    }
+
+    const ownedInteraction = await prisma.clientInteraction.findFirst({
+      where: { id },
+      select: { id: true, client: { select: { assignedTo: true } } },
+    });
+    if (!ownedInteraction || ownedInteraction.client.assignedTo !== user.id) {
+      return NextResponse.json({ error: 'Interação não encontrada' }, { status: 404 });
     }
 
     const body = await req.json();
@@ -55,7 +64,7 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -65,6 +74,14 @@ export async function DELETE(
 
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+    }
+
+    const ownedInteraction = await prisma.clientInteraction.findFirst({
+      where: { id },
+      select: { id: true, client: { select: { assignedTo: true } } },
+    });
+    if (!ownedInteraction || ownedInteraction.client.assignedTo !== user.id) {
+      return NextResponse.json({ error: 'Interação não encontrada' }, { status: 404 });
     }
 
     await prisma.clientInteraction.delete({ where: { id } });
@@ -78,3 +95,6 @@ export async function DELETE(
     );
   }
 }
+
+export const PUT = withUserAuth(PUTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

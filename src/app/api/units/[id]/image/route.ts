@@ -1,14 +1,17 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteUnit } from '@/lib/api-auth';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    if (!(await canWriteUnit(req, id))) return NextResponse.json({ error: 'Sem permissão para esta unidade' }, { status: 403 });
 
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
@@ -16,6 +19,7 @@ export async function POST(
     if (!file) {
       return NextResponse.json({ error: 'Arquivo é obrigatório' }, { status: 400 });
     }
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) return NextResponse.json({ error: 'Envie JPG, PNG ou WebP de até 10 MB' }, { status: 400 });
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
@@ -42,3 +46,5 @@ export async function POST(
     );
   }
 }
+
+export const POST = withUserAuth(POSTHandler);

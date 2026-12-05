@@ -25,7 +25,6 @@ export default function PartnerLoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
 
-      localStorage.setItem("partnerToken", data.token);
       localStorage.setItem("partnerCompany", JSON.stringify(data.company));
 
       router.push("/partners/dashboard");

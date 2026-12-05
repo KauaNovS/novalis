@@ -1,8 +1,10 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request, type Response, type NextFunction } from 'express';
 import multer from 'multer';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { PrismaClient } from '@prisma/client';
+import jwt from 'jsonwebtoken';
+import { isMasterRole } from './authorization.js';
+import { PrismaClient } from '../../../generated/client/index.js';
 import { parsearTabelao } from '../parser/tabelaoParser.js';
 import { extrairTextoPdf } from '../intelligence/pdfExtractor.js';
 import { classificarDocumento } from '../intelligence/documentClassifier.js';
@@ -14,8 +16,27 @@ import { importUnidades, reprocessarMatchingPlantas } from '../importacao/unidad
 
 const router = Router();
 const uploadDir = path.resolve(process.cwd(), 'public/uploads/intelligence');
-const upload = multer({ dest: uploadDir, limits: { fileSize: 50 * 1024 * 1024 } });
+const upload = multer({ dest: uploadDir, limits: { fileSize: 25 * 1024 * 1024, files: 1 } });
 const db = new PrismaClient();
+
+async function requireMasterUser(req: Request, res: Response, next: NextFunction) {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret || secret.length < 32 || /your[-_ ]?super|change[-_ ]?in[-_ ]?production/.test(secret.toLowerCase())) return res.status(503).json({ error: 'Autenticação indisponível' });
+  const token = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!token) return res.status(401).json({ error: 'Não autenticado' });
+  try {
+    const decoded = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    if (typeof decoded === 'string' || typeof decoded.userId !== 'string') return res.status(401).json({ error: 'Não autenticado' });
+    const user = await db.user.findFirst({ where: { id: decoded.userId, active: true }, select: { id: true, role: true } });
+    if (!user) return res.status(401).json({ error: 'Não autenticado' });
+    if (!isMasterRole(user.role)) return res.status(403).json({ error: 'Sem permissão' });
+    res.locals.userId = user.id;
+    return next();
+  } catch {
+    return res.status(401).json({ error: 'Não autenticado' });
+  }
+}
+router.use(requireMasterUser);
 
 router.post('/import/tabelao/intelligence', upload.single('arquivo'), async (req: Request, res: Response) => {
   if (!req.file) return res.status(400).json({ error: 'arquivo é obrigatório' });

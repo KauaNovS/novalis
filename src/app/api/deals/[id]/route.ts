@@ -1,17 +1,20 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
 
-    const deal = await prisma.deal.findUnique({
-      where: { id },
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+    const deal = await prisma.deal.findFirst({
+      where: { id, assignedTo: user.id },
       include: {
         client: { select: { name: true } },
         assignedUser: { select: { name: true } },
@@ -38,7 +41,7 @@ export async function GET(
   }
 }
 
-export async function PATCH(
+async function PATCHHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -52,10 +55,13 @@ export async function PATCH(
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
     }
 
-    const deal = await prisma.deal.update({
-      where: { id },
-      data: body,
-    });
+    const existing = await prisma.deal.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!existing) return NextResponse.json({ error: 'Negócio não encontrado' }, { status: 404 });
+    const data: Record<string, unknown> = {};
+    for (const field of ['title', 'stage', 'value', 'probability', 'unitId'] as const) {
+      if (field in body) data[field] = body[field];
+    }
+    const deal = await prisma.deal.update({ where: { id }, data });
 
     if (user && stage === 'CLOSED_WON') {
       await addXP(user.id, 'close_deal');
@@ -70,7 +76,7 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -82,6 +88,8 @@ export async function DELETE(
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
     }
 
+    const existing = await prisma.deal.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!existing) return NextResponse.json({ error: 'Negócio não encontrado' }, { status: 404 });
     await prisma.deal.delete({ where: { id } });
 
     return NextResponse.json({ success: true });
@@ -92,3 +100,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PATCH = withUserAuth(PATCHHandler);
+export const DELETE = withUserAuth(DELETEHandler);

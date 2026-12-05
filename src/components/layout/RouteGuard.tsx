@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
 import AIAssistant from "@/components/ai/AIAssistant";
 
-const publicRoutes = ["/login", "/register"];
+const publicRoutes = ["/login", "/register", "/forgot-password", "/reset-password", "/partners/login", "/partners/register"];
 
 export default function RouteGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -13,13 +13,30 @@ export default function RouteGuard({ children }: { children: React.ReactNode }) 
   const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-
-    if (!token && !publicRoutes.includes(pathname)) {
-      router.replace("/login");
-    } else {
+    let active = true;
+    const isPublic = publicRoutes.includes(pathname);
+    if (isPublic) {
       setAuthorized(true);
+      return () => { active = false; };
     }
+
+    setAuthorized(false);
+    const partnerArea = pathname.startsWith("/partners/");
+    const sessionEndpoint = partnerArea ? "/api/partners/session" : "/api/users/me";
+    const fallbackToken = partnerArea ? localStorage.getItem("partnerToken") : localStorage.getItem("token");
+    const headers = fallbackToken ? { Authorization: `Bearer ${fallbackToken}` } : undefined;
+
+    fetch(sessionEndpoint, { headers, cache: "no-store" })
+      .then((response) => {
+        if (!active) return;
+        if (response.ok) setAuthorized(true);
+        else router.replace(partnerArea ? "/partners/login" : "/login");
+      })
+      .catch(() => {
+        if (active) router.replace(partnerArea ? "/partners/login" : "/login");
+      });
+
+    return () => { active = false; };
   }, [pathname, router]);
 
   const isPublicRoute = publicRoutes.includes(pathname);

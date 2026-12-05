@@ -1,14 +1,16 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   const user = await getUserFromRequest(req);
   if (!user) {
     return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
   }
 
-  const orgs = await prisma.organization.findMany({
+    const orgs = await prisma.organization.findMany({
+    where: user.role === 'MASTER' ? {} : { id: user.organizationId || '__no_organization__' },
     select: {
       id: true,
       name: true,
@@ -19,3 +21,5 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json(orgs);
 }
+
+export const GET = withUserAuth(GETHandler);

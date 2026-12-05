@@ -1,5 +1,7 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getUserFromRequest } from '@/lib/auth';
 
 function dayKey(date: Date) {
   return date.toISOString().slice(0, 10);
@@ -19,8 +21,11 @@ function dedupeByClientDay(rows: { clientId: string; createdAt: Date }[]) {
   return result;
 }
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const clientScope = { assignedTo: user.id };
     const ninetyDaysAgo = new Date();
     ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
 
@@ -33,12 +38,12 @@ export async function GET(req: NextRequest) {
       recentInteractions,
       blockedClientRows,
     ] = await Promise.all([
-      prisma.client.count(),
-      prisma.client.groupBy({ by: ['status'], _count: true }),
-      prisma.client.groupBy({ by: ['stage'], _count: true }),
-      prisma.client.groupBy({ by: ['contactStatus'], _count: true }),
+      prisma.client.count({ where: clientScope }),
+      prisma.client.groupBy({ by: ['status'], where: clientScope, _count: true }),
+      prisma.client.groupBy({ by: ['stage'], where: clientScope, _count: true }),
+      prisma.client.groupBy({ by: ['contactStatus'], where: clientScope, _count: true }),
       prisma.clientInteraction.findMany({
-        where: { createdAt: { gte: ninetyDaysAgo } },
+        where: { createdAt: { gte: ninetyDaysAgo }, client: clientScope },
         select: {
           clientId: true,
           type: true,
@@ -52,11 +57,12 @@ export async function GET(req: NextRequest) {
       prisma.clientInteraction.findMany({
         orderBy: { createdAt: 'desc' },
         take: 20,
+        where: { client: clientScope },
         include: { client: { select: { id: true, name: true } } },
       }),
       // "ao longo do histórico" -> não limitado aos 90 dias da query acima
       prisma.clientInteraction.findMany({
-        where: { blocked: true },
+        where: { blocked: true, client: clientScope },
         select: { clientId: true },
         distinct: ['clientId'],
       }),
@@ -153,3 +159,5 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);

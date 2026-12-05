@@ -1,11 +1,13 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteProject } from '@/lib/api-auth';
 import fs from 'fs/promises';
 import path from 'path';
 // @ts-ignore - pdf-parse não possui declarações de tipo próprias
 import pdfParse from 'pdf-parse';
 
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -13,6 +15,7 @@ export async function POST(
     const { id } = await params;
     const doc = await prisma.document.findUnique({ where: { id } });
     if (!doc) return NextResponse.json({ error: 'Documento não encontrado' }, { status: 404 });
+    if (!doc.projectId || !(await canWriteProject(req, doc.projectId))) return NextResponse.json({ error: 'Sem permissão para processar este material' }, { status: 403 });
 
     // Atualizar status para PROCESSING
     await prisma.document.update({ where: { id }, data: { status: 'PROCESSING' } });
@@ -72,3 +75,5 @@ function simpleExtract(text: string) {
 
   return { units, rawText: text.slice(0, 1000) };
 }
+
+export const POST = withUserAuth(POSTHandler);

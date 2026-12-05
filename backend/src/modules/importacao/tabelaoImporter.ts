@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '../../../generated/client/index.js';
 import type { LinhaTabelao } from '../intelligence/types.js';
 import { calcularValorM2, normalizarNome, normalizarNumeroUnidade, normalizarTipologia } from '../normalizer/realEstateNormalizer.js';
 import { validarLinhaTabelao, validarPrecoM2 } from '../validator/dataValidator.js';
@@ -23,7 +23,7 @@ function statusUnit(value?: string | null): string {
   const s = normalizarNome(value);
   if (s.includes('vend')) return 'SOLD';
   if (s.includes('reserv')) return 'RESERVED';
-  return 'AVAILABLE';
+  return 'UNKNOWN';
 }
 
 function inferirBedrooms(tipologia?: string | null): number {
@@ -129,7 +129,7 @@ export async function importarTabelao(prisma: PrismaClient, input: TabelaoImport
         bedrooms: inferirBedrooms(linha.tipologia),
         area: linha.area_m2 ?? 0,
         parkingSpaces: linha.vagas ?? 0,
-        status: statusUnit(linha.status),
+        status: existente && statusUnit(linha.status) === 'UNKNOWN' ? existente.status : statusUnit(linha.status),
         currentPrice: linha.valor_unidade ?? undefined,
         pricePerSquareMeter: valorM2 ?? undefined,
         documentPricePerSquareMeter: linha.valor_m2_documento ?? undefined,

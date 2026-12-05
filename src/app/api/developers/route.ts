@@ -1,8 +1,9 @@
+import { withRoles, withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 // GET - Listar incorporadoras
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const developers = await prisma.developer.findMany({
       orderBy: { name: 'asc' },
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST - Criar nova incorporadora
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const {
@@ -58,3 +59,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withRoles(['MASTER'], POSTHandler);

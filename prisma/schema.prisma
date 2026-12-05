@@ -2,6 +2,11 @@ generator client {
   provider = "prisma-client-js"
 }
 
+generator backendClient {
+  provider = "prisma-client-js"
+  output   = "../backend/generated/client"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
@@ -32,6 +37,7 @@ model User {
   activities    Activity[]
   gamification  GamificationProfile?
   notifications Notification[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Team {
@@ -349,6 +355,18 @@ model Notification {
   message   String
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
 }
 
 model Developer {

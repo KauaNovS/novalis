@@ -1,16 +1,20 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
+import { getUserFromRequest } from '@/lib/auth';
+import { canWriteProject } from '@/lib/api-auth';
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const formData = await req.formData();
     const file = formData.get('file') as File | null;
     const name = formData.get('name') as string | null;
     const type = formData.get('type') as string | null;
     const projectId = formData.get('projectId') as string | null;
-    const uploadedBy = (formData.get('uploadedBy') as string) || 'demo';
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
 
     if (!file) {
       return NextResponse.json(
@@ -18,6 +22,8 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    if (!projectId || !(await canWriteProject(req, projectId))) return NextResponse.json({ error: 'Informe um empreendimento autorizado' }, { status: 403 });
+    if (file.size > 25 * 1024 * 1024) return NextResponse.json({ error: 'O arquivo deve ter até 25 MB' }, { status: 400 });
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
@@ -37,8 +43,8 @@ export async function POST(req: NextRequest) {
         size: file.size,
         path: `/uploads/${uniqueName}`,
         status: 'PROCESSED',
-        uploadedBy,
-        projectId: projectId || null,
+        uploadedBy: user.id,
+        projectId,
         data: JSON.stringify({
           extractedName: file.name,
           processedAt: new Date().toISOString(),
@@ -54,3 +60,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const POST = withUserAuth(POSTHandler);

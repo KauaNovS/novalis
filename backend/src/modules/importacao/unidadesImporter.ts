@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '../../../generated/client/index.js';
 import { matchPlanta } from '../matcher/plantaMatcher.js';
 import { normalizarNumeroUnidade, normalizarTipologia } from '../normalizer/realEstateNormalizer.js';
 
@@ -44,11 +44,16 @@ export async function importUnidades(prisma: PrismaClient, projectId: string, un
         currentPrice: u.preco ?? undefined,
         pricePerSquareMeter: u.precoM2 ?? undefined,
         plantaId: matched.planta?.id ?? null,
-        status: u.status ?? 'AVAILABLE',
+        status: 'UNKNOWN',
       };
-      const existing = await prisma.unit.findUnique({ where: { projectId_towerId_unitNumber: { projectId, towerId: tower.id, unitNumber: numero } } });
-      if (existing) { await prisma.unit.update({ where: { id: existing.id }, data }); result.atualizadas++; }
-      else { await prisma.unit.create({ data: { ...data, projectId, towerId: tower.id, unitNumber: numero } }); result.criadas++; }
+      const existing = await prisma.unit.findFirst({ where: { projectId, towerId: tower.id, unitNumber: numero } });
+      if (existing) {
+        await prisma.unit.update({ where: { id: existing.id }, data: { ...data, status: u.status ?? existing.status } });
+        result.atualizadas++;
+      } else {
+        await prisma.unit.create({ data: { ...data, status: u.status ?? 'UNKNOWN', projectId, towerId: tower.id, unitNumber: numero } });
+        result.criadas++;
+      }
     } catch (err) {
       result.erros.push({ numero, erro: err instanceof Error ? err.message : String(err) });
     }
