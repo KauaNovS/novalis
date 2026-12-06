@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import jwt from 'jsonwebtoken';
 import { isMasterRole } from './authorization.js';
+import { logInternalError, SAFE_INTERNAL_ERROR_MESSAGE } from '../../config/safeErrors.js';
 import { PrismaClient } from '../../../generated/client/index.js';
 import { parsearTabelao } from '../parser/tabelaoParser.js';
 import { extrairTextoPdf } from '../intelligence/pdfExtractor.js';
@@ -84,8 +85,9 @@ router.post('/import/tabelao/intelligence', upload.single('arquivo'), async (req
 
     return res.status(201).json({ documento: { nome: req.file.originalname, tipo: classificarDocumento(req.file.originalname) }, parse, importacao: resultado, importacaoId });
   } catch (error) {
-    if (importacaoId) await db.importacao.update({ where: { id: importacaoId }, data: { status: 'ERRO', erro: error instanceof Error ? error.message : String(error) } }).catch(() => undefined);
-    return res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+    logInternalError('import.tabelao', error);
+    if (importacaoId) await db.importacao.update({ where: { id: importacaoId }, data: { status: 'ERRO', erro: SAFE_INTERNAL_ERROR_MESSAGE } }).catch(() => undefined);
+    return res.status(500).json({ error: SAFE_INTERNAL_ERROR_MESSAGE });
   } finally {
     await fs.unlink(req.file.path).catch(() => undefined);
   }
@@ -99,7 +101,8 @@ router.post('/import/book', async (req: Request, res: Response) => {
     const resultado = await importBookPlantas(db, { projectId, plantas, imagens: Array.isArray(imagens) ? imagens : [] });
     return res.status(201).json(resultado);
   } catch (error) {
-    return res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+    logInternalError('import.book', error);
+    return res.status(500).json({ error: SAFE_INTERNAL_ERROR_MESSAGE });
   }
 });
 
@@ -110,7 +113,8 @@ router.post('/import/unidades', async (req: Request, res: Response) => {
     const resultado = await importUnidades(db, projectId, unidades);
     return res.status(201).json(resultado);
   } catch (error) {
-    return res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+    logInternalError('import.unidades', error);
+    return res.status(500).json({ error: SAFE_INTERNAL_ERROR_MESSAGE });
   }
 });
 
@@ -119,7 +123,8 @@ router.post('/projects/:projectId/reprocessar-plantas', async (req: Request, res
     const resultado = await reprocessarMatchingPlantas(db, req.params.projectId);
     return res.json(resultado);
   } catch (error) {
-    return res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+    logInternalError('projects.reprocessar-plantas', error);
+    return res.status(500).json({ error: SAFE_INTERNAL_ERROR_MESSAGE });
   }
 });
 

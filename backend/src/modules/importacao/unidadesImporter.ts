@@ -1,4 +1,5 @@
 import type { PrismaClient } from '../../../generated/client/index.js';
+import { logInternalError, SAFE_IMPORT_ITEM_ERROR } from '../../config/safeErrors.js';
 import { matchPlanta } from '../matcher/plantaMatcher.js';
 import { normalizarNumeroUnidade, normalizarTipologia } from '../normalizer/realEstateNormalizer.js';
 
@@ -55,7 +56,8 @@ export async function importUnidades(prisma: PrismaClient, projectId: string, un
         result.criadas++;
       }
     } catch (err) {
-      result.erros.push({ numero, erro: err instanceof Error ? err.message : String(err) });
+      logInternalError('import.unidades.item', err);
+      result.erros.push({ numero, erro: SAFE_IMPORT_ITEM_ERROR });
     }
   }
   return result;

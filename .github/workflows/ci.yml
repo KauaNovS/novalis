@@ -10,6 +10,9 @@ env:
   NODE_VERSION: 22
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  NOVALIS_DATABASE_ENVIRONMENT: development
+  NOVALIS_DATABASE_EXPECTED_HOST: localhost
+  NOVALIS_PRODUCTION_DATABASE_HOST: novalis-production.example.invalid
 
 jobs:
   web:
@@ -17,6 +20,8 @@ jobs:
     name: Web typecheck, data tests, Prisma validation and build
     steps:
       - uses: actions/checkout@v4
+      - name: Verify database-free build paths
+        run: node scripts/validate-build-safety.cjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22

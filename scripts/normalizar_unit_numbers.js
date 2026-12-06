@@ -2,14 +2,30 @@
  * Normaliza Unit.unitNumber e preenche Unit.final.
  * Execute ANTES de aplicar a migration que cria a unique composta.
  * Requer que a coluna Unit.final já exista no banco.
+ * O padrão é somente leitura. Escritas exigem --apply e NOVALIS_ALLOW_DATA_MUTATION=true.
  *
  * Uso:
  *   node scripts/normalizar_unit_numbers.js --dry-run
- *   node scripts/normalizar_unit_numbers.js
+ *   NOVALIS_ALLOW_DATA_MUTATION=true node scripts/normalizar_unit_numbers.js --apply
  */
+const { assertDatabaseEnvironment } = require('../src/lib/database-environment.cjs');
+if (process.env.NOVALIS_DATABASE_ENVIRONMENT !== 'development') {
+  throw new Error('A normalização só pode ser executada no ambiente development.');
+}
+assertDatabaseEnvironment(process.env);
+
+const allowedArgs = new Set(['--dry-run', '--apply']);
+const unexpectedArgs = process.argv.slice(2).filter((arg) => !allowedArgs.has(arg));
+if (unexpectedArgs.length || (process.argv.includes('--dry-run') && process.argv.includes('--apply'))) {
+  throw new Error('Use apenas --dry-run ou --apply.');
+}
+const applyChanges = process.argv.includes('--apply');
+if (applyChanges && process.env.NOVALIS_ALLOW_DATA_MUTATION !== 'true') {
+  throw new Error('Para gravar, defina NOVALIS_ALLOW_DATA_MUTATION=true explicitamente.');
+}
+const dryRun = !applyChanges;
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
-const dryRun = process.argv.includes('--dry-run');
 
 function novoNumero(floor, final) {
   return `${floor}${String(final).padStart(2, '0')}`;
@@ -42,4 +58,9 @@ async function main() {
     for (const item of updates) await prisma.unit.update({ where: { id: item.id }, data: { unitNumber: item.unitNumber, final: item.final } });
   }
 }
-main().catch((e) => { console.error(e); process.exitCode = 1; }).finally(() => prisma.$disconnect());
+main().catch((error) => {
+  const rawName = error instanceof Error ? error.name : 'Error';
+  const errorType = /^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(rawName) ? rawName : 'Error';
+  console.error(`Falha na normalização (${errorType}). Revise a configuração e os logs locais sem publicar valores de conexão.`);
+  process.exitCode = 1;
+}).finally(() => prisma.$disconnect());

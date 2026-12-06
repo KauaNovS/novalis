@@ -1,4 +1,5 @@
 import type { PrismaClient } from '../../../generated/client/index.js';
+import { logInternalError, SAFE_IMPORT_ITEM_ERROR } from '../../config/safeErrors.js';
 import type { LinhaTabelao } from '../intelligence/types.js';
 import { calcularValorM2, normalizarNome, normalizarNumeroUnidade, normalizarTipologia } from '../normalizer/realEstateNormalizer.js';
 import { validarLinhaTabelao, validarPrecoM2 } from '../validator/dataValidator.js';
@@ -168,7 +169,8 @@ export async function importarTabelao(prisma: PrismaClient, input: TabelaoImport
         })) });
       }
     } catch (error) {
-      result.erros.push({ linha: i + 1, erro: error instanceof Error ? error.message : String(error) });
+      logInternalError('import.tabelao.row', error);
+      result.erros.push({ linha: i + 1, erro: SAFE_IMPORT_ITEM_ERROR });
     }
   }
   return result;

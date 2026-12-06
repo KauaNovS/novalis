@@ -1,4 +1,5 @@
 import type { PrismaClient } from '../../../generated/client/index.js';
+import { logInternalError, SAFE_IMPORT_ITEM_ERROR } from '../../config/safeErrors.js';
 
 export interface PlantaImportInput {
   nome: string;
@@ -51,7 +52,8 @@ export async function importBookPlantas(prisma: PrismaClient, input: BookImportI
         result.plantasCriadas++;
       }
     } catch (err) {
-      result.erros.push({ item: p.nome, erro: err instanceof Error ? err.message : String(err) });
+      logInternalError('import.book.planta', err);
+      result.erros.push({ item: p.nome, erro: SAFE_IMPORT_ITEM_ERROR });
     }
   }
 
@@ -60,7 +62,8 @@ export async function importBookPlantas(prisma: PrismaClient, input: BookImportI
       await prisma.projectImage.create({ data: { projectId: input.projectId, url: img.url, order: img.ordem ?? 0 } });
       result.imagensCriadas++;
     } catch (err) {
-      result.erros.push({ item: img.titulo, erro: err instanceof Error ? err.message : String(err) });
+      logInternalError('import.book.image', err);
+      result.erros.push({ item: img.titulo, erro: SAFE_IMPORT_ITEM_ERROR });
     }
   }
   return result;
