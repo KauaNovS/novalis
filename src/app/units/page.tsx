@@ -1,7 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { UnitsExperience } from "@/components/projects/UnitsExperience";
-
-export default function UnitsPage() {
-  return <UnitsExperience initialMode="espelho" />;
+export default function UnitsRedirectPage() {
+  redirect("/projects/mirror");
 }

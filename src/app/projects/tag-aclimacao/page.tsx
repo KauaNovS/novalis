@@ -1,17 +1,18 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Building2, FileText, Grid2X2, Image as ImageIcon, Layers3, MapPin, Table2 } from "lucide-react";
+import { ArrowRight, Building2, FileText, Grid2X2, Image as ImageIcon, Layers3, MapPin, Table2 } from "lucide-react";
+import ProjectHeader from "@/components/projects/ProjectHeader";
 
 const links=[
  {title:"Painel do empreendimento",description:"Indicadores, estoque, enquadramentos e valores do TAG.",href:"/projects/dashboard",icon:Grid2X2,tone:"blue"},
- {title:"Espelho + maquete 3D",description:"Selecione unidades na matriz e no modelo, com plantas e imagens do book.",href:"/projects/model-3d",icon:Building2,tone:"violet"},
+ {title:"Espelho + maquete 3D",description:"Selecione a unidade no espelho e consulte a planta e a maquete interativa.",href:"/projects/mirror",icon:Building2,tone:"violet"},
  {title:"Tabela de preços",description:"Valores de referência organizados por andar.",href:"/projects/prices",icon:Table2,tone:"green"},
  {title:"Galeria do projeto",description:"Áreas comuns, interiores, unidades e plantas.",href:"/projects/gallery",icon:ImageIcon,tone:"sand"},
  {title:"Implantação por andar",description:"Visualize as plantas de implantação do subsolo ao 9º.",href:"/projects/implantation",icon:Layers3,tone:"blue"},
- {title:"Ficha técnica e materiais",description:"Características do projeto e documentos para consulta.",href:"/documents",icon:FileText,tone:"green"},
+ {title:"Ficha técnica e materiais",description:"Características do projeto e documentos oficiais para consulta.",href:"/projects/tag-aclimacao/documents",icon:FileText,tone:"green"},
 ];
 export default function TagProjectPage(){return <main className="catalog-page">
- <header className="topline"><a href="/projects" className="back-catalog"><ArrowLeft size={14}/> Empreendimentos</a><div className="project-top-title"><b>TAG ACLIMAÇÃO</b><small>FIVE ENGENHARIA · MIGRAS</small></div><span className="environment-pill"><i/> Projeto oficial</span></header>
+ <ProjectHeader/>
  <div className="project-onboarding">
   <section className="onboarding-hero"><img src="/tag-aclimacao/facade.jpg" alt="Fachada do TAG Aclimação"/><div className="onboarding-overlay"/><div className="onboarding-copy"><span className="page-kicker">EMPREENDIMENTO · ACLIMAÇÃO</span><h1>TAG Aclimação</h1><p><MapPin size={16}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p><div className="project-partners"><span>INCORPORAÇÃO</span><b>Five Engenharia + Migras</b></div></div></section>
   <section className="onboarding-facts" aria-label="Resumo do empreendimento">

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Expand, X } from "lucide-react";
+import ProjectHeader from "@/components/projects/ProjectHeader";
 
 type Media={title:string;src:string;category:string;page?:number};
 const categoryByPage:Record<number,string>={
@@ -35,7 +36,7 @@ export default function ProjectGalleryPage(){
  const selected=active===null?null:visible[active];
  useEffect(()=>{const key=(event:KeyboardEvent)=>{if(active===null)return;if(event.key==="Escape")setActive(null);if(event.key==="ArrowRight")setActive((active+1)%visible.length);if(event.key==="ArrowLeft")setActive((active+visible.length-1)%visible.length)};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[active,visible]);
  return <main className="catalog-page">
-  <header className="topline"><a href="/projects/tag-aclimacao" className="back-catalog"><ArrowLeft size={14}/> TAG Aclimação</a><div className="project-top-title"><b>GALERIA DO PROJETO</b><small>BOOK COMPLETO · IMPLANTAÇÃO</small></div><span className="environment-pill"><i/> 38 páginas do book · 6 implantações</span></header>
+  <ProjectHeader/>
   <div className="project-subpage"><div className="page-kicker">TAG ACLIMAÇÃO · ACERVO VISUAL OFICIAL</div><div className="page-heading-row"><div><h1>Book e imagens do projeto</h1><p>Book completo na ordem original. Depois dele, as seis folhas recortadas de implantação por pavimento.</p></div></div>
   <div className="gallery-category-bar">{categories.map(item=><button key={item} onClick={()=>{setCategory(item);setActive(null)}} className={category===item?"active":""}>{item}<span>{item==="Todas"?allMedia.length:item==="Plantas"?bookPages.filter(x=>x.category==="Plantas").length+plantVariants.length:allMedia.filter(x=>x.category===item).length}</span></button>)}</div>
   <div className="gallery-page-grid">{visible.map((image,index)=><button key={image.src} className="gallery-page-card" onClick={()=>setActive(index)}><img loading="lazy" src={image.src} alt={image.title}/><span className="gallery-card-shade"/><span className="gallery-page-caption"><small>{image.page?"BOOK · PÁGINA "+image.page:image.category}</small><b>{image.title}</b></span><Expand size={17}/></button>)}</div></div>

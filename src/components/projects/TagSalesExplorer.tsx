@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import mirrorRows from "@/data/tag-units.json";
 import prices from "@/data/tag-aclimacao-prices.json";
 import { ArrowLeft, BedDouble, ChevronLeft, ChevronRight, Compass, Expand, Image as ImageIcon, Ruler, Search, Sun, X, ZoomIn } from "lucide-react";
+import ProjectHeader from "@/components/projects/ProjectHeader";
 
 type Category = "h" | "p" | "n" | "g";
 type RawUnit = { area: number; category: Category } | null;
@@ -142,7 +143,7 @@ export default function TagSalesExplorer(){
  const close=()=>setSelected(null);
  const time=String(Math.floor(hour)).padStart(2,"0")+":"+String(Math.round((hour%1)*60)).padStart(2,"0");
  return <main className="catalog-page tag-sales-page">
-  <header className="topline"><a href="/projects/tag-aclimacao" className="back-catalog"><ArrowLeft size={14}/> TAG Aclimação</a><div className="project-top-title"><b>TAG ACLIMAÇÃO · ESPELHO + MAQUETE</b><small>FIVE ENGENHARIA · MIGRAS</small></div><span className="environment-pill"><i/> Espelho oficial do projeto</span></header>
+  <ProjectHeader/>
   <div className="tag-sales-content">
    <div className="tag-sales-heading"><div><span className="page-kicker">ESTOQUE INTERATIVO · TAG ACLIMAÇÃO</span><h1>Espelho de vendas</h1><p>Unidades e maquete integradas. Selecione um final para consultar sua planta e as imagens do book.</p></div><div className="tag-sales-total"><b>{allUnits.length}</b><span>unidades no espelho</span></div></div>
    <section className="tag-filter-bar" aria-label="Filtros do espelho"><label className="tag-unit-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Buscar unidade ou pavimento"/></label><label className="tag-floor-select"><span>Pavimento</span><select value={floorFilter} onChange={event=>setFloorFilter(event.target.value)}><option>Todos</option>{floors.map(row=><option key={row.floor}>{floorName(row.floor)}</option>)}</select></label><div className="tag-category-filters">{(["all","h","p","n","g"] as const).map(key=><button key={key} className={category===key?"active":""} onClick={()=>setCategory(key)}>{key==="all"?"Todas":categoryName[key]}<b>{key==="all"?allUnits.length:totals[key]}</b></button>)}</div></section>

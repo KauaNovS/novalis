@@ -3,27 +3,34 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Building2, Layers, Grid2X2, FileText, LogOut, Shield, Users } from "lucide-react";
+import { Building2, LayoutDashboard, Layers3, LogOut, Shield, Users, type LucideIcon } from "lucide-react";
 
-const items = [
+const primaryItems = [
   { href: "/dashboard", label: "Painel geral", icon: LayoutDashboard },
   { href: "/developers", label: "Incorporadoras", icon: Building2 },
-  { href: "/projects", label: "Empreendimentos", icon: Layers },
-  { href: "/units", label: "Espelho de unidades", icon: Grid2X2 },
-  { href: "/documents", label: "Materiais", icon: FileText },
+  { href: "/projects", label: "Empreendimentos", icon: Layers3 },
 ];
+
 type UserInfo = { name?: string; role?: string };
-type WorkspaceFeatures = { partnerships: boolean; inventory: boolean; documents: boolean };
+type WorkspaceFeatures = { partnerships: boolean };
 
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<UserInfo | null>(null);
-  const [features, setFeatures] = useState<WorkspaceFeatures>({ partnerships: false, inventory: false, documents: false });
+  const [features, setFeatures] = useState<WorkspaceFeatures>({ partnerships: false });
+
   useEffect(() => {
-    fetch("/api/users/me").then((response) => response.ok ? response.json() : null).then((data) => setUser(data ? { name: data.name, role: data.role } : null)).catch(() => setUser(null));
-    fetch("/api/workspace").then((response) => response.ok ? response.json() : null).then((data) => setFeatures({ partnerships: Boolean(data?.features?.partnerships), inventory: Boolean(data?.features?.inventory), documents: Boolean(data?.features?.documents) })).catch(() => setFeatures({ partnerships: false, inventory: false, documents: false }));
+    fetch("/api/users/me", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => setUser(data ? { name: data.name, role: data.role } : null))
+      .catch(() => setUser(null));
+    fetch("/api/workspace", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => setFeatures({ partnerships: Boolean(data?.features?.partnerships) }))
+      .catch(() => setFeatures({ partnerships: false }));
   }, []);
+
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     localStorage.removeItem("token");
@@ -32,27 +39,34 @@ export default function Sidebar() {
     localStorage.removeItem("partnerCompany");
     router.push("/login");
   }
-  return (
-    <aside className="novalis-rail">
-      <Link href="/dashboard" className="rail-brand" aria-label="NOVALIS início"><span>✦</span></Link>
-      <div className="rail-caption">PORTFÓLIO GLOBAL</div>
-      <nav className="rail-nav" aria-label="Navegação principal">
-        {items.filter(({ href }) => href !== "/units" || features.inventory).filter(({ href }) => href !== "/documents" || features.documents).map(({href,label,icon:Icon}) => {
-          const active = pathname === href || pathname.startsWith(href + "/");
-          return <Link key={href} href={href} title={label} aria-label={label} className={`rail-link ${active ? "is-active" : ""}`}>
-            <Icon size={19} strokeWidth={1.7} /><span>{label}</span>
-          </Link>;
-        })}
-        {features.partnerships && <Link href="/partnerships" className={`rail-link ${pathname.startsWith("/partnerships") ? "is-active" : ""}`} title="Parcerias" aria-label="Parcerias"><Building2 size={19}/><span>Parcerias</span></Link>}
-        {user?.role === "MASTER" && <>
-          <Link href="/admin/access" className={`rail-link ${pathname.startsWith("/admin/access") ? "is-active" : ""}`} title="Acessos"><Shield size={19}/><span>Acessos</span></Link>
-          <Link href="/admin/teams" className={`rail-link ${pathname.startsWith("/admin/teams") ? "is-active" : ""}`} title="Equipe"><Users size={19}/><span>Equipe</span></Link>
-        </>}
-      </nav>
-      <div className="rail-bottom">
-        {user && <Link href="/profile" title={user.name || "Perfil"} className="rail-avatar">{(user.name || "N").split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase()}</Link>}
-        <button onClick={logout} className="rail-link rail-logout" title="Sair" aria-label="Sair"><LogOut size={18}/><span>Sair</span></button>
-      </div>
-    </aside>
-  );
+
+  function itemLink(href: string, label: string, Icon: LucideIcon) {
+    const active = pathname === href || (href !== "/projects" && pathname.startsWith(`${href}/`));
+    return <Link key={href} href={href} aria-current={active ? "page" : undefined} className={`rail-link ${active ? "is-active" : ""}`}>
+      <Icon size={18} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span>
+    </Link>;
+  }
+
+  const initials = (user?.name || "N").split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+
+  return <aside className="novalis-rail" aria-label="Navegação principal">
+    <Link href="/dashboard" className="rail-brand" aria-label="NOVALIS · painel geral"><span aria-hidden="true">✦</span></Link>
+    <div className="rail-workspace"><span className="rail-workspace-mark">N</span><span><b>NOVALIS</b><small>Catálogo imobiliário</small></span></div>
+    <div className="rail-caption">ESPAÇO DE TRABALHO</div>
+    <nav className="rail-nav" aria-label="Seções">
+      {primaryItems.map(({ href, label, icon }) => itemLink(href, label, icon))}
+      {features.partnerships && itemLink("/partnerships", "Parcerias", Building2)}
+      {user?.role === "MASTER" && <>
+        <div className="rail-caption rail-admin-caption">ADMINISTRAÇÃO</div>
+        {itemLink("/admin/access", "Acessos", Shield)}
+        {itemLink("/admin/teams", "Equipe", Users)}
+      </>}
+    </nav>
+    <div className="rail-bottom">
+      {user && <Link href="/profile" className="rail-profile" aria-label={`Perfil de ${user.name || "usuário"}`}>
+        <span className="rail-avatar">{initials}</span><span className="rail-profile-copy"><b>{user.name || "Minha conta"}</b><small>{user.role === "MASTER" ? "Administrador" : "Conta Novalis"}</small></span>
+      </Link>}
+      <button onClick={logout} className="rail-link rail-logout"><LogOut size={17} aria-hidden="true"/><span>Sair</span></button>
+    </div>
+  </aside>;
 }

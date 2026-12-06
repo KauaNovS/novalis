@@ -4,6 +4,7 @@ import mirrorRows from "@/data/tag-units.json";
 import prices from "@/data/tag-aclimacao-prices.json";
 import { useMemo, useState } from "react";
 import { ArrowLeft, BedDouble, Car, FileText, Grid2X2, HelpCircle, MapPin, Ruler, Search, X } from "lucide-react";
+import ProjectHeader from "@/components/projects/ProjectHeader";
 
 type Category="h"|"p"|"n"|"g";
 type RawUnit={area:number;category:Category}|null;
@@ -30,9 +31,8 @@ export function UnitsExperience({initialMode="espelho"}:{initialMode?:"espelho"|
  const counts=allUnits.reduce((acc,u)=>({...acc,[u.category]:acc[u.category]+1}),{h:0,p:0,n:0,g:0});
  const matches=(u:UnitView)=>((category==="all"||category===u.category)&&(stock==="all"||(stock==="permuta"?u.category==="p":u.category!=="p"))&&(floorFilter==="Todos"||u.floor===floorFilter)&&(!query||u.number.includes(query.trim())||u.floor.toLowerCase().includes(query.trim().toLowerCase())||categoryName[u.category].toLowerCase().includes(query.toLowerCase())));
  return <main className="catalog-page">
-  <header className="topline"><div className="breadcrumb"><span>NOVALIS</span><b>/</b><a href="/projects/tag-aclimacao">TAG Aclimação</a><b>/</b><strong>{mode==="precos"?"Tabela de preços":"Espelho de unidades"}</strong></div><span className="environment-pill"><i/> Five Engenharia · Migras</span></header>
+  <ProjectHeader/>
   <div className="unit-content">
-   <a href="/projects/tag-aclimacao" className="unit-back"><ArrowLeft size={14}/> Empreendimento</a>
    <div className="unit-heading"><div><div className="page-kicker">{mode==="precos"?"TABELA OFICIAL · NOV/2026":"ESPELHO OFICIAL · TAG ACLIMAÇÃO"}</div><h1>{mode==="precos"?"Tabela de preços":"Espelho de unidades"}</h1><p>{mode==="precos"?"Valores de referência separados por pavimento, conforme a tabela comercial de novembro/2026.":"Visualização por pavimento e final, na mesma orientação do material enviado."}</p></div><span className="unit-total"><b>169</b> unidades no projeto</span></div>
    <div className="availability-banner"><HelpCircle size={16}/><span><b>145 unidades comerciais · 24 unidades de permuta.</b> HIS, NR tipo e NR garden compõem a comercialização. R2V é permuta e fica fora do total disponível para venda.</span></div>
    <div className="unit-mirror-summary">{summary.map(([key,label])=><button key={key} className={category===key?"active":""} onClick={()=>{setCategory(category===key?"all":key);setStock(key==="p"?"permuta":"commercial")}}><i className={categoryClass[key as Category]}/><span>{label}</span><b>{counts[key]}</b></button>)}</div>

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
 import AIAssistant from "@/components/ai/AIAssistant";
 
-const publicRoutes = ["/login", "/register", "/forgot-password", "/reset-password", "/partners/login", "/partners/register"];
+const publicRoutes = ["/login", "/register", "/verify-identity", "/forgot-password", "/reset-password", "/partners/login", "/partners/register"];
 
 export default function RouteGuard({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -51,7 +51,7 @@ export default function RouteGuard({ children }: { children: React.ReactNode }) 
     <>
       <div className="novalis-app-shell">
         <Sidebar />
-        <main className="novalis-app-main">{children}</main>
+        <div className="novalis-app-main">{children}</div>
       </div>
       <AIAssistant />
     </>

@@ -1,7 +1,5 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import TagSalesExplorer from "@/components/projects/TagSalesExplorer";
-
-export default function TagModel3DPage() {
-  return <TagSalesExplorer />;
+export default function ProjectModelRedirectPage() {
+  redirect("/projects/mirror");
 }

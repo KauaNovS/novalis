@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Mail, Phone, RefreshCw } from "lucide-react";
 import AuthShell from "@/components/AuthShell";
 
-export default function VerifyIdentityPage() {
+function VerifyIdentityContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState(searchParams.get("email") || "");
@@ -77,4 +77,10 @@ export default function VerifyIdentityPage() {
       </form>
     </AuthShell>
   );
+}
+
+export default function VerifyIdentityPage() {
+  return <Suspense fallback={<div className="auth-loading" role="status">Preparando a validação segura dos seus contatos…</div>}>
+    <VerifyIdentityContent />
+  </Suspense>;
 }
