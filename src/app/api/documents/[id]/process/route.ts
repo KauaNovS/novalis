@@ -1,24 +1,39 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 import fs from 'fs/promises';
 import path from 'path';
 // @ts-ignore - pdf-parse não possui declarações de tipo próprias
 import pdfParse from 'pdf-parse';
 
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
-    const doc = await prisma.document.findUnique({ where: { id } });
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const doc = await prisma.document.findFirst({
+      where: user.role === 'MASTER'
+        ? { id }
+        : { id, project: { is: projectTenantWhere(user) } },
+    });
     if (!doc) return NextResponse.json({ error: 'Documento não encontrado' }, { status: 404 });
+    if (!doc.projectId || !(await canWriteProject(req, doc.projectId))) return NextResponse.json({ error: 'Sem permissão para processar este material' }, { status: 403 });
 
     // Atualizar status para PROCESSING
     await prisma.document.update({ where: { id }, data: { status: 'PROCESSING' } });
 
     let extractedText = '';
-    let filePath = path.join(process.cwd(), 'public', doc.path);
+    const storedFilename = path.basename(doc.path);
+    if (!doc.path.startsWith('/uploads/') || storedFilename !== doc.path.slice('/uploads/'.length)) {
+      return NextResponse.json({ error: 'Caminho do material inválido' }, { status: 400 });
+    }
+    const filePath = path.join(process.cwd(), 'public', 'uploads', storedFilename);
 
     // Se for PDF, tentar extrair texto
     if (doc.mimeType === 'application/pdf') {
@@ -72,3 +87,5 @@ function simpleExtract(text: string) {
 
   return { units, rawText: text.slice(0, 1000) };
 }
+
+export const POST = withUserAuth(POSTHandler);

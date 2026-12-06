@@ -1,9 +1,10 @@
+import { withRoles } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { writeFile, mkdir } from 'fs/promises';
 import path from 'path';
 
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -38,3 +39,5 @@ export async function POST(
     );
   }
 }
+
+export const POST = withRoles(['MASTER'], POSTHandler);

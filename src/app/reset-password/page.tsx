@@ -60,7 +60,7 @@ function ResetPasswordForm() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             className="w-full px-3 py-2 border rounded-md"
-            minLength={6}
+            minLength={12}
             required
           />
           <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2 rounded-md">

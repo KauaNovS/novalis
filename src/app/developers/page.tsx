@@ -1,195 +1,71 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
-import {
-  Plus,
-  Search,
-  HardHat,
-  FileText,
-  Globe,
-  Layers,
-  MapPin,
-} from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, Building2, Search, MapPin, Layers3, KeyRound, ArrowRight, X, Check, HardHat } from "lucide-react";
 
-interface Developer {
-  id: string;
-  name: string;
-  legalName: string | null;
-  document: string | null;
-  description: string | null;
-  website: string | null;
-  logo: string | null;
-  active: boolean;
-  _count?: { projects: number };
-}
-
-const statusConfig: Record<string, { label: string; color: string; dot: string }> = {
-  active: { label: "Ativo", color: "bg-emerald-500/10 text-emerald-400", dot: "bg-emerald-500" },
-  inactive: { label: "Inativo", color: "bg-gray-500/10 text-gray-400", dot: "bg-gray-500" },
-};
+const companies = [
+  { id: "five-engenharia", name: "Five Engenharia", initials: "F", tone: "blue", role: "Incorporadora", note: "Responsável pelo desenvolvimento do empreendimento em parceria com a Migras." },
+  { id: "migras", name: "Migras", initials: "M", tone: "sand", role: "Incorporadora", note: "Responsável pelo desenvolvimento do empreendimento em parceria com a Five Engenharia." },
+];
 
 export default function DevelopersPage() {
-  const router = useRouter();
-
-  const [developers, setDevelopers] = useState<Developer[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  useEffect(() => {
-    fetchDevelopers();
-  }, [searchQuery]);
-
-  const fetchDevelopers = () => {
-    setLoading(true);
-    const params = searchQuery ? `?search=${encodeURIComponent(searchQuery)}` : "";
-    fetch(`/api/developers${params}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data)) setDevelopers(data);
-        else setError(data.error || "Erro ao carregar incorporadoras");
-      })
-      .catch(() => setError("Erro ao carregar incorporadoras"))
-      .finally(() => setLoading(false));
-  };
+  const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [layout, setLayout] = useState<"cards" | "list">("cards");
+  const filtered = useMemo(() => companies.filter(company => company.name.toLowerCase().includes(search.trim().toLowerCase())), [search]);
+  const current = companies.find(company => company.id === selected);
 
   return (
-    <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Cabeçalho */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-          <div>
-            <h1 className="text-2xl font-medium text-white">Incorporadoras</h1>
-            <p className="text-sm text-gray-500 mt-1">
-              Gerencie as incorporadoras parceiras.
-            </p>
-          </div>
-          <Link
-            href="/developers/new"
-            className="mt-4 md:mt-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-medium hover:bg-blue-500 transition"
-          >
-            <Plus size={16} strokeWidth={1.5} />
-            Nova Incorporadora
-          </Link>
+    <main className="catalog-page">
+      <header className="topline">
+        <div className="breadcrumb"><span>NOVALIS Imóveis</span><b>/</b><strong>Incorporadoras</strong></div>
+        <span className="environment-pill"><i/> Projeto piloto · TAG Aclimação</span>
+      </header>
+      <div className="catalog-content">
+        <div className="page-kicker">CATÁLOGO DO EMPREENDIMENTO</div>
+        <div className="page-heading-row">
+          <div><h1>Incorporadoras</h1><p>Empresas responsáveis pelo TAG Aclimação e pelo seu portfólio no Novalis.</p></div>
+          <span className="verified-tag"><Check size={14}/> Dados do projeto</span>
         </div>
 
-        {/* Busca */}
-        <div className="mb-6 max-w-md">
-          <div className="relative">
-            <Search
-              size={16}
-              strokeWidth={1.5}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-600"
-            />
-            <input
-              type="text"
-              placeholder="Buscar incorporadora..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-gray-600 transition"
-            />
+        <section className="metric-row" aria-label="Resumo do catálogo">
+          <article className="metric-card"><span>Empresas no projeto</span><strong>02</strong><small>Five Engenharia + Migras</small></article>
+          <article className="metric-card"><span>Empreendimentos verificados</span><strong>01</strong><small>TAG Aclimação · São Paulo</small></article>
+          <article className="metric-card"><span>Unidades no memorial</span><strong>169</strong><small>Informação do memorial descritivo</small></article>
+        </section>
+
+        <section className="toolbar">
+          <label className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar incorporadora..." aria-label="Buscar incorporadora"/>{search && <button onClick={()=>setSearch("")} aria-label="Limpar busca"><X size={15}/></button>}</label>
+          <div className="view-toggle" aria-label="Modo de visualização">
+            <button className={layout==="cards" ? "selected" : ""} onClick={()=>setLayout("cards")}>Cards</button>
+            <button className={layout==="list" ? "selected" : ""} onClick={()=>setLayout("list")}>Lista</button>
           </div>
+        </section>
+
+        <div className={`company-grid ${layout === "list" ? "list-view" : ""}`}>
+          {filtered.map(company => <button key={company.id} className={`company-card ${selected===company.id ? "company-selected" : ""}`} onClick={()=>setSelected(selected===company.id ? null : company.id)} aria-expanded={selected===company.id}>
+            <span className={`company-mark ${company.tone}`}>{company.initials}</span>
+            <span className="company-copy"><strong>{company.name}</strong><small>{company.role}</small></span>
+            <span className="company-project-count"><b>1</b><small>empreendimento</small></span>
+            <ArrowUpRight size={18} className="company-arrow"/>
+          </button>)}
+          {!filtered.length && <div className="empty-card"><Building2 size={25}/><strong>Nenhuma incorporadora encontrada</strong><span>Tente outro nome na busca.</span></div>}
         </div>
 
-        {/* Conteúdo */}
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl overflow-hidden animate-pulse">
-                <div className="h-48 bg-[#2a2a2a]"></div>
-                <div className="p-6 space-y-3">
-                  <div className="h-5 bg-[#2a2a2a] rounded w-3/4"></div>
-                  <div className="h-4 bg-[#2a2a2a] rounded w-1/2"></div>
-                </div>
-              </div>
-            ))}
+        {current && <section className="company-detail" aria-live="polite">
+          <button className="detail-close" onClick={()=>setSelected(null)} aria-label="Fechar detalhes"><X size={17}/></button>
+          <div className="detail-title"><span className={`company-mark ${current.tone}`}>{current.initials}</span><div><div className="page-kicker">PERFIL DA INCORPORADORA</div><h2>{current.name}</h2><p>{current.note}</p></div></div>
+          <div className="detail-divider"/>
+          <div className="detail-project">
+            <div className="project-thumb"><Building2 size={26}/><span>TAG</span></div>
+            <div className="project-summary"><span>EMPREENDIMENTO VINCULADO</span><h3>TAG Aclimação</h3><p><MapPin size={14}/> Rua Cruz e Souza, 214 · Aclimação, São Paulo</p></div>
+            <div className="project-units"><strong>169</strong><small>unidades</small></div>
+            <a href="/projects/tag-aclimacao" className="open-project">Abrir empreendimento <ArrowRight size={15}/></a>
           </div>
-        ) : error ? (
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-8 text-center">
-            <p className="text-rose-400">{error}</p>
-          </div>
-        ) : developers.length === 0 ? (
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-12 text-center">
-            <div className="text-5xl mb-4">🏢</div>
-            <h3 className="text-lg font-medium text-gray-300 mb-2">
-              Nenhuma incorporadora encontrada
-            </h3>
-            <p className="text-sm text-gray-600">
-              Crie uma nova incorporadora para começar.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {developers.map((developer) => {
-              const isActive = developer.active;
-              const status = isActive ? statusConfig.active : statusConfig.inactive;
+          <div className="source-note"><span className="source-dot"/> Cadastro demonstrativo restrito ao projeto TAG Aclimação. Valores de venda e disponibilidade dependem das fontes atualizadas do projeto.</div>
+        </section>}
 
-              return (
-                <div
-                  key={developer.id}
-                  onClick={() => router.push(`/developers/${developer.id}`)}
-                  className="group bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl overflow-hidden cursor-pointer hover:border-gray-600 transition-all duration-200"
-                >
-                  {/* Capa/logo grande */}
-                  <div className="h-48 bg-[#222] relative overflow-hidden">
-                    {developer.logo ? (
-                      <img
-                        src={developer.logo}
-                        alt={developer.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <HardHat size={48} strokeWidth={1.5} className="text-gray-700" />
-                      </div>
-                    )}
-                    <div className="absolute top-3 right-3">
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${status.color}`}>
-                        <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>
-                        {status.label}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Conteúdo */}
-                  <div className="p-6">
-                    <h2 className="text-lg font-medium text-gray-200 truncate">
-                      {developer.name}
-                    </h2>
-                    {developer.legalName && (
-                      <p className="text-sm text-gray-500 truncate mt-1">
-                        {developer.legalName}
-                      </p>
-                    )}
-
-                    <div className="flex flex-col gap-1 mt-3 text-sm text-gray-500">
-                      {developer.document && (
-                        <span className="flex items-center gap-1.5 truncate">
-                          <FileText size={14} strokeWidth={1.5} className="shrink-0" />
-                          {developer.document}
-                        </span>
-                      )}
-                      {developer.website && (
-                        <span className="flex items-center gap-1.5 truncate">
-                          <Globe size={14} strokeWidth={1.5} className="shrink-0" />
-                          {developer.website}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Projetos */}
-                    <div className="mt-4 pt-4 border-t border-[#2a2a2a] flex items-center gap-2 text-sm text-gray-500">
-                      <Layers size={14} strokeWidth={1.5} />
-                      {developer._count?.projects || 0} projetos
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        <footer className="catalog-foot"><span><HardHat size={14}/> Empresas exibidas: Five Engenharia e Migras</span><span>Catálogo Novalis · TAG Aclimação</span></footer>
       </div>
     </main>
   );

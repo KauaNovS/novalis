@@ -7,11 +7,36 @@ on:
     branches: [main, develop]
 
 env:
-  NODE_VERSION: 18
+  NODE_VERSION: 22
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  NOVALIS_DATABASE_ENVIRONMENT: development
+  NOVALIS_DATABASE_EXPECTED_HOST: localhost
+  NOVALIS_PRODUCTION_DATABASE_HOST: novalis-production.example.invalid
 
 jobs:
+  web:
+    runs-on: ubuntu-latest
+    name: Web typecheck, data tests, Prisma validation and build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify database-free build paths
+        run: node scripts/validate-build-safety.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/novalis_test
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/novalis_test
+
   # ============================================
   # LINT & TYPE CHECK
   # ============================================
@@ -26,6 +51,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
       
       - name: Install dependencies
         run: npm ci
@@ -78,6 +104,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
       
       - name: Install dependencies
         run: npm ci
@@ -111,6 +138,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
       
       - name: Install dependencies
         run: npm ci
@@ -165,7 +193,8 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v4
         with:
-          context: ./backend
+          context: .
+          file: ./backend/Dockerfile
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -177,9 +206,26 @@ jobs:
   # ============================================
   security:
     runs-on: ubuntu-latest
-    name: Security Scan
+    name: Dependency and filesystem security
     steps:
       - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install web dependencies and audit
+        run: |
+          npm ci
+          npm audit --audit-level=high
+
+      - name: Install backend dependencies and audit
+        run: |
+          npm ci
+          npm audit --audit-level=high
+        working-directory: ./backend
       
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master

@@ -5,10 +5,12 @@ node_modules/
 
 # Testing
 /coverage
+/backend/coverage/
 .nyc_output
 
 # Production
 /dist
+/backend/dist/
 /build
 /.next
 out/
@@ -51,9 +53,11 @@ uploads/
 # Cache
 .cache
 .parcel-cache
+.npm-cache/
 
 # Prisma
 .env.*.local
+/backend/generated/
 
 # Redis
 dump.rdb

@@ -1,7 +1,11 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { unitTenantWhere } from '@/lib/tenant-scope.mjs';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get('status') || undefined;
@@ -10,7 +14,9 @@ export async function GET(req: NextRequest) {
     const page = parseInt(searchParams.get('page') || '1');
     const limit = parseInt(searchParams.get('limit') || '10');
 
-    const where: any = {};
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const where: any = unitTenantWhere(user, { status: { not: 'ARCHIVED' }, project: { is: { status: { not: 'ARCHIVED' } } } });
 
     if (status) where.status = status;
     if (projectId) where.projectId = projectId;
@@ -57,7 +63,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const {
@@ -79,6 +85,9 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    if (!(await canWriteProject(req, projectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    const tower = await prisma.tower.findFirst({ where: { id: towerId, projectId }, select: { id: true } });
+    if (!tower) return NextResponse.json({ error: 'Torre não pertence ao empreendimento informado' }, { status: 400 });
 
     const pricePerSquareMeter = currentPrice ? currentPrice / area : null;
 
@@ -92,7 +101,7 @@ export async function POST(req: NextRequest) {
         bedrooms: bedrooms ? parseInt(bedrooms) : 0,
         area: parseFloat(area),
         parkingSpaces: parkingSpaces ? parseInt(parkingSpaces) : 0,
-        status: status || 'AVAILABLE',
+        status: status || 'UNKNOWN',
         currentPrice: currentPrice ? parseFloat(currentPrice) : null,
         pricePerSquareMeter,
       },
@@ -106,3 +115,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withUserAuth(POSTHandler);

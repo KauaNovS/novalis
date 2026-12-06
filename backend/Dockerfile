@@ -1,7 +1,7 @@
 # ============================================
 # BUILD STAGE
 # ============================================
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -9,40 +9,40 @@ WORKDIR /app
 RUN apk add --no-cache python3 make g++
 
 # Copy package files
-COPY package*.json ./
-COPY tsconfig.json ./
+COPY backend/package*.json ./backend/
+COPY backend/tsconfig.json ./backend/
 COPY prisma ./prisma
 
 # Install dependencies
-RUN npm ci
+RUN npm ci --prefix backend
 
 # Copy source
-COPY src ./src
+COPY backend/src ./backend/src
 
 # Build
-RUN npm run build
+RUN npm run build --prefix backend
 
 # ============================================
 # RUNTIME STAGE
 # ============================================
-FROM node:18-alpine
+FROM node:20-alpine
 
-WORKDIR /app
+WORKDIR /app/backend
 
 # Install runtime dependencies
 RUN apk add --no-cache curl tini
 
 # Copy package files
-COPY package*.json ./
+COPY backend/package*.json ./
 
 # Install production dependencies only
-RUN npm ci --only=production && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 
 # Copy prisma schema
-COPY prisma ./prisma
+COPY --from=builder /app/backend/generated ./generated
 
 # Copy built app from builder
-COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/backend/dist ./dist
 
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs && adduser -S nodejs -u 1001

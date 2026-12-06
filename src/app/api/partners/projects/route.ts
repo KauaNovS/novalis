@@ -1,37 +1,36 @@
+import { withPartnerAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import jwt from 'jsonwebtoken';
+import { getPartnerFromRequest } from '@/lib/auth';
 
-function getPartnerId(req: NextRequest) {
-  const token = req.headers.get('authorization')?.replace('Bearer ', '');
-  if (!token) return null;
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'segredo-super-secreto-2026') as any;
-    return decoded.partnerId;
-  } catch {
-    return null;
-  }
-}
-
-export async function GET(req: NextRequest) {
-  const partnerId = getPartnerId(req);
+async function GETHandler(req: NextRequest) {
+  const partner = await getPartnerFromRequest(req);
+  if (!partner) return NextResponse.json({ error: 'Empresa não autenticada' }, { status: 401 });
   const projects = await prisma.partnerProject.findMany({
-    where: partnerId ? { companyId: partnerId } : {},
-    include: { company: true },
+    where: { companyId: partner.id },
+    select: { id: true, name: true, description: true, status: true, createdAt: true, companyId: true },
     orderBy: { createdAt: 'desc' },
   });
   return NextResponse.json(projects);
 }
 
-export async function POST(req: NextRequest) {
-  const partnerId = getPartnerId(req);
-  const { companyId, name, description } = await req.json();
-  if (!partnerId || partnerId !== companyId) {
-    return NextResponse.json({ error: 'Não autorizado' }, { status: 403 });
+async function POSTHandler(req: NextRequest) {
+  const partner = await getPartnerFromRequest(req);
+  if (!partner) return NextResponse.json({ error: 'Empresa não autenticada' }, { status: 401 });
+  try {
+    const { name, description } = await req.json();
+    if (typeof name !== 'string' || !name.trim()) {
+      return NextResponse.json({ error: 'Nome é obrigatório' }, { status: 400 });
+    }
+    const project = await prisma.partnerProject.create({
+      data: { companyId: partner.id, name: name.trim(), description: typeof description === 'string' ? description.trim() : null },
+      select: { id: true, name: true, description: true, status: true, createdAt: true, companyId: true },
+    });
+    return NextResponse.json(project, { status: 201 });
+  } catch {
+    return NextResponse.json({ error: 'Não foi possível registrar o empreendimento' }, { status: 400 });
   }
-  if (!name) return NextResponse.json({ error: 'Nome é obrigatório' }, { status: 400 });
-  const project = await prisma.partnerProject.create({
-    data: { companyId, name, description },
-  });
-  return NextResponse.json(project, { status: 201 });
 }
+
+export const GET = withPartnerAuth(GETHandler);
+export const POST = withPartnerAuth(POSTHandler);

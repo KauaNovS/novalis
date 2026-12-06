@@ -1,8 +1,9 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
-export async function POST(
+async function POSTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -14,6 +15,9 @@ export async function POST(
     if (!user) {
       return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
     }
+
+    const client = await prisma.client.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!client) return NextResponse.json({ error: 'Cliente não encontrado' }, { status: 404 });
 
     const { type, contactMode, answered, success, blocked, reason, notes } = body;
 
@@ -42,12 +46,16 @@ export async function POST(
   }
 }
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const client = await prisma.client.findFirst({ where: { id, assignedTo: user.id }, select: { id: true } });
+    if (!client) return NextResponse.json({ error: 'Cliente não encontrado' }, { status: 404 });
 
     const interactions = await prisma.clientInteraction.findMany({
       where: { clientId: id },
@@ -63,3 +71,6 @@ export async function GET(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withUserAuth(POSTHandler);

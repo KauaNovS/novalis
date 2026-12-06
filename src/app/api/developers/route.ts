@@ -1,12 +1,17 @@
+import { withRoles, withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 // GET - Listar incorporadoras
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const developers = await prisma.developer.findMany({
+      where: { active: true },
       orderBy: { name: 'asc' },
-      include: { _count: { select: { projects: true } } },
+      select: {
+        id: true, name: true, description: true, website: true, logo: true,
+        _count: { select: { projects: { where: { status: 'ACTIVE' } } } },
+      },
     });
     return NextResponse.json(developers);
   } catch (error: any) {
@@ -18,7 +23,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST - Criar nova incorporadora
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const {
@@ -58,3 +63,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withRoles(['MASTER'], POSTHandler);

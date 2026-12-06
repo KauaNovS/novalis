@@ -1,12 +1,15 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canReadUnit, canWriteUnit } from '@/lib/api-auth';
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    if (!(await canReadUnit(req, id))) return NextResponse.json({ error: 'Unidade não encontrada' }, { status: 404 });
 
     const unit = await prisma.unit.findUnique({
       where: { id },
@@ -26,12 +29,15 @@ export async function GET(
   }
 }
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    if (!(await canWriteUnit(req, id))) return NextResponse.json({ error: 'Sem permissão para esta unidade' }, { status: 403 });
+    const current = await prisma.unit.findUnique({ where: { id }, select: { status: true } });
+    if (!current) return NextResponse.json({ error: 'Unidade não encontrada' }, { status: 404 });
     const body = await req.json();
     const {
       unitNumber,
@@ -64,7 +70,7 @@ export async function PUT(
         bedrooms: bedrooms ? parseInt(bedrooms) : 0,
         area: parseFloat(area),
         parkingSpaces: parkingSpaces ? parseInt(parkingSpaces) : 0,
-        status: status || 'AVAILABLE',
+        status: status || current.status,
         currentPrice: currentPrice ? parseFloat(currentPrice) : null,
         pricePerSquareMeter: pricePerSquareMeter ? parseFloat(pricePerSquareMeter) : null,
         floorplanUrl: floorplanUrl || null,
@@ -80,21 +86,16 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
 
-    await prisma.priceHistory.deleteMany({ where: { unitId: id } });
-    await prisma.statusHistory.deleteMany({ where: { unitId: id } });
-    await prisma.propertyVisit.deleteMany({ where: { unitId: id } });
-    await prisma.deal.deleteMany({ where: { unitId: id } });
-
-    await prisma.unit.delete({ where: { id } });
-
-    return NextResponse.json({ success: true });
+    if (!(await canWriteUnit(req, id))) return NextResponse.json({ error: 'Sem permissão para esta unidade' }, { status: 403 });
+    await prisma.unit.update({ where: { id }, data: { status: 'ARCHIVED' } });
+    return NextResponse.json({ success: true, archived: true });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao excluir unidade' },
@@ -102,3 +103,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withUserAuth(PUTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

@@ -1,12 +1,19 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getUserFromRequest } from '@/lib/auth';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const profiles = await prisma.gamificationProfile.findMany({
+      where: user.role === 'MASTER' ? {} : user.organizationId
+        ? { user: { organizationId: user.organizationId } }
+        : { user: { id: { in: [] } } },
       include: {
         user: {
-          select: { name: true, email: true },
+          select: { name: true },
         },
       },
       orderBy: { totalXp: 'desc' },
@@ -20,3 +27,5 @@ export async function GET(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);

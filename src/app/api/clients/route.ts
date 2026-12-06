@@ -1,12 +1,14 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
-import { notifyAllUsers } from '@/lib/notifications';
 
 // GET - Listar clientes com filtros avançados
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const { searchParams } = new URL(req.url);
     const search = searchParams.get('search') || undefined;
     const status = searchParams.get('status') || undefined;
@@ -26,6 +28,7 @@ export async function GET(req: NextRequest) {
     const today = searchParams.get('today') || undefined; // "1"
 
     const where: any = {};
+    where.assignedTo = user.id;
 
     // Filtro de busca por nome, email ou telefone
     if (search) {
@@ -192,7 +195,7 @@ export async function GET(req: NextRequest) {
 }
 
 // POST - Criar novo cliente
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const {
@@ -218,6 +221,7 @@ export async function POST(req: NextRequest) {
     }
 
     const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
 
     const client = await prisma.client.create({
       data: {
@@ -232,7 +236,7 @@ export async function POST(req: NextRequest) {
         profile: profile || null,
         interestType: interestType || null,
         investorProfile: investorProfile || null,
-        assignedTo: user?.id || null,
+        assignedTo: user.id,
       },
       include: {
         assignedUser: {
@@ -245,11 +249,7 @@ export async function POST(req: NextRequest) {
     if (followUpInDays) {
       const followUpDate = new Date();
       followUpDate.setDate(followUpDate.getDate() + parseInt(followUpInDays));
-      const assignedUser =
-        user ||
-        (await prisma.user.findFirst({
-          orderBy: { createdAt: 'asc' },
-        }));
+      const assignedUser = user;
 
       if (assignedUser) {
         await prisma.activity.create({
@@ -267,14 +267,11 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (user) {
-      await addXP(user.id, 'create_client');
-    }
+    await addXP(user.id, 'create_client');
 
-    await notifyAllUsers(
-      'Novo Cliente',
-      `Cliente ${client.name} foi cadastrado.`
-    );
+    await prisma.notification.create({
+      data: { userId: user.id, title: 'Novo cliente', message: `Cliente ${client.name} foi cadastrado.` },
+    });
 
     return NextResponse.json(client, { status: 201 });
   } catch (error: any) {
@@ -285,3 +282,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withUserAuth(POSTHandler);

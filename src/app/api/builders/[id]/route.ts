@@ -1,20 +1,26 @@
+import { withRoles, withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
 // GET - Buscar construtora com projetos
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
 
-    const builder = await prisma.builder.findUnique({
+    const builder = await prisma.builder.findFirst({
       where: { id },
-      include: {
+      select: {
+        id: true, name: true, description: true, website: true, logo: true, active: true,
         projects: {
+          where: { status: 'ACTIVE' },
           orderBy: { createdAt: 'desc' },
-          include: {
+          select: {
+            id: true, name: true, slug: true, description: true, status: true,
+            projectStage: true, neighborhood: true, city: true, state: true,
+            deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true,
             _count: { select: { units: true } },
             developer: {
               select: { id: true, name: true, logo: true },
@@ -41,7 +47,7 @@ export async function GET(
 }
 
 // PUT - Atualizar construtora
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -77,7 +83,7 @@ export async function PUT(
 }
 
 // DELETE - Excluir construtora
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
@@ -101,3 +107,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withRoles(['MASTER'], PUTHandler);
+export const DELETE = withRoles(['MASTER'], DELETEHandler);

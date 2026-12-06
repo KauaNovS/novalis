@@ -1,14 +1,25 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
-import { notifyAllUsers } from '@/lib/notifications';
+import { createNotification } from '@/lib/notifications';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const projects = await prisma.project.findMany({
+      // ACTIVE é a ficha pública do catálogo; DRAFT e dados internos ficam no tenant.
+      where: user.role === 'MASTER'
+        ? { status: { not: 'ARCHIVED' } }
+        : { status: 'ACTIVE' },
       orderBy: { createdAt: 'desc' },
-      include: {
+      select: {
+        id: true, name: true, slug: true, description: true, status: true, projectStage: true,
+        address: true, addressNumber: true, neighborhood: true, city: true, state: true,
+        deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true, createdAt: true,
         _count: { select: { units: true, towers: true } },
         developer: { select: { id: true, name: true } },
         builder: { select: { id: true, name: true } },
@@ -23,8 +34,10 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
     const body = await req.json();
     const {
       name,
@@ -58,12 +71,8 @@ export async function POST(req: NextRequest) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
 
-    let organization = await prisma.organization.findFirst();
-    if (!organization) {
-      organization = await prisma.organization.create({
-        data: { name: 'Organização Padrão' },
-      });
-    }
+    const organizationId = user.role === 'MASTER' && body.organizationId ? body.organizationId : user.organizationId;
+    if (!organizationId) return NextResponse.json({ error: 'Associe sua conta a uma organização antes de cadastrar empreendimentos' }, { status: 403 });
 
     const project = await prisma.project.create({
       data: {
@@ -84,7 +93,7 @@ export async function POST(req: NextRequest) {
         totalTowers: totalTowers ? parseInt(totalTowers) : 0,
         developerId: developerId || null,
         builderId: builderId || null,
-        organizationId: organization.id,
+        organizationId,
       },
     });
 
@@ -100,9 +109,8 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const user = await getUserFromRequest(req);
-    if (user) await addXP(user.id, 'create_project');
-    await notifyAllUsers('Novo Projeto', `Projeto ${project.name} foi criado.`);
+    await addXP(user.id, 'create_project');
+    await createNotification(user.id, 'Novo empreendimento', `O empreendimento ${project.name} foi cadastrado.`);
 
     return NextResponse.json(project, { status: 201 });
   } catch (error: any) {
@@ -112,3 +120,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withUserAuth(POSTHandler);

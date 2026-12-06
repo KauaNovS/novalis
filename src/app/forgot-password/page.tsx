@@ -5,7 +5,6 @@ import { useState } from "react";
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [resetUrl, setResetUrl] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -21,10 +20,10 @@ export default function ForgotPasswordPage() {
       });
 
       const data = await res.json();
-      if (data.resetUrl) setResetUrl(data.resetUrl);
+      if (!res.ok) throw new Error(data.error || "Erro ao processar solicitação.");
       setMessage("Se o email existir, um link de recuperação foi enviado.");
     } catch {
-      setMessage("Erro ao processar solicitação.");
+      setMessage("Não foi possível enviar as instruções agora. Tente novamente mais tarde.");
     } finally {
       setLoading(false);
     }
@@ -36,13 +35,6 @@ export default function ForgotPasswordPage() {
         <h1 className="text-2xl font-bold mb-6 text-center">Recuperar Senha</h1>
 
         {message && <p className="mb-4 text-sm text-green-600">{message}</p>}
-
-        {resetUrl && (
-          <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded text-xs">
-            <p>Link de desenvolvimento:</p>
-            <a href={resetUrl} className="text-blue-600 underline break-all">{resetUrl}</a>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input

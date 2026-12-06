@@ -1,15 +1,38 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canReadProject, canWriteProject } from '@/lib/api-auth';
+import { getUserFromRequest } from '@/lib/auth';
+import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
-export async function GET(
+async function GETHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
 
-    const project = await prisma.project.findUnique({
-      where: { id },
+    const canReadPrivateData = await canReadProject(req, id);
+    if (!canReadPrivateData) {
+      const publicProject = await prisma.project.findFirst({
+        where: { id, status: 'ACTIVE' },
+        select: {
+          id: true, name: true, slug: true, description: true, projectStage: true,
+          address: true, addressNumber: true, neighborhood: true, city: true, state: true,
+          deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true,
+          developer: { select: { id: true, name: true } },
+          builder: { select: { id: true, name: true } },
+          images: { orderBy: { order: 'asc' } },
+        },
+      });
+      if (!publicProject) return NextResponse.json({ error: 'Projeto não encontrado' }, { status: 404 });
+      return NextResponse.json({ ...publicProject, units: [], towers: [], documents: [], isPublicCatalogOnly: true });
+    }
+
+    const project = await prisma.project.findFirst({
+      where: projectTenantWhere(user, { id, status: { not: 'ARCHIVED' } }),
       include: {
         developer: { select: { id: true, name: true } },
         builder: { select: { id: true, name: true } },
@@ -36,12 +59,13 @@ export async function GET(
   }
 }
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    if (!(await canWriteProject(req, id))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
     const body = await req.json();
     const {
       name,
@@ -100,25 +124,16 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
 
-    await prisma.priceHistory.deleteMany({ where: { unit: { projectId: id } } });
-    await prisma.statusHistory.deleteMany({ where: { unit: { projectId: id } } });
-    await prisma.propertyVisit.deleteMany({ where: { unit: { projectId: id } } });
-    await prisma.deal.deleteMany({ where: { unit: { projectId: id } } });
-    await prisma.document.deleteMany({ where: { projectId: id } });
-    await prisma.unit.deleteMany({ where: { projectId: id } });
-    await prisma.tower.deleteMany({ where: { projectId: id } });
-    await prisma.projectImage.deleteMany({ where: { projectId: id } });
-
-    await prisma.project.delete({ where: { id } });
-
-    return NextResponse.json({ success: true });
+    if (!(await canWriteProject(req, id))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    await prisma.project.update({ where: { id }, data: { status: 'ARCHIVED' } });
+    return NextResponse.json({ success: true, archived: true });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao excluir projeto' },
@@ -126,3 +141,7 @@ export async function DELETE(
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const PUT = withUserAuth(PUTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

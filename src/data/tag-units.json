@@ -1,0 +1,748 @@
+[
+ {
+  "floor": "9º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "p"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "p"
+   },
+   {
+    "area": 28.25,
+    "category": "p"
+   },
+   {
+    "area": 32.29,
+    "category": "p"
+   }
+  ]
+ },
+ {
+  "floor": "8º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "p"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "p"
+   },
+   {
+    "area": 28.25,
+    "category": "p"
+   },
+   {
+    "area": 32.29,
+    "category": "p"
+   }
+  ]
+ },
+ {
+  "floor": "7º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   },
+   {
+    "area": 32.29,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "6º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   },
+   {
+    "area": 32.29,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "5º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   },
+   {
+    "area": 32.29,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "4º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   },
+   {
+    "area": 32.29,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "3º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 33.34,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   },
+   {
+    "area": 28.25,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "2º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "p"
+   },
+   {
+    "area": 39.76,
+    "category": "p"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 38.26,
+    "category": "h"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.86,
+    "category": "h"
+   },
+   {
+    "area": 31.9,
+    "category": "h"
+   }
+  ]
+ },
+ {
+  "floor": "1º",
+  "units": [
+   {
+    "area": 28.98,
+    "category": "h"
+   },
+   {
+    "area": 39.71,
+    "category": "n"
+   },
+   {
+    "area": 39.76,
+    "category": "n"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.56,
+    "category": "h"
+   },
+   {
+    "area": 40.31,
+    "category": "n"
+   },
+   {
+    "area": 27.46,
+    "category": "h"
+   },
+   {
+    "area": 27.8,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.41,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.87,
+    "category": "h"
+   },
+   {
+    "area": 27.86,
+    "category": "h"
+   },
+   {
+    "area": 31.9,
+    "category": "n"
+   }
+  ]
+ },
+ {
+  "floor": "Térreo",
+  "units": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   {
+    "area": 28.25,
+    "category": "n"
+   },
+   {
+    "area": 40.6,
+    "category": "n"
+   },
+   {
+    "area": 27.76,
+    "category": "h"
+   },
+   {
+    "area": 28.11,
+    "category": "h"
+   },
+   {
+    "area": 27.72,
+    "category": "h"
+   },
+   {
+    "area": 27.72,
+    "category": "h"
+   },
+   {
+    "area": 28.37,
+    "category": "h"
+   },
+   {
+    "area": 28.37,
+    "category": "h"
+   },
+   {
+    "area": 28.37,
+    "category": "h"
+   },
+   {
+    "area": 28.37,
+    "category": "h"
+   },
+   {
+    "area": 46.57,
+    "category": "g"
+   },
+   {
+    "area": 38.37,
+    "category": "g"
+   }
+  ]
+ },
+ {
+  "floor": "Subsolo",
+  "units": [
+   null,
+   null,
+   null,
+   {
+    "area": 37.03,
+    "category": "g"
+   },
+   {
+    "area": 34.69,
+    "category": "g"
+   },
+   {
+    "area": 32.67,
+    "category": "g"
+   },
+   {
+    "area": 30.8,
+    "category": "g"
+   },
+   {
+    "area": 75.84,
+    "category": "g"
+   },
+   {
+    "area": 44.16,
+    "category": "g"
+   },
+   null,
+   {
+    "area": 44.26,
+    "category": "g"
+   },
+   null,
+   {
+    "area": 44.2,
+    "category": "g"
+   },
+   null,
+   {
+    "area": 48.83,
+    "category": "g"
+   },
+   null,
+   null,
+   null
+  ]
+ }
+]

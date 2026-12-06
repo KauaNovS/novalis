@@ -1,14 +1,17 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
-import { notifyAllUsers } from '@/lib/notifications';
 
-export async function GET(req: NextRequest) {
+async function GETHandler(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const clientId = searchParams.get('clientId');
-    const where = clientId ? { clientId } : {};
+    const user = await getUserFromRequest(req);
+    if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
+    const where: any = { assignedTo: user.id };
+    if (clientId) where.clientId = clientId;
 
     const deals = await prisma.deal.findMany({
       where,
@@ -34,7 +37,7 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const { title, clientId, stage, value } = body;
@@ -53,6 +56,9 @@ export async function POST(req: NextRequest) {
         { status: 401 }
       );
     }
+    if (!(await prisma.client.findFirst({ where: { id: clientId, assignedTo: user.id }, select: { id: true } }))) {
+      return NextResponse.json({ error: 'Cliente não encontrado' }, { status: 404 });
+    }
 
     const deal = await prisma.deal.create({
       data: {
@@ -65,7 +71,6 @@ export async function POST(req: NextRequest) {
     });
 
     await addXP(user.id, 'create_deal');
-    await notifyAllUsers('Novo Negócio', `Negócio "${deal.title}" foi criado.`);
 
     return NextResponse.json(deal, { status: 201 });
   } catch (error: any) {
@@ -75,3 +80,6 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const GET = withUserAuth(GETHandler);
+export const POST = withUserAuth(POSTHandler);

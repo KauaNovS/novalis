@@ -1,3 +1,9 @@
+const { assertDatabaseEnvironment } = require('../src/lib/database-environment.cjs');
+if (process.env.NOVALIS_DATABASE_ENVIRONMENT !== 'development') {
+  throw new Error('The demo seed is allowed only for the development database.');
+}
+assertDatabaseEnvironment(process.env);
+
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcryptjs');
 
@@ -188,7 +194,9 @@ async function main() {
 
 main()
   .catch((e) => {
-    console.error('❌ Erro no seed:', e);
+    const rawName = e instanceof Error ? e.name : 'Error';
+    const errorType = /^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(rawName) ? rawName : 'Error';
+    console.error(`❌ Seed interrompido (${errorType}). Revise os logs locais sem publicar valores de conexão.`);
     process.exit(1);
   })
   .finally(async () => {

@@ -1,12 +1,17 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteProject } from '@/lib/api-auth';
 
-export async function PUT(
+async function PUTHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
+    const existing = await prisma.tower.findUnique({ where: { id }, select: { projectId: true } });
+    if (!existing) return NextResponse.json({ error: 'Torre não encontrada' }, { status: 404 });
+    if (!(await canWriteProject(req, existing.projectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
     const body = await req.json();
     const { name, floors } = body;
 
@@ -34,19 +39,17 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
+async function DELETEHandler(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
 
-    // Excluir unidades vinculadas
-    await prisma.unit.deleteMany({ where: { towerId: id } });
-
-    await prisma.tower.delete({ where: { id } });
-
-    return NextResponse.json({ success: true });
+    const existing = await prisma.tower.findUnique({ where: { id }, select: { projectId: true } });
+    if (!existing) return NextResponse.json({ error: 'Torre não encontrada' }, { status: 404 });
+    if (!(await canWriteProject(req, existing.projectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    return NextResponse.json({ error: 'Exclusão desativada para preservar unidades e histórico vinculados' }, { status: 409 });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao excluir torre' },
@@ -54,3 +57,6 @@ export async function DELETE(
     );
   }
 }
+
+export const PUT = withUserAuth(PUTHandler);
+export const DELETE = withUserAuth(DELETEHandler);

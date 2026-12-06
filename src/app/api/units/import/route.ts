@@ -1,7 +1,9 @@
+import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { canWriteProject } from '@/lib/api-auth';
 
-export async function POST(req: NextRequest) {
+async function POSTHandler(req: NextRequest) {
   try {
     const body = await req.json();
     const { projectId, towerName, towerId, units } = body;
@@ -19,6 +21,10 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    const towerForScope = towerId ? await prisma.tower.findUnique({ where: { id: towerId }, select: { id: true, projectId: true } }) : null;
+    const scopedProjectId = projectId || towerForScope?.projectId;
+    if (!scopedProjectId || !(await canWriteProject(req, scopedProjectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    if (towerForScope && projectId && towerForScope.projectId !== projectId) return NextResponse.json({ error: 'Torre não pertence ao empreendimento informado' }, { status: 400 });
 
     // Resolver a torre
     let towerIdFinal = towerId;
@@ -48,7 +54,7 @@ export async function POST(req: NextRequest) {
     }
 
     const createData = units.map((unit: any) => ({
-      projectId: projectId || undefined,
+      projectId: scopedProjectId,
       towerId: towerIdFinal,
       unitNumber: unit.unitNumber,
       floor: parseInt(unit.floor) || 1,
@@ -57,7 +63,7 @@ export async function POST(req: NextRequest) {
       bedrooms: parseInt(unit.bedrooms) || 0,
       area: parseFloat(unit.area) || 0,
       parkingSpaces: parseInt(unit.parkingSpaces) || 0,
-      status: unit.status || 'AVAILABLE',
+      status: unit.status || 'UNKNOWN',
       currentPrice: unit.currentPrice ? parseFloat(unit.currentPrice) : null,
       pricePerSquareMeter:
         unit.currentPrice && unit.area
@@ -80,3 +86,5 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+
+export const POST = withUserAuth(POSTHandler);

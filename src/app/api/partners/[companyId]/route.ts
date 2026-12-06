@@ -1,7 +1,8 @@
+import { withRoles } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 
-export async function GET(req: NextRequest, { params }: { params: Promise<{ companyId: string }> }) {
+async function GETHandler(req: NextRequest, { params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   const company = await prisma.partnerCompany.findUnique({
     where: { id: companyId },
@@ -20,3 +21,5 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ comp
   if (!company) return NextResponse.json({ error: 'Empresa não encontrada' }, { status: 404 });
   return NextResponse.json(company);
 }
+
+export const GET = withRoles(['MASTER'], GETHandler);
