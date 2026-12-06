@@ -48,6 +48,9 @@ model User {
   professionalProfile ProfessionalProfile?
   verificationChallenges VerificationChallenge[]
   memberships OrganizationMembership[]
+  partnershipRequestsMade PartnershipRequest[] @relation("PartnershipRequester")
+  partnershipRequestsReviewed PartnershipRequest[] @relation("PartnershipReviewer")
+  projectAccessGrants ProjectAccessGrant[] @relation("ProjectGrantUser")
   organizationReviews OrganizationReview[] @relation("OrganizationReviewer")
   professionalReviews ProfessionalProfile[] @relation("ProfessionalReviewer")
 }
@@ -58,7 +61,12 @@ model Team {
   leaderId  String
   leader    User     @relation("TeamLeader", fields: [leaderId], references: [id])
   members   User[]   @relation("TeamMembers")
+  organizationId String?
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
 }
 
 model Organization {
@@ -79,6 +87,10 @@ model Organization {
   projects Project[]
   memberships OrganizationMembership[]
   reviews OrganizationReview[]
+  partnershipRequestsReceived PartnershipRequest[] @relation("PartnershipTargetOrganization")
+  partnershipRequestsMade PartnershipRequest[] @relation("PartnershipApplicantOrganization")
+  projectAccessGrants ProjectAccessGrant[]
+  teams Team[]
 }
 
 model ProfessionalProfile {
@@ -289,6 +301,8 @@ model Project {
   plantas     Planta[]
   importacoes Importacao[]
   evidencias  ImportEvidence[]
+  partnershipRequests PartnershipRequest[]
+  accessGrants ProjectAccessGrant[]
 }
 
 model ProjectImage {
@@ -386,6 +400,65 @@ model Document {
   projectId  String?
   project    Project? @relation(fields: [projectId], references: [id])
   data       String?
+  category   String   @default("OTHER")
+  reviewStatus String @default("PENDING")
+  version    Int      @default(1)
+  checksum   String?
+  publishedAt DateTime?
+  supersedesId String?
+  supersedes Document? @relation("DocumentVersions", fields: [supersedesId], references: [id], onDelete: SetNull)
+  supersededBy Document[] @relation("DocumentVersions")
+
+  @@index([projectId, category, reviewStatus])
+}
+
+model PartnershipRequest {
+  id                       String   @id @default(cuid())
+  projectId                String
+  project                  Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  applicantUserId          String
+  applicantUser            User     @relation("PartnershipRequester", fields: [applicantUserId], references: [id], onDelete: Cascade)
+  applicantOrganizationId  String?
+  applicantOrganization    Organization? @relation("PartnershipApplicantOrganization", fields: [applicantOrganizationId], references: [id], onDelete: Cascade)
+  targetOrganizationId     String
+  targetOrganization       Organization @relation("PartnershipTargetOrganization", fields: [targetOrganizationId], references: [id], onDelete: Cascade)
+  requestedPermissions     String   @default("[\"catalog.read\",\"inventory.read\",\"documents.read\"]")
+  status                   String   @default("PENDING")
+  message                  String?  @db.Text
+  reviewedById             String?
+  reviewedBy               User?    @relation("PartnershipReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt               DateTime?
+  reviewNote               String?  @db.Text
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  grant                    ProjectAccessGrant?
+
+  @@index([targetOrganizationId, status, createdAt])
+  @@index([applicantUserId, status, createdAt])
+  @@index([applicantOrganizationId, status])
+  @@unique([projectId, applicantUserId, applicantOrganizationId, status])
+}
+
+model ProjectAccessGrant {
+  id             String   @id @default(cuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?    @relation("ProjectGrantUser", fields: [userId], references: [id], onDelete: Cascade)
+  permissions    String   @default("[]")
+  status         String   @default("ACTIVE")
+  grantedById    String
+  requestId      String?  @unique
+  request        PartnershipRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  expiresAt      DateTime?
+  revokedAt      DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([projectId, organizationId, status])
+  @@index([projectId, userId, status])
 }
 
 model GamificationProfile {

@@ -1,7 +1,8 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { canWriteProject } from '@/lib/api-auth';
+import { userHasProjectPermission } from '@/lib/organization-access';
+import { getUserFromRequest } from '@/lib/auth';
 
 async function POSTHandler(req: NextRequest) {
   try {
@@ -23,7 +24,9 @@ async function POSTHandler(req: NextRequest) {
     }
     const towerForScope = towerId ? await prisma.tower.findUnique({ where: { id: towerId }, select: { id: true, projectId: true } }) : null;
     const scopedProjectId = projectId || towerForScope?.projectId;
-    if (!scopedProjectId || !(await canWriteProject(req, scopedProjectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    const user = await getUserFromRequest(req);
+    if (!user || !scopedProjectId || (user.role !== 'MASTER' && !(await userHasProjectPermission(user.id, scopedProjectId, 'inventory.write')))) return NextResponse.json({ error: 'Sem permissão para alterar o estoque deste empreendimento.' }, { status: 403 });
+    if (user.role !== 'MASTER' && units.some((unit: any) => unit.currentPrice != null) && !(await userHasProjectPermission(user.id, scopedProjectId, 'pricing.write'))) return NextResponse.json({ error: 'Sem permissão para importar preços neste empreendimento.' }, { status: 403 });
     if (towerForScope && projectId && towerForScope.projectId !== projectId) return NextResponse.json({ error: 'Torre não pertence ao empreendimento informado' }, { status: 400 });
 
     // Resolver a torre

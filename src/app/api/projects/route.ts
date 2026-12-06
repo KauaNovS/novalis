@@ -4,7 +4,6 @@ import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { addXP } from '@/lib/gamification';
 import { createNotification } from '@/lib/notifications';
-import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -18,14 +17,26 @@ async function GETHandler(req: NextRequest) {
       orderBy: { createdAt: 'desc' },
       select: {
         id: true, name: true, slug: true, description: true, status: true, projectStage: true,
-        address: true, addressNumber: true, neighborhood: true, city: true, state: true,
-        deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true, createdAt: true,
-        _count: { select: { units: true, towers: true } },
+        neighborhood: true, city: true, state: true,
+        deliveryDate: true, imageUrl: true, createdAt: true,
+        organization: { select: { id: true, name: true } },
         developer: { select: { id: true, name: true } },
         builder: { select: { id: true, name: true } },
       },
     });
-    return NextResponse.json(projects);
+    const types = projects.length ? await prisma.unit.groupBy({
+      by: ['projectId', 'typology', 'bedrooms'],
+      where: { projectId: { in: projects.map((project) => project.id) }, status: { not: 'ARCHIVED' } },
+      _min: { area: true },
+      _max: { area: true },
+    }) : [];
+    const typologiesByProject = new Map<string, Array<{ typology: string | null; bedrooms: number; minArea: number; maxArea: number }>>();
+    for (const item of types) {
+      const entries = typologiesByProject.get(item.projectId) || [];
+      entries.push({ typology: item.typology, bedrooms: item.bedrooms, minArea: item._min.area || 0, maxArea: item._max.area || 0 });
+      typologiesByProject.set(item.projectId, entries);
+    }
+    return NextResponse.json(projects.map((project) => ({ ...project, typologies: typologiesByProject.get(project.id) || [] })));
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao carregar projetos' },
@@ -71,8 +82,13 @@ async function POSTHandler(req: NextRequest) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/(^-|-$)+/g, '');
 
-    const organizationId = user.role === 'MASTER' && body.organizationId ? body.organizationId : user.organizationId;
-    if (!organizationId) return NextResponse.json({ error: 'Associe sua conta a uma organização antes de cadastrar empreendimentos' }, { status: 403 });
+    const requestedOrganizationId = user.role === 'MASTER' && typeof body.organizationId === 'string' ? body.organizationId : user.organizationId;
+    const organizationMembership = requestedOrganizationId ? await prisma.organizationMembership.findFirst({
+      where: { userId: user.id, organizationId: requestedOrganizationId, status: 'APPROVED', role: { in: ['OWNER', 'ADMIN', 'PROJECT_MANAGER'] }, organization: { active: true, verificationStatus: 'APPROVED', type: { in: ['DEVELOPER', 'BUILDER'] } } },
+      select: { organizationId: true },
+    }) : null;
+    const organizationId = user.role === 'MASTER' && requestedOrganizationId ? requestedOrganizationId : organizationMembership?.organizationId;
+    if (!organizationId) return NextResponse.json({ error: 'Somente uma incorporadora ou construtora aprovada, com perfil autorizado, pode cadastrar empreendimentos.' }, { status: 403 });
 
     const project = await prisma.project.create({
       data: {

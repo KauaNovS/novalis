@@ -1,9 +1,9 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { canReadProject, canWriteProject } from '@/lib/api-auth';
+import { canWriteProject } from '@/lib/api-auth';
 import { getUserFromRequest } from '@/lib/auth';
-import { projectTenantWhere } from '@/lib/tenant-scope.mjs';
+import { userHasProjectPermission } from '@/lib/organization-access';
 
 async function GETHandler(
   req: NextRequest,
@@ -14,43 +14,34 @@ async function GETHandler(
     const user = await getUserFromRequest(req);
     if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
 
-    const canReadPrivateData = await canReadProject(req, id);
-    if (!canReadPrivateData) {
-      const publicProject = await prisma.project.findFirst({
-        where: { id, status: 'ACTIVE' },
-        select: {
-          id: true, name: true, slug: true, description: true, projectStage: true,
-          address: true, addressNumber: true, neighborhood: true, city: true, state: true,
-          deliveryDate: true, imageUrl: true, totalUnits: true, totalTowers: true,
-          developer: { select: { id: true, name: true } },
-          builder: { select: { id: true, name: true } },
-          images: { orderBy: { order: 'asc' } },
-        },
-      });
-      if (!publicProject) return NextResponse.json({ error: 'Projeto não encontrado' }, { status: 404 });
-      return NextResponse.json({ ...publicProject, units: [], towers: [], documents: [], isPublicCatalogOnly: true });
+    const project = await prisma.project.findFirst({ where: { id, status: { not: 'ARCHIVED' } }, select: {
+      id: true, name: true, slug: true, description: true, status: true, projectStage: true,
+      address: true, neighborhood: true, city: true, state: true, deliveryDate: true, imageUrl: true,
+      totalUnits: true, totalTowers: true,
+      organization: { select: { id: true, name: true, type: true } },
+      developer: { select: { id: true, name: true } }, builder: { select: { id: true, name: true } },
+    } });
+    if (!project) return NextResponse.json({ error: 'Projeto não encontrado.' }, { status: 404 });
+    const canManage = user.role === 'MASTER' || await userHasProjectPermission(user.id, id, 'projects.manage');
+    const canInventory = user.role === 'MASTER' || await userHasProjectPermission(user.id, id, 'inventory.read');
+    const canPrices = user.role === 'MASTER' || await userHasProjectPermission(user.id, id, 'pricing.read');
+    const canDocuments = user.role === 'MASTER' || await userHasProjectPermission(user.id, id, 'documents.read');
+    const hasPrivateAccess = canManage || canInventory || canPrices || canDocuments;
+    if (!hasPrivateAccess) {
+      if (project.status !== 'ACTIVE') return NextResponse.json({ error: 'Projeto não encontrado.' }, { status: 404 });
+      return NextResponse.json({ id: project.id, name: project.name, slug: project.slug, description: project.description, neighborhood: project.neighborhood, city: project.city, state: project.state, deliveryDate: project.deliveryDate, imageUrl: project.imageUrl, developer: project.developer, builder: project.builder, organization: project.organization, typologies: await prisma.unit.groupBy({ by: ['typology', 'bedrooms'], where: { projectId: id, status: { not: 'ARCHIVED' } }, _min: { area: true }, _max: { area: true } }).then((rows) => rows.map((row) => ({ typology: row.typology, bedrooms: row.bedrooms, minArea: row._min.area, maxArea: row._max.area }))), isPublicCatalogOnly: true });
     }
-
-    const project = await prisma.project.findFirst({
-      where: projectTenantWhere(user, { id, status: { not: 'ARCHIVED' } }),
-      include: {
-        developer: { select: { id: true, name: true } },
-        builder: { select: { id: true, name: true } },
-        towers: { include: { units: true } },
-        units: true,
-        documents: { orderBy: { uploadedAt: 'desc' } },
-        images: { orderBy: { order: 'asc' } },
-      },
+    const [units, towers, documents, images] = await Promise.all([
+      canInventory ? prisma.unit.findMany({ where: { projectId: id, status: { not: 'ARCHIVED' } }, orderBy: [{ floor: 'asc' }, { unitNumber: 'asc' }], include: { tower: { select: { id: true, name: true } } } }) : Promise.resolve([]),
+      canInventory ? prisma.tower.findMany({ where: { projectId: id }, orderBy: { name: 'asc' }, select: { id: true, name: true, floors: true, unitsCount: true } }) : Promise.resolve([]),
+      canDocuments ? prisma.document.findMany({ where: { projectId: id, status: { not: 'ARCHIVED' } }, orderBy: { uploadedAt: 'desc' }, select: { id: true, name: true, type: true, mimeType: true, size: true, status: true, category: true, reviewStatus: true, version: true, uploadedAt: true, publishedAt: true } }) : Promise.resolve([]),
+      prisma.projectImage.findMany({ where: { projectId: id }, orderBy: { order: 'asc' }, select: { id: true, url: true, order: true } }),
+    ]);
+    const safeUnits = canPrices ? units : units.map((unit) => {
+      const privatePriceFields = new Set(['currentPrice', 'pricePerSquareMeter', 'documentPricePerSquareMeter', 'calculatedPricePerSquareMeter']);
+      return Object.fromEntries(Object.entries(unit).filter(([key]) => !privatePriceFields.has(key)));
     });
-
-    if (!project) {
-      return NextResponse.json(
-        { error: 'Projeto não encontrado' },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json(project);
+    return NextResponse.json({ ...project, units: safeUnits, towers, documents, images, permissions: { inventory: canInventory, pricing: canPrices, documents: canDocuments, projectManagement: canManage } });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao carregar projeto' },

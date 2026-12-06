@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getPartnerFromRequest, getUserFromRequest } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { projectTenantWhere, unitTenantWhere } from '@/lib/tenant-scope.mjs';
+import { userHasProjectPermission } from '@/lib/organization-access';
 
 type ApiHandler = (...args: any[]) => Promise<Response> | Response;
 
@@ -37,34 +37,45 @@ export function withPartnerAuth(handler: ApiHandler): ApiHandler {
 export async function canWriteProject(request: Request, projectId: string): Promise<boolean> {
   const user = await getUserFromRequest(request);
   if (!user) return false;
-  const project = await prisma.project.findFirst({
-    where: projectTenantWhere(user, { id: projectId, status: { not: 'ARCHIVED' } }),
-    select: { id: true, organizationId: true },
-  });
-  return Boolean(project);
+  if (user.role === 'MASTER') return true;
+  return userHasProjectPermission(user.id, projectId, 'projects.manage');
 }
 
 export async function canReadProject(request: Request, projectId: string): Promise<boolean> {
   const user = await getUserFromRequest(request);
   if (!user) return false;
-  const project = await prisma.project.findFirst({
-    where: projectTenantWhere(user, { id: projectId, status: { not: 'ARCHIVED' } }),
-    select: { id: true },
-  });
-  return Boolean(project);
+  if (user.role === 'MASTER') return prisma.project.count({ where: { id: projectId, status: { not: 'ARCHIVED' } } }).then(Boolean);
+  const permissions = ['projects.manage', 'catalog.read', 'inventory.read', 'pricing.read', 'documents.read'];
+  for (const permission of permissions) {
+    if (await userHasProjectPermission(user.id, projectId, permission)) return true;
+  }
+  return false;
 }
 
 export async function canReadUnit(request: Request, unitId: string): Promise<boolean> {
   const user = await getUserFromRequest(request);
   if (!user) return false;
-  const unit = await prisma.unit.findFirst({
-    where: unitTenantWhere(user, { id: unitId, status: { not: 'ARCHIVED' } }),
-    select: { id: true },
-  });
-  return Boolean(unit);
+  const unit = await prisma.unit.findFirst({ where: { id: unitId, status: { not: 'ARCHIVED' } }, select: { projectId: true } });
+  if (!unit) return false;
+  if (user.role === 'MASTER') return true;
+  return (await userHasProjectPermission(user.id, unit.projectId, 'inventory.read'))
+    || (await userHasProjectPermission(user.id, unit.projectId, 'pricing.read'));
+}
+
+export async function canReadPricesForUnit(request: Request, unitId: string): Promise<boolean> {
+  const user = await getUserFromRequest(request);
+  if (!user) return false;
+  if (user.role === 'MASTER') return true;
+  const unit = await prisma.unit.findUnique({ where: { id: unitId }, select: { projectId: true } });
+  return Boolean(unit && await userHasProjectPermission(user.id, unit.projectId, 'pricing.read'));
 }
 
 export async function canWriteUnit(request: Request, unitId: string): Promise<boolean> {
+  const user = await getUserFromRequest(request);
+  if (!user) return false;
   const unit = await prisma.unit.findFirst({ where: { id: unitId, status: { not: 'ARCHIVED' } }, select: { projectId: true } });
-  return Boolean(unit && await canWriteProject(request, unit.projectId));
+  if (!unit) return false;
+  if (user.role === 'MASTER') return true;
+  return (await userHasProjectPermission(user.id, unit.projectId, 'inventory.write'))
+    || (await userHasProjectPermission(user.id, unit.projectId, 'pricing.write'));
 }

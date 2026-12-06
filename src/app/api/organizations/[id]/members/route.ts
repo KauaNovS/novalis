@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { getUserFromRequest } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { canManageOrganization, getApprovedOrganizationMembership } from '@/lib/organization-access';
+import { canInviteOrganizationRole } from '@/lib/organization-permissions.mjs';
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUserFromRequest(req);
@@ -23,7 +24,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const body = await req.json();
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const role = typeof body.role === 'string' ? body.role : '';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['BROKER', 'BDR'].includes(role)) return NextResponse.json({ error: 'Informe um e-mail válido e a função Corretor ou BDR.' }, { status: 400 });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: 'Informe um e-mail válido.' }, { status: 400 });
+    const organization = await prisma.organization.findUnique({ where: { id }, select: { type: true, active: true, verificationStatus: true } });
+    const inviter = await getApprovedOrganizationMembership(user.id, id);
+    if (!organization || !organization.active || organization.verificationStatus !== 'APPROVED'
+      || !inviter || !canInviteOrganizationRole(organization.type || 'COMPANY', inviter.role, role)) {
+      return NextResponse.json({ error: 'A função solicitada não pode ser convidada para esta organização.' }, { status: 403 });
+    }
     const invitedUser = await prisma.user.findUnique({ where: { email }, select: { id: true, emailVerifiedAt: true, phoneVerifiedAt: true, identityStatus: true, professionalProfile: { select: { status: true } } } });
     if (!invitedUser) return NextResponse.json({ error: 'A pessoa precisa criar sua conta pessoal antes de receber um convite.' }, { status: 404 });
     if (invitedUser.identityStatus === 'PENDING' && (!invitedUser.emailVerifiedAt || !invitedUser.phoneVerifiedAt)) return NextResponse.json({ error: 'A pessoa precisa confirmar e-mail e celular antes de ser convidada.' }, { status: 409 });

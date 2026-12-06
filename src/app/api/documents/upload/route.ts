@@ -1,10 +1,14 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { writeFile, mkdir } from 'fs/promises';
-import path from 'path';
 import { getUserFromRequest } from '@/lib/auth';
-import { canWriteProject } from '@/lib/api-auth';
+import { userHasProjectPermission } from '@/lib/organization-access';
+import { put } from '@vercel/blob';
+import { createHash, randomUUID } from 'crypto';
+
+export const runtime = 'nodejs';
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = new Set(['pdf', 'xlsx', 'xls', 'csv', 'png', 'jpg', 'jpeg', 'webp']);
 
 async function POSTHandler(req: NextRequest) {
   try {
@@ -12,6 +16,7 @@ async function POSTHandler(req: NextRequest) {
     const file = formData.get('file') as File | null;
     const name = formData.get('name') as string | null;
     const type = formData.get('type') as string | null;
+    const category = formData.get('category') as string | null;
     const projectId = formData.get('projectId') as string | null;
     const user = await getUserFromRequest(req);
     if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
@@ -22,18 +27,22 @@ async function POSTHandler(req: NextRequest) {
         { status: 400 }
       );
     }
-    if (!projectId || !(await canWriteProject(req, projectId))) return NextResponse.json({ error: 'Informe um empreendimento autorizado' }, { status: 403 });
-    if (file.size > 25 * 1024 * 1024) return NextResponse.json({ error: 'O arquivo deve ter até 25 MB' }, { status: 400 });
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-    const uniqueName = `${Date.now()}-${originalName}`;
-
-    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, uniqueName), buffer);
+    if (!projectId || !(await userHasProjectPermission(user.id, projectId, 'documents.upload'))) return NextResponse.json({ error: 'Informe um empreendimento autorizado para envio de documentos.' }, { status: 403 });
+    if (file.size <= 0 || file.size > MAX_FILE_SIZE) return NextResponse.json({ error: 'O arquivo deve ter até 25 MB.' }, { status: 400 });
+    const extension = file.name.split('.').pop()?.toLowerCase() || '';
+    if (!ALLOWED_EXTENSIONS.has(extension)) return NextResponse.json({ error: 'Formato não permitido. Envie PDF, Excel, CSV ou imagem.' }, { status: 415 });
+    const allowedCategories = ['MEMORIAL', 'PRICE_TABLE', 'SALES_MIRROR', 'IMPLANTATION', 'FLOORPLAN', 'LEGAL', 'COMMON_AREA', 'OTHER'];
+    const normalizedCategory = category && allowedCategories.includes(category) ? category : 'OTHER';
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const checksum = createHash('sha256').update(bytes).digest('hex');
+    const safeFileName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120) || 'document';
+    const pathname = `projects/${projectId}/documents/${randomUUID()}-${safeFileName}`;
+    const blob = await put(pathname, new Blob([bytes], { type: file.type || 'application/octet-stream' }), {
+      access: 'private',
+      addRandomSuffix: false,
+      contentType: file.type || 'application/octet-stream',
+      allowOverwrite: false,
+    });
 
     const document = await prisma.document.create({
       data: {
@@ -41,22 +50,27 @@ async function POSTHandler(req: NextRequest) {
         type: type || 'OTHER',
         mimeType: file.type || 'application/octet-stream',
         size: file.size,
-        path: `/uploads/${uniqueName}`,
-        status: 'PROCESSED',
+        path: blob.pathname,
+        status: 'UPLOADED',
         uploadedBy: user.id,
         projectId,
+        category: normalizedCategory,
+        reviewStatus: 'PENDING',
+        version: 1,
+        checksum,
         data: JSON.stringify({
           extractedName: file.name,
-          processedAt: new Date().toISOString(),
+          receivedAt: new Date().toISOString(),
         }),
       },
+      select: { id: true, name: true, type: true, mimeType: true, size: true, status: true, category: true, reviewStatus: true, version: true, uploadedBy: true, uploadedAt: true, projectId: true },
     });
 
     return NextResponse.json(document, { status: 201 });
-  } catch (error: any) {
+  } catch {
     return NextResponse.json(
-      { error: error.message || 'Erro ao fazer upload' },
-      { status: 500 }
+      { error: 'Não foi possível armazenar o documento com segurança. Verifique a configuração do armazenamento privado.' },
+      { status: 503 }
     );
   }
 }

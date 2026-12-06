@@ -13,13 +13,16 @@ const items = [
   { href: "/documents", label: "Materiais", icon: FileText },
 ];
 type UserInfo = { name?: string; role?: string };
+type WorkspaceFeatures = { partnerships: boolean; inventory: boolean; documents: boolean };
 
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<UserInfo | null>(null);
+  const [features, setFeatures] = useState<WorkspaceFeatures>({ partnerships: false, inventory: false, documents: false });
   useEffect(() => {
-    try { setUser(JSON.parse(localStorage.getItem("user") || "null")); } catch { setUser(null); }
+    fetch("/api/users/me").then((response) => response.ok ? response.json() : null).then((data) => setUser(data ? { name: data.name, role: data.role } : null)).catch(() => setUser(null));
+    fetch("/api/workspace").then((response) => response.ok ? response.json() : null).then((data) => setFeatures({ partnerships: Boolean(data?.features?.partnerships), inventory: Boolean(data?.features?.inventory), documents: Boolean(data?.features?.documents) })).catch(() => setFeatures({ partnerships: false, inventory: false, documents: false }));
   }, []);
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
@@ -34,12 +37,13 @@ export default function Sidebar() {
       <Link href="/dashboard" className="rail-brand" aria-label="NOVALIS início"><span>✦</span></Link>
       <div className="rail-caption">PORTFÓLIO GLOBAL</div>
       <nav className="rail-nav" aria-label="Navegação principal">
-        {items.map(({href,label,icon:Icon}) => {
+        {items.filter(({ href }) => href !== "/units" || features.inventory).filter(({ href }) => href !== "/documents" || features.documents).map(({href,label,icon:Icon}) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return <Link key={href} href={href} title={label} aria-label={label} className={`rail-link ${active ? "is-active" : ""}`}>
             <Icon size={19} strokeWidth={1.7} /><span>{label}</span>
           </Link>;
         })}
+        {features.partnerships && <Link href="/partnerships" className={`rail-link ${pathname.startsWith("/partnerships") ? "is-active" : ""}`} title="Parcerias" aria-label="Parcerias"><Building2 size={19}/><span>Parcerias</span></Link>}
         {user?.role === "MASTER" && <>
           <Link href="/admin/access" className={`rail-link ${pathname.startsWith("/admin/access") ? "is-active" : ""}`} title="Acessos"><Shield size={19}/><span>Acessos</span></Link>
           <Link href="/admin/teams" className={`rail-link ${pathname.startsWith("/admin/teams") ? "is-active" : ""}`} title="Equipe"><Users size={19}/><span>Equipe</span></Link>

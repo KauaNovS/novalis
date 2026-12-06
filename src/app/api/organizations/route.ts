@@ -24,6 +24,7 @@ async function GETHandler(req: NextRequest) {
       name: true,
       type: true,
       legalName: true,
+        active: true,
       verificationStatus: true,
       memberships: { where: { userId: user.id }, select: { id: true, role: true, status: true } },
     },

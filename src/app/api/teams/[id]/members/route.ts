@@ -2,105 +2,44 @@ import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
-import { canManageTeamMember } from '@/lib/tenant-scope.mjs';
+import { hasApprovedOrganizationRole } from '@/lib/organization-access';
 
-// POST - Adiciona um membro à equipe (atualiza teamId do usuário)
-async function POSTHandler(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const currentUser = await getUserFromRequest(req);
-  if (!currentUser) {
-    return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
+async function membershipChange(req: NextRequest, params: Promise<{ id: string }>, method: 'ADD' | 'REMOVE') {
+  const user = await getUserFromRequest(req);
+  if (!user) return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
+  const { id } = await params;
+  const team = await prisma.team.findUnique({ where: { id }, select: { id: true, organizationId: true, leaderId: true } });
+  if (!team?.organizationId) return NextResponse.json({ error: 'Equipe não vinculada a uma imobiliária.' }, { status: 409 });
+  const isOrganizationAdmin = await hasApprovedOrganizationRole(user.id, team.organizationId, ['OWNER', 'ADMIN']);
+  const isSalesManager = await hasApprovedOrganizationRole(user.id, team.organizationId, ['SALES_MANAGER']);
+  if (user.role !== 'MASTER' && !isOrganizationAdmin && !isSalesManager) return NextResponse.json({ error: 'Somente a gestão aprovada da imobiliária pode alterar as equipes.' }, { status: 403 });
+  if (user.role !== 'MASTER' && isSalesManager && !isOrganizationAdmin && user.id !== team.leaderId) return NextResponse.json({ error: 'Gerentes de vendas só podem gerenciar a própria equipe.' }, { status: 403 });
+  let body: { userId?: string };
+  try { body = await req.json(); } catch { return NextResponse.json({ error: 'Corpo inválido.' }, { status: 400 }); }
+  const userId = typeof body.userId === 'string' ? body.userId : '';
+  if (!userId) return NextResponse.json({ error: 'userId é obrigatório.' }, { status: 400 });
+  if (method === 'ADD') {
+    const membership = await prisma.organizationMembership.findFirst({ where: { organizationId: team.organizationId, userId, status: 'APPROVED', role: { in: ['BROKER', 'BDR', 'SALES_MANAGER'] }, organization: { type: 'AGENCY', active: true, verificationStatus: 'APPROVED' } }, select: { id: true, userId: true } });
+    if (!membership) return NextResponse.json({ error: 'Corretor, BDR ou gerente precisa ter vínculo aprovado com a mesma imobiliária. BDRs são criados pela imobiliária.' }, { status: 404 });
+    const alreadyMember = await prisma.team.findFirst({ where: { id, members: { some: { id: userId } } }, select: { id: true } });
+    if (alreadyMember) return NextResponse.json({ error: 'A pessoa já participa desta equipe.' }, { status: 409 });
+    const [updated] = await prisma.$transaction([
+      prisma.team.update({ where: { id }, data: { members: { connect: { id: userId } } }, select: { id: true } }),
+      prisma.user.updateMany({ where: { id: userId, teamId: null }, data: { teamId: id } }),
+    ]);
+    return NextResponse.json({ success: true, teamId: updated.id, userId });
   }
-
-  const { id: teamId } = await params;
-  const { userId } = await req.json();
-
-  if (typeof userId !== 'string' || !userId) {
-    return NextResponse.json({ error: 'userId é obrigatório' }, { status: 400 });
-  }
-
-  // Verifica se o usuário atual tem permissão (admin ou líder da equipe)
-  const team = await prisma.team.findUnique({ where: { id: teamId }, include: { leader: { select: { id: true, organizationId: true } } } });
-  if (!team) {
-    return NextResponse.json({ error: 'Equipe não encontrada' }, { status: 404 });
-  }
-
-  if (!canManageTeamMember(currentUser, team, team.leader.organizationId, currentUser.organizationId)) {
-    return NextResponse.json({ error: 'Sem permissão para gerenciar esta equipe' }, { status: 403 });
-  }
-
-  const targetUser = await prisma.user.findFirst({
-    where: { id: userId, active: true },
-    select: { id: true, organizationId: true, teamId: true },
-  });
-  if (!targetUser || !canManageTeamMember(currentUser, team, team.leader.organizationId, targetUser.organizationId)) {
-    return NextResponse.json({ error: 'Usuário não encontrado para esta equipe' }, { status: 404 });
-  }
-  if (targetUser.teamId && targetUser.teamId !== teamId && currentUser.role !== 'MASTER') {
-    return NextResponse.json({ error: 'O usuário já está associado a outra equipe' }, { status: 409 });
-  }
-
-  const membershipUpdate = await prisma.user.updateMany({
-    where: {
-      id: userId,
-      active: true,
-      ...(currentUser.role === 'MASTER' ? {} : { organizationId: team.leader.organizationId }),
-      ...(currentUser.role === 'MASTER' ? {} : { OR: [{ teamId: null }, { teamId }] }),
-    },
-    data: { teamId },
-  });
-  if (!membershipUpdate.count) return NextResponse.json({ error: 'O vínculo mudou; atualize a tela e tente novamente' }, { status: 409 });
-  const updatedUser = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, name: true, email: true, teamId: true } });
-
-  return NextResponse.json(updatedUser);
+  const isMember = await prisma.team.findFirst({ where: { id, members: { some: { id: userId } } }, select: { id: true } });
+  if (!isMember) return NextResponse.json({ error: 'A pessoa não participa desta equipe.' }, { status: 404 });
+  await prisma.$transaction([
+    prisma.team.update({ where: { id }, data: { members: { disconnect: { id: userId } } } }),
+    prisma.user.updateMany({ where: { id: userId, teamId: id }, data: { teamId: null } }),
+  ]);
+  return NextResponse.json({ success: true, removed: true });
 }
 
-// DELETE - Remove um membro da equipe (define teamId = null)
-async function DELETEHandler(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  const currentUser = await getUserFromRequest(req);
-  if (!currentUser) {
-    return NextResponse.json({ error: 'Não autorizado' }, { status: 401 });
-  }
-
-  const { id: teamId } = await params;
-  const { userId } = await req.json();
-  if (typeof userId !== 'string' || !userId) {
-    return NextResponse.json({ error: 'userId é obrigatório' }, { status: 400 });
-  }
-
-  const team = await prisma.team.findUnique({ where: { id: teamId }, include: { leader: { select: { id: true, organizationId: true } } } });
-  if (!team) {
-    return NextResponse.json({ error: 'Equipe não encontrada' }, { status: 404 });
-  }
-
-  if (!canManageTeamMember(currentUser, team, team.leader.organizationId, currentUser.organizationId)) {
-    return NextResponse.json({ error: 'Sem permissão para gerenciar esta equipe' }, { status: 403 });
-  }
-
-  const targetUser = await prisma.user.findFirst({
-    where: { id: userId, teamId },
-    select: { id: true, organizationId: true },
-  });
-  if (!targetUser || !canManageTeamMember(currentUser, team, team.leader.organizationId, targetUser.organizationId)) {
-    return NextResponse.json({ error: 'Membro não encontrado nesta equipe' }, { status: 404 });
-  }
-
-  await prisma.user.updateMany({
-    where: {
-      id: userId,
-      teamId,
-      ...(currentUser.role === 'MASTER' ? {} : { organizationId: team.leader.organizationId }),
-    },
-    data: { teamId: null },
-  });
-
-  return NextResponse.json({ message: 'Membro removido' });
-}
+async function POSTHandler(req: NextRequest, context: { params: Promise<{ id: string }> }) { return membershipChange(req, context.params, 'ADD'); }
+async function DELETEHandler(req: NextRequest, context: { params: Promise<{ id: string }> }) { return membershipChange(req, context.params, 'REMOVE'); }
 
 export const POST = withUserAuth(POSTHandler);
 export const DELETE = withUserAuth(DELETEHandler);

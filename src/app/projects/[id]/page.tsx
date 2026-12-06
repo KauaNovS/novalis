@@ -60,6 +60,18 @@ interface ProjectDetail {
   towers: Tower[];
   units: Unit[];
   documents?: any[];
+  organization?: { id: string; name: string; type: string | null };
+  typologies?: Array<{ typology: string | null; bedrooms: number; minArea: number | null; maxArea: number | null }>;
+  isPublicCatalogOnly?: boolean;
+}
+
+interface RequestOrganization {
+  id: string;
+  name: string;
+  type: string | null;
+  active: boolean;
+  verificationStatus: string;
+  memberships: Array<{ role: string; status: string }>;
 }
 
 const statusBadge: Record<string, string> = {
@@ -77,6 +89,10 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState<ProjectDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [requestOrganizations, setRequestOrganizations] = useState<RequestOrganization[]>([]);
+  const [requestOrganizationId, setRequestOrganizationId] = useState("");
+  const [partnershipStatus, setPartnershipStatus] = useState("");
+  const [requestingPartnership, setRequestingPartnership] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -88,6 +104,7 @@ export default function ProjectDetailPage() {
       })
       .catch(() => setError("Erro ao carregar projeto"))
       .finally(() => setLoading(false));
+    fetch("/api/organizations").then((res) => res.ok ? res.json() : []).then((data) => setRequestOrganizations(Array.isArray(data) ? data : [])).catch(() => undefined);
   }, [id]);
 
   if (loading) {
@@ -125,6 +142,53 @@ export default function ProjectDetailPage() {
         </div>
       </main>
     );
+  }
+
+  if (project.isPublicCatalogOnly) {
+    const publicProjectId = project.id;
+    const agencies = requestOrganizations.filter((organization) => organization.type === "AGENCY" && organization.active && organization.verificationStatus === "APPROVED" && organization.memberships.some((membership) => membership.status === "APPROVED" && ["OWNER", "ADMIN", "SALES_MANAGER", "BROKER"].includes(membership.role)));
+    async function requestPartnership() {
+      setRequestingPartnership(true);
+      setPartnershipStatus("");
+      try {
+        const response = await fetch("/api/partnership-requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ projectId: publicProjectId, ...(requestOrganizationId ? { organizationId: requestOrganizationId } : {}) }) });
+        const data = await response.json();
+        setPartnershipStatus(response.ok ? "Solicitação enviada à incorporadora. Você verá a resposta em Parcerias." : data.error || "Não foi possível enviar a solicitação.");
+      } catch { setPartnershipStatus("Não foi possível enviar a solicitação."); }
+      finally { setRequestingPartnership(false); }
+    }
+    return <main className="min-h-screen bg-[#f4f6f9] p-5 md:p-9 text-[#152033]">
+      <div className="mx-auto max-w-5xl">
+        <Link href="/projects" className="mb-7 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-700"><ArrowLeft size={16}/> Empreendimentos</Link>
+        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          {project.imageUrl && <img src={project.imageUrl} alt={`Imagem de ${project.name}`} className="h-64 w-full object-cover md:h-80"/>}
+          <div className="p-6 md:p-9">
+            <p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-700">Catálogo NOVALIS</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{project.name}</h1>
+            <p className="mt-2 text-sm text-slate-500">{project.organization?.name || project.developer?.name || "Incorporadora"}{project.builder?.name ? ` · ${project.builder.name}` : ""}</p>
+            <p className="mt-5 flex items-center gap-2 text-sm text-slate-600"><MapPin size={16}/>{[project.neighborhood, project.city, project.state].filter(Boolean).join(" · ")}</p>
+            {project.deliveryDate && <p className="mt-2 text-sm text-slate-600">Entrega prevista: {new Date(project.deliveryDate).toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}</p>}
+            {project.description && <p className="mt-5 max-w-3xl leading-7 text-slate-600">{project.description}</p>}
+            <div className="mt-8">
+              <h2 className="text-sm font-semibold text-slate-800">Tipologias e áreas</h2>
+              <div className="mt-3 flex flex-wrap gap-2">{(project.typologies || []).map((item, index) => <span key={`${item.typology}-${item.bedrooms}-${index}`} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">{item.typology || `${item.bedrooms} dormitório${item.bedrooms === 1 ? "" : "s"}`} · {item.minArea?.toLocaleString("pt-BR") || "—"}{item.maxArea && item.maxArea !== item.minArea ? ` a ${item.maxArea.toLocaleString("pt-BR")}` : ""} m²</span>)}</div>
+            </div>
+            <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
+              <h2 className="font-semibold text-slate-900">Solicitar parceria comercial</h2>
+              <p className="mt-1 text-sm text-slate-600">A incorporadora analisa o pedido e define quais informações do empreendimento serão liberadas.</p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <select value={requestOrganizationId} onChange={(event) => setRequestOrganizationId(event.target.value)} className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700">
+                  <option value="">Solicitar como corretor autônomo</option>
+                  {agencies.map((agency) => <option value={agency.id} key={agency.id}>Imobiliária · {agency.name}</option>)}
+                </select>
+                <button disabled={requestingPartnership} onClick={requestPartnership} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">{requestingPartnership ? "Enviando…" : "Enviar solicitação"}</button>
+              </div>
+              {partnershipStatus && <p role="status" className="mt-3 text-sm text-slate-700">{partnershipStatus}</p>}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>;
   }
 
   const fullAddress = [

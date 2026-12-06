@@ -1,9 +1,8 @@
 import { withUserAuth } from '@/lib/api-auth';
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { canWriteProject } from '@/lib/api-auth';
 import { getUserFromRequest } from '@/lib/auth';
-import { unitTenantWhere } from '@/lib/tenant-scope.mjs';
+import { getProjectIdsWithPermission, userHasProjectPermission } from '@/lib/organization-access';
 
 async function GETHandler(req: NextRequest) {
   try {
@@ -16,10 +15,14 @@ async function GETHandler(req: NextRequest) {
 
     const user = await getUserFromRequest(req);
     if (!user) return NextResponse.json({ error: 'Não autenticado' }, { status: 401 });
-    const where: any = unitTenantWhere(user, { status: { not: 'ARCHIVED' }, project: { is: { status: { not: 'ARCHIVED' } } } });
+    const projectIds = user.role === 'MASTER'
+      ? (await prisma.project.findMany({ where: { status: { not: 'ARCHIVED' } }, select: { id: true } })).map((project) => project.id)
+      : await getProjectIdsWithPermission(user.id, 'inventory.read');
+    const where: any = { status: { not: 'ARCHIVED' }, project: { is: { status: { not: 'ARCHIVED' } } }, projectId: { in: projectIds } };
 
+    if (status === 'ARCHIVED') return NextResponse.json({ error: 'Unidades arquivadas não estão disponíveis nesta consulta.' }, { status: 400 });
     if (status) where.status = status;
-    if (projectId) where.projectId = projectId;
+    if (projectId) where.projectId = { in: projectIds.filter((id) => id === projectId) };
     if (search) {
       where.OR = [
         { unitNumber: { contains: search } },
@@ -46,8 +49,17 @@ async function GETHandler(req: NextRequest) {
       take: limit,
     });
 
+    const pricingProjectIds = user.role === 'MASTER'
+      ? projectIds
+      : await getProjectIdsWithPermission(user.id, 'pricing.read');
+    const safeUnits = units.map((unit) => {
+      if (pricingProjectIds.includes(unit.projectId)) return unit;
+      const { currentPrice, pricePerSquareMeter, documentPricePerSquareMeter, calculatedPricePerSquareMeter, ...withoutPrice } = unit;
+      return withoutPrice;
+    });
+
     return NextResponse.json({
-      data: units,
+      data: safeUnits,
       pagination: {
         page,
         limit,
@@ -85,7 +97,9 @@ async function POSTHandler(req: NextRequest) {
         { status: 400 }
       );
     }
-    if (!(await canWriteProject(req, projectId))) return NextResponse.json({ error: 'Sem permissão para este empreendimento' }, { status: 403 });
+    const user = await getUserFromRequest(req);
+    if (!user || (user.role !== 'MASTER' && !(await userHasProjectPermission(user.id, projectId, 'inventory.write')))) return NextResponse.json({ error: 'Sem permissão para cadastrar estoque neste empreendimento.' }, { status: 403 });
+    if (currentPrice != null && user.role !== 'MASTER' && !(await userHasProjectPermission(user.id, projectId, 'pricing.write'))) return NextResponse.json({ error: 'Sem permissão para cadastrar preço neste empreendimento.' }, { status: 403 });
     const tower = await prisma.tower.findFirst({ where: { id: towerId, projectId }, select: { id: true } });
     if (!tower) return NextResponse.json({ error: 'Torre não pertence ao empreendimento informado' }, { status: 400 });
 
