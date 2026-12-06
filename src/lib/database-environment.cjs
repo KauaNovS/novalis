@@ -1,5 +1,9 @@
 const ALLOWED_ENVIRONMENTS = new Set(['development', 'preview', 'production']);
 
+function canonicalHost(host) {
+  return host.trim().toLowerCase().replace('-pooler.', '.');
+}
+
 function assertDatabaseEnvironment(env = process.env) {
   const databaseUrl = env.DATABASE_URL?.trim();
   if (!databaseUrl) {
@@ -12,7 +16,7 @@ function assertDatabaseEnvironment(env = process.env) {
     if (parsed.protocol !== 'postgres:' && parsed.protocol !== 'postgresql:') {
       throw new Error('Unsupported database protocol.');
     }
-    databaseHost = parsed.hostname.toLowerCase();
+    databaseHost = canonicalHost(parsed.hostname);
   } catch {
     throw new Error('DATABASE_URL must be a valid PostgreSQL connection URL.');
   }
@@ -30,8 +34,8 @@ function assertDatabaseEnvironment(env = process.env) {
     throw new Error('NOVALIS_DATABASE_ENVIRONMENT does not match the Vercel deployment environment.');
   }
 
-  const expectedHost = env.NOVALIS_DATABASE_EXPECTED_HOST?.trim().toLowerCase();
-  const productionHost = env.NOVALIS_PRODUCTION_DATABASE_HOST?.trim().toLowerCase();
+  const expectedHost = env.NOVALIS_DATABASE_EXPECTED_HOST ? canonicalHost(env.NOVALIS_DATABASE_EXPECTED_HOST) : '';
+  const productionHost = env.NOVALIS_PRODUCTION_DATABASE_HOST ? canonicalHost(env.NOVALIS_PRODUCTION_DATABASE_HOST) : '';
   if (!expectedHost || !productionHost) {
     throw new Error('Expected and production database hosts must be configured for isolation checks.');
   }

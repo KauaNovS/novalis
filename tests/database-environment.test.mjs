@@ -55,3 +55,23 @@ test('accepts production only when its host matches the production identity', ()
     VERCEL_ENV: 'production',
   })));
 });
+
+test('accepts Neon pooled runtime host when identity marker uses its direct endpoint host', () => {
+  assert.doesNotThrow(() => assertDatabaseEnvironment(config({
+    DATABASE_URL: 'postgresql://user:pass@ep-ancient-math-awdxrgpn-pooler.c-12.us-east-1.aws.neon.tech:5432/neondb',
+    NOVALIS_DATABASE_ENVIRONMENT: 'production',
+    NOVALIS_DATABASE_EXPECTED_HOST: 'ep-ancient-math-awdxrgpn.c-12.us-east-1.aws.neon.tech',
+    NOVALIS_PRODUCTION_DATABASE_HOST: 'ep-ancient-math-awdxrgpn.c-12.us-east-1.aws.neon.tech',
+    VERCEL_ENV: 'production',
+  })));
+});
+
+test('still rejects a different Neon endpoint after canonicalizing pooler aliases', () => {
+  assert.throws(() => assertDatabaseEnvironment(config({
+    DATABASE_URL: 'postgresql://user:pass@ep-different-endpoint-pooler.c-12.us-east-1.aws.neon.tech:5432/neondb',
+    NOVALIS_DATABASE_ENVIRONMENT: 'production',
+    NOVALIS_DATABASE_EXPECTED_HOST: 'ep-ancient-math-awdxrgpn.c-12.us-east-1.aws.neon.tech',
+    NOVALIS_PRODUCTION_DATABASE_HOST: 'ep-ancient-math-awdxrgpn.c-12.us-east-1.aws.neon.tech',
+    VERCEL_ENV: 'production',
+  })), /expected host/);
+});
