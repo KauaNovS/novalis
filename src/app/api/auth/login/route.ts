@@ -33,6 +33,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'E-mail ou senha inválidos' }, { status: 401 });
     }
 
+    if (user.identityStatus === 'PENDING' && (!user.emailVerifiedAt || !user.phoneVerifiedAt)) {
+      return NextResponse.json({ error: 'Confirme seu e-mail e celular para concluir o acesso.', verificationRequired: true }, { status: 403 });
+    }
+
     const token = signUserToken({ userId: user.id, email: user.email, role: user.role });
 
     await addXP(user.id, 'login_daily').catch(() => undefined);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Pencil, X, Loader2 } from "lucide-react";
 
 interface UserItem {
@@ -170,6 +171,7 @@ export default function AdminAccessPage() {
             <h1 className="text-2xl font-medium text-white">Gerenciar Acessos</h1>
             <p className="text-sm text-gray-500 mt-1">Defina permissões, papéis e tipos de usuários</p>
           </div>
+          <Link href="/admin/identity-review" className="inline-flex items-center justify-center rounded-xl border border-[#354052] px-4 py-2.5 text-sm text-gray-200 hover:border-blue-500">Validar CRECI e empresas</Link>
         </div>
 
         {error && (

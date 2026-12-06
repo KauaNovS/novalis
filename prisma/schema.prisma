@@ -21,6 +21,12 @@ model User {
   role           String        @default("CLIENT")
   userType       String?       @default("INDIVIDUAL")
   phone          String?
+  phoneVerifiedAt DateTime?
+  emailVerifiedAt DateTime?
+  identityStatus String @default("LEGACY")
+  cpfEncrypted   String?       @db.Text
+  cpfHash        String?       @unique
+  dataProcessingConsentAt DateTime?
   avatar         String?
   active         Boolean       @default(true)
   lastLogin      DateTime?
@@ -39,6 +45,11 @@ model User {
   gamification  GamificationProfile?
   notifications Notification[]
   passwordResetTokens PasswordResetToken[]
+  professionalProfile ProfessionalProfile?
+  verificationChallenges VerificationChallenge[]
+  memberships OrganizationMembership[]
+  organizationReviews OrganizationReview[] @relation("OrganizationReviewer")
+  professionalReviews ProfessionalProfile[] @relation("ProfessionalReviewer")
 }
 
 model Team {
@@ -57,11 +68,80 @@ model Organization {
   phone     String?
   active    Boolean  @default(true)
   type      String?  @default("COMPANY") // COMPANY, DEVELOPER, AGENCY, PARTNER
+  legalName String?
+  cnpjEncrypted String? @db.Text
+  cnpjHash String? @unique
+  verificationStatus String @default("PENDING")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   users    User[]
   projects Project[]
+  memberships OrganizationMembership[]
+  reviews OrganizationReview[]
+}
+
+model ProfessionalProfile {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  creciEncrypted String   @db.Text
+  creciHash      String   @unique
+  region         String
+  status         String   @default("PENDING")
+  submittedAt    DateTime @default(now())
+  verifiedAt     DateTime?
+  reviewedById   String?
+  reviewedBy     User?    @relation("ProfessionalReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewNote     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model OrganizationMembership {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role           String
+  status         String   @default("PENDING")
+  invitedById    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([organizationId, userId])
+  @@index([userId, status])
+  @@index([organizationId, status])
+}
+
+model OrganizationReview {
+  id             String   @id @default(cuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  reviewerId     String
+  reviewer       User     @relation("OrganizationReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+  status         String
+  note           String?
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model VerificationChallenge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel   String
+  tokenHash String
+  destinationEncrypted String? @db.Text
+  destinationHash String?
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  consumedAt DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([userId, channel, expiresAt])
 }
 
 model Client {

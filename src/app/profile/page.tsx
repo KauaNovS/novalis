@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   User,
   Mail,
@@ -165,13 +166,13 @@ export default function ProfilePage() {
         {/* Cabeçalho */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
           <h1 className="text-2xl font-medium text-white">Meu Perfil</h1>
-          <button
+          <div className="flex items-center gap-2 mt-4 md:mt-0"><Link href="/profile/identity" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition">Identidade e acessos</Link><button
             onClick={handleLogout}
-            className="mt-4 md:mt-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
           >
             <LogOut size={16} strokeWidth={1.5} />
             Sair
-          </button>
+          </button></div>
         </div>
 
         {/* Card principal */}

@@ -20,6 +20,10 @@ async function PUTHandler(
   if (role !== undefined && (typeof role !== 'string' || !validRoles.has(role))) {
     return NextResponse.json({ error: 'Papel inválido' }, { status: 400 });
   }
+  if (role === 'BROKER') {
+    const verifiedProfile = await prisma.professionalProfile.findFirst({ where: { userId: id, status: 'VERIFIED', verifiedAt: { not: null } }, select: { id: true } });
+    if (!verifiedProfile) return NextResponse.json({ error: 'O perfil de corretor só pode ser liberado após a verificação do CRECI.' }, { status: 409 });
+  }
   if (organizationId !== undefined && organizationId !== null) {
     if (typeof organizationId !== 'string') return NextResponse.json({ error: 'Organização inválida' }, { status: 400 });
     const organization = await prisma.organization.findUnique({ where: { id: organizationId }, select: { id: true } });
