@@ -62,6 +62,7 @@ async function POSTHandler(req: NextRequest) {
       zone,
       totalUnits,
       totalTowers,
+      totalFloors,
       developerId,
       builderId,
       projectStage,
@@ -119,7 +120,7 @@ async function POSTHandler(req: NextRequest) {
         data: {
           projectId: project.id,
           name: `Torre ${i}`,
-          floors: 1,
+          floors: totalFloors ? Math.max(1, parseInt(totalFloors, 10)) : 1,
           unitsCount: 0,
         },
       });
