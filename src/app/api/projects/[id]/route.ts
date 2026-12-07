@@ -16,7 +16,8 @@ async function GETHandler(
 
     const project = await prisma.project.findFirst({ where: { id, status: { not: 'ARCHIVED' } }, select: {
       id: true, name: true, slug: true, description: true, status: true, projectStage: true,
-      address: true, neighborhood: true, city: true, state: true, deliveryDate: true, imageUrl: true,
+      address: true, addressNumber: true, zipCode: true, zone: true,
+      neighborhood: true, city: true, state: true, deliveryDate: true, imageUrl: true,
       totalUnits: true, totalTowers: true,
       organization: { select: { id: true, name: true, type: true } },
       developer: { select: { id: true, name: true } }, builder: { select: { id: true, name: true } },
@@ -37,11 +38,24 @@ async function GETHandler(
       canDocuments ? prisma.document.findMany({ where: { projectId: id, status: { not: 'ARCHIVED' } }, orderBy: { uploadedAt: 'desc' }, select: { id: true, name: true, type: true, mimeType: true, size: true, status: true, category: true, reviewStatus: true, version: true, uploadedAt: true, publishedAt: true } }) : Promise.resolve([]),
       prisma.projectImage.findMany({ where: { projectId: id }, orderBy: { order: 'asc' }, select: { id: true, url: true, order: true } }),
     ]);
-    const safeUnits = canPrices ? units : units.map((unit) => {
-      const privatePriceFields = new Set(['currentPrice', 'pricePerSquareMeter', 'documentPricePerSquareMeter', 'calculatedPricePerSquareMeter']);
-      return Object.fromEntries(Object.entries(unit).filter(([key]) => !privatePriceFields.has(key)));
+    const safeUnits = canPrices ? units : units.map(({
+      currentPrice,
+      pricePerSquareMeter,
+      documentPricePerSquareMeter,
+      calculatedPricePerSquareMeter,
+      ...unit
+    }) => {
+      void currentPrice;
+      void pricePerSquareMeter;
+      void documentPricePerSquareMeter;
+      void calculatedPricePerSquareMeter;
+      return unit;
     });
-    return NextResponse.json({ ...project, units: safeUnits, towers, documents, images, permissions: { inventory: canInventory, pricing: canPrices, documents: canDocuments, projectManagement: canManage } });
+    const towersWithUnits = towers.map((tower) => ({
+      ...tower,
+      units: safeUnits.filter((unit) => unit.tower?.id === tower.id),
+    }));
+    return NextResponse.json({ ...project, units: safeUnits, towers: towersWithUnits, documents, images, permissions: { inventory: canInventory, pricing: canPrices, documents: canDocuments, projectManagement: canManage } });
   } catch (error: any) {
     return NextResponse.json(
       { error: error.message || 'Erro ao carregar projeto' },
