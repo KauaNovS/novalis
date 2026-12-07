@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowRight, Building2, Grid3X3, Upload } from "lucide-react";
+import PortfolioProjectHeader from "@/components/projects/PortfolioProjectHeader";
 
 interface Unit {
   id: string;
@@ -28,236 +29,102 @@ interface Tower {
 interface ProjectMatrix {
   id: string;
   name: string;
-  neighborhood: string;
-  city: string;
-  state: string;
+  totalUnits: number;
+  neighborhood: string | null;
+  city: string | null;
+  state: string | null;
+  developer?: { name: string } | null;
+  builder?: { name: string } | null;
   towers: Tower[];
 }
+
+const statusLabels: Record<string, string> = {
+  AVAILABLE: "Disponível",
+  RESERVED: "Reservada",
+  SOLD: "Vendida",
+  BLOCKED: "Bloqueada",
+  UNAVAILABLE: "Indisponível",
+};
 
 export default function UnitMatrixPage() {
   const { id } = useParams();
   const router = useRouter();
-
+  const projectId = Array.isArray(id) ? id[0] : id;
   const [project, setProject] = useState<ProjectMatrix | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!id) return;
-    fetch(`/api/projects/${id}`)
-      .then((res) => res.json())
+    if (!projectId) return;
+    fetch(`/api/projects/${projectId}`)
+      .then((response) => response.json())
       .then((data) => {
         if (data.error) setError(data.error);
         else setProject(data);
       })
-      .catch(() => setError("Erro ao carregar projeto"))
+      .catch(() => setError("Não foi possível carregar as unidades."))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [projectId]);
 
-  if (loading) {
+  if (loading || !project) {
     return (
-      <main style={{ minHeight: "100vh", backgroundColor: "#0f0f0f", padding: "32px" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-          <div style={{ backgroundColor: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: "24px", padding: "32px", textAlign: "center" }}>
-            <p style={{ color: "#888" }}>Carregando...</p>
-          </div>
+      <main className="catalog-page">
+        {projectId && <PortfolioProjectHeader projectId={projectId} projectName={project?.name} developerName={project?.developer?.name} builderName={project?.builder?.name} />}
+        <div className="project-onboarding">
+          {loading ? <div className="project-loading-card" aria-label="Carregando unidades"><span /><span /><span /></div> : <section className="project-error-card"><span className="destination-icon blue"><Grid3X3 size={20} /></span><h1>Unidades indisponíveis</h1><p>{error || "Não foi possível encontrar este empreendimento."}</p><Link href="/projects" className="portfolio-primary-link">Voltar ao catálogo</Link></section>}
         </div>
       </main>
     );
   }
 
-  if (error || !project) {
-    return (
-      <main style={{ minHeight: "100vh", backgroundColor: "#0f0f0f", padding: "32px" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-          <div style={{ backgroundColor: "#1a1a1a", border: "1px solid #2a2a2a", borderRadius: "24px", padding: "32px", textAlign: "center" }}>
-            <p style={{ color: "#f87171" }}>{error || "Projeto não encontrado"}</p>
-          </div>
-        </div>
-      </main>
-    );
-  }
+  const units = project.towers.flatMap((tower) => tower.units);
+  const available = units.filter((unit) => unit.status === "AVAILABLE").length;
 
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "#0f0f0f", padding: "24px" }}>
-      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-        <Link
-          href={`/projects/${project.id}`}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            color: "#888",
-            fontSize: "14px",
-            marginBottom: "24px",
-            textDecoration: "none",
-          }}
-        >
-          <ArrowLeft size={16} strokeWidth={1.5} />
-          Voltar para detalhes
-        </Link>
-
-        <h1 style={{ fontSize: "28px", fontWeight: "500", color: "white", marginBottom: "4px" }}>
-          {project.name}
-        </h1>
-        <p style={{ color: "#888", fontSize: "14px" }}>
-          {project.neighborhood} · {project.city}/{project.state}
-        </p>
-
-        <div style={{ marginTop: "32px", display: "flex", flexDirection: "column", gap: "24px" }}>
-          {project.towers.map((tower) => {
-            const floors = [...new Set(tower.units.map((u) => u.floor))].sort((a, b) => b - a);
-
-            return (
-              <div
-                key={tower.id}
-                style={{
-                  backgroundColor: "#1a1a1a",
-                  border: "1px solid #2a2a2a",
-                  borderRadius: "24px",
-                  padding: "24px",
-                }}
-              >
-                <h2 style={{ fontSize: "18px", fontWeight: "500", color: "#e5e5e5", marginBottom: "16px" }}>
-                  {tower.name}
-                  <span style={{ color: "#666", fontSize: "14px", marginLeft: "8px" }}>
-                    ({tower.units.length} unidades)
-                  </span>
-                </h2>
-
-                {floors.length === 0 ? (
-                  <p style={{ color: "#666", fontSize: "14px" }}>Nenhuma unidade cadastrada.</p>
-                ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                    {floors.map((floor) => {
-                      const floorUnits = tower.units
-                        .filter((u) => u.floor === floor)
-                        .sort((a, b) => a.unitNumber.localeCompare(b.unitNumber));
-
-                      return (
-                        <div key={floor} style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
-                          <div style={{ width: "40px", color: "#666", fontSize: "14px", fontWeight: "500", paddingTop: "8px" }}>
-                            {floor}º
-                          </div>
-                          <div
-                            style={{
-                              flex: 1,
-                              display: "grid",
-                              gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                              gap: "12px",
-                            }}
-                          >
-                            {floorUnits.map((unit) => {
-                              return (
-                                <div
-                                  key={unit.id}
-                                  onClick={() => router.push(`/units/${unit.id}`)}
-                                  style={{
-                                    backgroundColor: "#222",
-                                    border: "1px solid #333",
-                                    borderRadius: "20px",
-                                    padding: "16px",
-                                    cursor: "pointer",
-                                    transition: "all 0.2s ease",
-                                    boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
-                                  }}
-                                  onMouseEnter={(e) => {
-                                    e.currentTarget.style.backgroundColor = "#2a2a2a";
-                                    e.currentTarget.style.transform = "translateY(-2px)";
-                                    e.currentTarget.style.boxShadow = "0 8px 16px rgba(0,0,0,0.5)";
-                                  }}
-                                  onMouseLeave={(e) => {
-                                    e.currentTarget.style.backgroundColor = "#222";
-                                    e.currentTarget.style.transform = "translateY(0)";
-                                    e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.3)";
-                                  }}
-                                >
-                                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-                                    <div>
-                                      <p style={{ fontSize: "18px", fontWeight: "600", color: "white", lineHeight: "1.2" }}>
-                                        {unit.unitNumber}
-                                      </p>
-                                      <p style={{ fontSize: "12px", color: "#aaa", marginTop: "4px" }}>
-                                        {unit.typology || "—"}
-                                      </p>
-                                    </div>
-                                    {unit.status === "AVAILABLE" && (
-                                      <span style={{
-                                        backgroundColor: "rgba(16,185,129,0.2)",
-                                        color: "#34d399",
-                                        padding: "4px 8px",
-                                        borderRadius: "999px",
-                                        fontSize: "10px",
-                                        fontWeight: "600",
-                                        textTransform: "uppercase",
-                                      }}>
-                                        Disp.
-                                      </span>
-                                    )}
-                                    {unit.status === "SOLD" && (
-                                      <span style={{
-                                        backgroundColor: "rgba(239,68,68,0.2)",
-                                        color: "#f87171",
-                                        padding: "4px 8px",
-                                        borderRadius: "999px",
-                                        fontSize: "10px",
-                                        fontWeight: "600",
-                                        textTransform: "uppercase",
-                                      }}>
-                                        Vend.
-                                      </span>
-                                    )}
-                                  </div>
-
-                                  <div style={{ borderTop: "1px solid #333", margin: "12px 0 8px" }} />
-
-                                  <div style={{ fontSize: "13px", color: "#ccc", display: "flex", flexDirection: "column", gap: "6px" }}>
-                                    <div style={{ display: "flex", justifyContent: "space-between" }}>
-                                      <span style={{ color: "#999" }}>Área</span>
-                                      <span style={{ color: "white" }}>{unit.area.toFixed(1)} m²</span>
-                                    </div>
-                                    <div style={{ display: "flex", justifyContent: "space-between" }}>
-                                      <span style={{ color: "#999" }}>Vagas</span>
-                                      <span style={{ color: "white" }}>{unit.parkingSpaces}</span>
-                                    </div>
-                                    <div style={{ display: "flex", justifyContent: "space-between" }}>
-                                      <span style={{ color: "#999" }}>R$/m²</span>
-                                      <span style={{ color: "white" }}>
-                                        {unit.pricePerSquareMeter
-                                          ? `R$ ${unit.pricePerSquareMeter.toLocaleString("pt-BR")}`
-                                          : "—"}
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  <div
-                                    style={{
-                                      backgroundColor: "rgba(255,255,255,0.05)",
-                                      borderRadius: "12px",
-                                      padding: "10px 12px",
-                                      marginTop: "10px",
-                                      textAlign: "center",
-                                    }}
-                                  >
-                                    <p style={{ fontSize: "14px", fontWeight: "700", color: "#fff" }}>
-                                      {unit.currentPrice
-                                        ? `R$ ${unit.currentPrice.toLocaleString("pt-BR")}`
-                                        : "Sob consulta"}
-                                    </p>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
+    <main className="catalog-page">
+      <PortfolioProjectHeader projectId={project.id} projectName={project.name} developerName={project.developer?.name} builderName={project.builder?.name} />
+      <div className="project-onboarding portfolio-project-subpage">
+        <div className="page-heading-row portfolio-subpage-heading">
+          <div><span className="page-kicker">INVENTÁRIO DO EMPREENDIMENTO</span><h1>Unidades</h1><p>{project.name} · {[project.neighborhood, project.city, project.state].filter(Boolean).join(" · ")}</p></div>
+          <Link href={`/projects/${project.id}/import-units`} className="portfolio-primary-link"><Upload size={15} /> Importar unidades</Link>
         </div>
+
+        <section className="portfolio-unit-summary" aria-label="Resumo de unidades">
+          <article><span>UNIDADES TOTAIS</span><strong>{project.totalUnits.toLocaleString("pt-BR")}</strong><small>Quantidade declarada no projeto</small></article>
+          <article><span>CADASTRADAS NA MATRIZ</span><strong>{units.length.toLocaleString("pt-BR")}</strong><small>Unidades com registro individual</small></article>
+          <article><span>DISPONÍVEIS NO CADASTRO</span><strong>{available.toLocaleString("pt-BR")}</strong><small>Status informado por unidade</small></article>
+        </section>
+
+        {project.towers.length ? (
+          <div className="portfolio-tower-list">
+            {project.towers.map((tower) => {
+              const floors = [...new Set(tower.units.map((unit) => unit.floor))].sort((a, b) => b - a);
+              return (
+                <section className="portfolio-overview-card portfolio-unit-tower" key={tower.id}>
+                  <header className="portfolio-section-heading"><div><span className="page-kicker">TORRE · {tower.floors} PAVIMENTOS</span><h2>{tower.name}</h2></div><span className="portfolio-verified-badge"><Building2 size={14} /> {tower.units.length} cadastradas</span></header>
+                  {!tower.units.length ? (
+                    <div className="portfolio-unit-empty"><span><Grid3X3 size={19} /></span><div><b>O espelho deste empreendimento ainda não foi carregado</b><small>A ficha informa {project.totalUnits.toLocaleString("pt-BR")} unidades totais, mas ainda não há unidades individualizadas nesta matriz.</small><Link href={`/projects/${project.id}/import-units`}>Importar unidades <ArrowRight size={14} /></Link></div></div>
+                  ) : floors.map((floor) => (
+                    <div className="portfolio-unit-floor" key={floor}>
+                      <span className="portfolio-floor-label">{floor}º pavimento</span>
+                      <div className="portfolio-unit-grid">{tower.units.filter((unit) => unit.floor === floor).sort((a, b) => a.unitNumber.localeCompare(b.unitNumber)).map((unit) => (
+                        <button type="button" className="portfolio-unit-card" key={unit.id} onClick={() => router.push(`/units/${unit.id}`)}>
+                          <span className={`portfolio-unit-status ${unit.status.toLowerCase()}`}>{statusLabels[unit.status] || unit.status}</span>
+                          <b className="portfolio-unit-number">{unit.unitNumber}</b>
+                          <span className="portfolio-unit-typology">{unit.typology || `${unit.bedrooms} dormitório${unit.bedrooms === 1 ? "" : "s"}`}</span>
+                          <span className="portfolio-unit-meta">{unit.area.toLocaleString("pt-BR")} m² · {unit.parkingSpaces} vaga{unit.parkingSpaces === 1 ? "" : "s"}</span>
+                          <strong>{unit.currentPrice ? `R$ ${unit.currentPrice.toLocaleString("pt-BR")}` : "Preço sob consulta"}</strong>
+                        </button>
+                      ))}</div>
+                    </div>
+                  ))}
+                </section>
+              );
+            })}
+          </div>
+        ) : (
+          <section className="portfolio-overview-card portfolio-unit-empty"><span><Grid3X3 size={19} /></span><div><b>Nenhuma torre cadastrada</b><small>O cadastro detalhado do inventário pode ser feito depois de revisar a ficha do empreendimento.</small></div></section>
+        )}
       </div>
     </main>
   );

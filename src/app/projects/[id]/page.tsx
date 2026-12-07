@@ -1,20 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft,
+  ArrowRight,
   Building2,
-  HardHat,
-  Home,
-  MapPin,
-  Layers,
-  Key,
+  CalendarDays,
+  Check,
   FileText,
-  Plus,
   Grid3X3,
+  HardHat,
+  Layers3,
+  MapPin,
+  PencilLine,
+  Upload,
 } from "lucide-react";
+import PortfolioProjectHeader from "@/components/projects/PortfolioProjectHeader";
 
 interface Unit {
   id: string;
@@ -59,7 +61,7 @@ interface ProjectDetail {
   builder?: { name: string } | null;
   towers: Tower[];
   units: Unit[];
-  documents?: any[];
+  documents?: unknown[];
   organization?: { id: string; name: string; type: string | null };
   typologies?: Array<{ typology: string | null; bedrooms: number; minArea: number | null; maxArea: number | null }>;
   isPublicCatalogOnly?: boolean;
@@ -74,17 +76,20 @@ interface RequestOrganization {
   memberships: Array<{ role: string; status: string }>;
 }
 
-const statusBadge: Record<string, string> = {
-  AVAILABLE: "bg-emerald-500/10 text-emerald-400",
-  RESERVED: "bg-amber-500/10 text-amber-400",
-  SOLD: "bg-rose-500/10 text-rose-400",
-  BLOCKED: "bg-violet-500/10 text-violet-400",
-  UNAVAILABLE: "bg-gray-500/10 text-gray-400",
-};
+function formatDate(value: string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+}
+
+function titleCase(value: string) {
+  return value.toLocaleLowerCase("pt-BR").replace(/(^|[_\s-])\p{L}/gu, (letter) => letter.toLocaleUpperCase("pt-BR"));
+}
 
 export default function ProjectDetailPage() {
   const { id } = useParams();
-  const router = useRouter();
+  const projectId = Array.isArray(id) ? id[0] : id;
 
   const [project, setProject] = useState<ProjectDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -95,25 +100,30 @@ export default function ProjectDetailPage() {
   const [requestingPartnership, setRequestingPartnership] = useState(false);
 
   useEffect(() => {
-    if (!id) return;
-    fetch(`/api/projects/${id}`)
-      .then((res) => res.json())
+    if (!projectId) return;
+    fetch(`/api/projects/${projectId}`)
+      .then((response) => response.json())
       .then((data) => {
         if (data.error) setError(data.error);
         else setProject(data);
       })
-      .catch(() => setError("Erro ao carregar projeto"))
+      .catch(() => setError("Não foi possível carregar o empreendimento."))
       .finally(() => setLoading(false));
-    fetch("/api/organizations").then((res) => res.ok ? res.json() : []).then((data) => setRequestOrganizations(Array.isArray(data) ? data : [])).catch(() => undefined);
-  }, [id]);
+
+    fetch("/api/organizations")
+      .then((response) => (response.ok ? response.json() : []))
+      .then((data) => setRequestOrganizations(Array.isArray(data) ? data : []))
+      .catch(() => undefined);
+  }, [projectId]);
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-8 animate-pulse">
-            <div className="h-6 bg-[#2a2a2a] rounded w-1/3 mb-4"></div>
-            <div className="h-4 bg-[#2a2a2a] rounded w-2/3"></div>
+      <main className="catalog-page">
+        <div className="project-onboarding">
+          <div className="project-loading-card" aria-label="Carregando empreendimento">
+            <span />
+            <span />
+            <span />
           </div>
         </div>
       </main>
@@ -122,23 +132,14 @@ export default function ProjectDetailPage() {
 
   if (error || !project) {
     return (
-      <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-8 text-center">
-            <p className="text-rose-400">{error || "Projeto não encontrado"}</p>
-            <button
-              onClick={() => {
-                if (window.history.length > 1) {
-                  router.back();
-                } else {
-                  router.push("/projects");
-                }
-              }}
-              className="text-gray-400 hover:text-white mt-4 inline-block"
-            >
-              ← Voltar
-            </button>
-          </div>
+      <main className="catalog-page">
+        <div className="project-onboarding">
+          <section className="project-error-card">
+            <span className="destination-icon blue"><Building2 size={20} /></span>
+            <h1>Não foi possível abrir este empreendimento</h1>
+            <p>{error || "Confira se o endereço está correto ou volte ao catálogo."}</p>
+            <Link href="/projects" className="portfolio-primary-link">Voltar ao catálogo</Link>
+          </section>
         </div>
       </main>
     );
@@ -146,241 +147,157 @@ export default function ProjectDetailPage() {
 
   if (project.isPublicCatalogOnly) {
     const publicProjectId = project.id;
-    const agencies = requestOrganizations.filter((organization) => organization.type === "AGENCY" && organization.active && organization.verificationStatus === "APPROVED" && organization.memberships.some((membership) => membership.status === "APPROVED" && ["OWNER", "ADMIN", "SALES_MANAGER", "BROKER"].includes(membership.role)));
+    const agencies = requestOrganizations.filter(
+      (organization) =>
+        organization.type === "AGENCY" &&
+        organization.active &&
+        organization.verificationStatus === "APPROVED" &&
+        organization.memberships.some(
+          (membership) => membership.status === "APPROVED" && ["OWNER", "ADMIN", "SALES_MANAGER", "BROKER"].includes(membership.role),
+        ),
+    );
+
     async function requestPartnership() {
       setRequestingPartnership(true);
       setPartnershipStatus("");
       try {
-        const response = await fetch("/api/partnership-requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ projectId: publicProjectId, ...(requestOrganizationId ? { organizationId: requestOrganizationId } : {}) }) });
+        const response = await fetch("/api/partnership-requests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectId: publicProjectId, ...(requestOrganizationId ? { organizationId: requestOrganizationId } : {}) }),
+        });
         const data = await response.json();
         setPartnershipStatus(response.ok ? "Solicitação enviada à incorporadora. Você verá a resposta em Parcerias." : data.error || "Não foi possível enviar a solicitação.");
-      } catch { setPartnershipStatus("Não foi possível enviar a solicitação."); }
-      finally { setRequestingPartnership(false); }
+      } catch {
+        setPartnershipStatus("Não foi possível enviar a solicitação.");
+      } finally {
+        setRequestingPartnership(false);
+      }
     }
-    return <main className="min-h-screen bg-[#f4f6f9] p-5 md:p-9 text-[#152033]">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/projects" className="mb-7 inline-flex items-center gap-2 text-sm text-slate-500 hover:text-blue-700"><ArrowLeft size={16}/> Empreendimentos</Link>
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-          {project.imageUrl && <img src={project.imageUrl} alt={`Imagem de ${project.name}`} className="h-64 w-full object-cover md:h-80"/>}
-          <div className="p-6 md:p-9">
-            <p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-700">Catálogo NOVALIS</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">{project.name}</h1>
-            <p className="mt-2 text-sm text-slate-500">{project.organization?.name || project.developer?.name || "Incorporadora"}{project.builder?.name ? ` · ${project.builder.name}` : ""}</p>
-            <p className="mt-5 flex items-center gap-2 text-sm text-slate-600"><MapPin size={16}/>{[project.neighborhood, project.city, project.state].filter(Boolean).join(" · ")}</p>
-            {project.deliveryDate && <p className="mt-2 text-sm text-slate-600">Entrega prevista: {new Date(project.deliveryDate).toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}</p>}
-            {project.description && <p className="mt-5 max-w-3xl leading-7 text-slate-600">{project.description}</p>}
-            <div className="mt-8">
-              <h2 className="text-sm font-semibold text-slate-800">Tipologias e áreas</h2>
-              <div className="mt-3 flex flex-wrap gap-2">{(project.typologies || []).map((item, index) => <span key={`${item.typology}-${item.bedrooms}-${index}`} className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">{item.typology || `${item.bedrooms} dormitório${item.bedrooms === 1 ? "" : "s"}`} · {item.minArea?.toLocaleString("pt-BR") || "—"}{item.maxArea && item.maxArea !== item.minArea ? ` a ${item.maxArea.toLocaleString("pt-BR")}` : ""} m²</span>)}</div>
-            </div>
-            <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/60 p-5">
-              <h2 className="font-semibold text-slate-900">Solicitar parceria comercial</h2>
-              <p className="mt-1 text-sm text-slate-600">A incorporadora analisa o pedido e define quais informações do empreendimento serão liberadas.</p>
-              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                <select value={requestOrganizationId} onChange={(event) => setRequestOrganizationId(event.target.value)} className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700">
-                  <option value="">Solicitar como corretor autônomo</option>
-                  {agencies.map((agency) => <option value={agency.id} key={agency.id}>Imobiliária · {agency.name}</option>)}
-                </select>
-                <button disabled={requestingPartnership} onClick={requestPartnership} className="rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">{requestingPartnership ? "Enviando…" : "Enviar solicitação"}</button>
+
+    return (
+      <main className="catalog-page">
+        <div className="project-onboarding">
+          <Link href="/projects" className="catalog-back-link"><span aria-hidden="true">←</span> Empreendimentos</Link>
+          <section className="public-project-card">
+            {project.imageUrl ? (
+              <img src={project.imageUrl} alt={`Imagem de ${project.name}`} className="public-project-cover" />
+            ) : (
+              <div className="public-project-cover public-project-cover-fallback"><Building2 size={34} /><span>Ficha do empreendimento</span></div>
+            )}
+            <div className="public-project-body">
+              <p className="page-kicker">CATÁLOGO NOVALIS</p>
+              <h1>{project.name}</h1>
+              <p className="public-project-partners">{project.organization?.name || project.developer?.name || "Incorporadora"}{project.builder?.name ? ` · ${project.builder.name}` : ""}</p>
+              <p className="public-project-address"><MapPin size={16} />{[project.neighborhood, project.city, project.state].filter(Boolean).join(" · ")}</p>
+              {project.deliveryDate && <p className="public-project-address"><CalendarDays size={16} />Entrega prevista: {formatDate(project.deliveryDate)}</p>}
+              {project.description && <p className="public-project-description">{project.description}</p>}
+              <section className="public-project-typologies">
+                <h2>Tipologias e áreas</h2>
+                <div>{(project.typologies || []).map((item, index) => <span key={`${item.typology}-${item.bedrooms}-${index}`}>{item.typology || `${item.bedrooms} dormitório${item.bedrooms === 1 ? "" : "s"}`} · {item.minArea?.toLocaleString("pt-BR") || "—"}{item.maxArea && item.maxArea !== item.minArea ? ` a ${item.maxArea.toLocaleString("pt-BR")}` : ""} m²</span>)}</div>
+              </section>
+              <div className="partnership-request-card">
+                <h2>Solicitar parceria comercial</h2>
+                <p>A incorporadora analisa o pedido e define quais informações do empreendimento serão liberadas.</p>
+                <div className="partnership-request-actions">
+                  <select value={requestOrganizationId} onChange={(event) => setRequestOrganizationId(event.target.value)} aria-label="Escolher imobiliária">
+                    <option value="">Solicitar como corretor autônomo</option>
+                    {agencies.map((agency) => <option value={agency.id} key={agency.id}>Imobiliária · {agency.name}</option>)}
+                  </select>
+                  <button disabled={requestingPartnership} onClick={requestPartnership}>{requestingPartnership ? "Enviando…" : "Enviar solicitação"}</button>
+                </div>
+                {partnershipStatus && <p role="status" className="partnership-feedback">{partnershipStatus}</p>}
               </div>
-              {partnershipStatus && <p role="status" className="mt-3 text-sm text-slate-700">{partnershipStatus}</p>}
             </div>
-          </div>
-        </section>
-      </div>
-    </main>;
+          </section>
+        </div>
+      </main>
+    );
   }
 
   const fullAddress = [
     project.address,
     project.addressNumber ? `, ${project.addressNumber}` : "",
-    project.neighborhood ? ` - ${project.neighborhood}` : "",
-    project.city ? ` - ${project.city}` : "",
+    project.neighborhood ? ` · ${project.neighborhood}` : "",
+    project.city ? ` · ${project.city}` : "",
     project.state ? `/${project.state}` : "",
-    project.zipCode ? ` - CEP: ${project.zipCode}` : "",
-    project.zone ? ` - Zona: ${project.zone}` : "",
-  ]
-    .filter(Boolean)
-    .join("");
+    project.zipCode ? ` · CEP ${project.zipCode}` : "",
+    project.zone ? ` · ${project.zone}` : "",
+  ].join("");
+  const registeredUnits = project.units.length;
+  const documentCount = project.documents?.length ?? 0;
+  const statusLabel = titleCase(project.status || "Não informado");
+  const typologySummary = project.typologies?.length
+    ? project.typologies.map((item) => item.typology || `${item.bedrooms} dorm.`).join(" · ")
+    : "Tipologias não cadastradas";
+
+  const destinations = [
+    { title: "Unidades e estoque", description: registeredUnits ? "Consulte a matriz de unidades cadastradas e seus detalhes." : "Abra a matriz do projeto ou importe o espelho para detalhar as unidades.", href: `/projects/${project.id}/matrix`, icon: Grid3X3, tone: "blue", meta: `${registeredUnits.toLocaleString("pt-BR")} cadastradas` },
+    { title: "Materiais do projeto", description: "Acesse documentos oficiais, memoriais, tabelas e apresentações.", href: `/projects/${project.id}/documents`, icon: FileText, tone: "green", meta: `${documentCount.toLocaleString("pt-BR")} documentos` },
+    { title: "Importar unidades", description: "Cadastre ou atualize o inventário a partir dos dados do empreendimento.", href: `/projects/${project.id}/import-units`, icon: Upload, tone: "violet", meta: "Gestão de inventário" },
+  ];
 
   return (
-    <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Voltar com histórico */}
-        <button
-          onClick={() => {
-            if (window.history.length > 1) {
-              router.back();
-            } else {
-              router.push("/projects");
-            }
-          }}
-          className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-300 mb-6 transition"
-        >
-          <ArrowLeft size={16} strokeWidth={1.5} />
-          Voltar
-        </button>
-
-        {/* Cabeçalho */}
-        <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl overflow-hidden mb-6">
-          {project.imageUrl && (
-            <div className="h-64 w-full">
-              <img src={project.imageUrl} alt={project.name} className="w-full h-full object-cover" />
-            </div>
+    <main className="catalog-page">
+      <PortfolioProjectHeader
+        projectId={project.id}
+        projectName={project.name}
+        developerName={project.developer?.name || project.organization?.name}
+        builderName={project.builder?.name}
+      />
+      <div className="project-onboarding portfolio-project-onboarding">
+        <section className={`portfolio-onboarding-hero${project.imageUrl ? " has-image" : ""}`}>
+          {project.imageUrl ? (
+            <img src={project.imageUrl} alt={`Imagem cadastrada de ${project.name}`} />
+          ) : (
+            <div className="portfolio-project-mark" aria-hidden="true"><Building2 size={34} /><span>{project.name.slice(0, 1).toUpperCase()}</span></div>
           )}
-          <div className="p-6 md:p-8">
-            <h1 className="text-2xl md:text-3xl font-semibold text-white">{project.name}</h1>
-
-            {/* Endereço completo */}
-            <div className="flex items-start gap-2 mt-3 text-sm text-gray-400">
-              <MapPin size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" />
-              <p>{fullAddress || "Endereço não cadastrado"}</p>
+          <div className="portfolio-onboarding-copy">
+            <div className="portfolio-project-eyebrow"><span className="portfolio-status-dot" /> EMPREENDIMENTO · {project.neighborhood || project.city || "CATÁLOGO"}</div>
+            <h1>{project.name}</h1>
+            <p className="portfolio-project-location"><MapPin size={16} />{fullAddress || "Endereço não cadastrado"}</p>
+            <div className="portfolio-project-partners">
+              <span><Building2 size={15} /><small>INCORPORAÇÃO</small><b>{project.developer?.name || project.organization?.name || "Não informada"}</b></span>
+              <span><HardHat size={15} /><small>CONSTRUÇÃO</small><b>{project.builder?.name || "Não informada"}</b></span>
             </div>
-
-            {project.deliveryDate && (
-              <p className="text-sm text-gray-500 mt-2">
-                Entrega prevista: {new Date(project.deliveryDate).toLocaleDateString("pt-BR")}
-              </p>
-            )}
-
-            {project.description && (
-              <p className="text-sm text-gray-400 mt-3">{project.description}</p>
-            )}
-
-            <div className="flex flex-wrap gap-4 mt-4 text-sm text-gray-400">
-              {project.developer && (
-                <span className="flex items-center gap-1.5">
-                  <HardHat size={14} strokeWidth={1.5} />
-                  {project.developer.name}
-                </span>
-              )}
-              {project.builder && (
-                <span className="flex items-center gap-1.5">
-                  <Home size={14} strokeWidth={1.5} />
-                  {project.builder.name}
-                </span>
-              )}
-              <span className="flex items-center gap-1.5">
-                <Layers size={14} strokeWidth={1.5} />
-                {project.towers.length} torres
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Key size={14} strokeWidth={1.5} />
-                {project.units.length} unidades
-              </span>
+            <div className="portfolio-project-hero-actions">
+              <Link href={`/projects/${project.id}/matrix`} className="portfolio-primary-link"><Grid3X3 size={16} /> Ver unidades <ArrowRight size={16} /></Link>
+              <Link href={`/projects/${project.id}/edit`} className="portfolio-secondary-link"><PencilLine size={15} /> Editar ficha</Link>
             </div>
           </div>
+          <div className="portfolio-project-stage"><span>FASE DO PROJETO</span><strong>{statusLabel}</strong>{project.deliveryDate && <small><CalendarDays size={13} /> Entrega {formatDate(project.deliveryDate)}</small>}</div>
+        </section>
+
+        <section className="onboarding-facts portfolio-project-facts" aria-label="Resumo do empreendimento">
+          <article><span>UNIDADES TOTAIS</span><strong>{project.totalUnits.toLocaleString("pt-BR")}</strong><small>Total declarado do projeto</small></article>
+          <article><span>UNIDADES CADASTRADAS</span><strong>{registeredUnits.toLocaleString("pt-BR")}</strong><small>Registros individualizados no catálogo</small></article>
+          <article><span>TORRES E PAVIMENTOS</span><strong>{project.totalTowers.toLocaleString("pt-BR")} <em>torre{project.totalTowers === 1 ? "" : "s"}</em></strong><small>{project.towers.reduce((sum, tower) => sum + tower.floors, 0).toLocaleString("pt-BR")} pavimentos cadastrados</small></article>
+          <article><span>MATERIAIS</span><strong>{documentCount.toLocaleString("pt-BR")}</strong><small>{documentCount === 1 ? "documento cadastrado" : "documentos cadastrados"}</small></article>
+        </section>
+
+        <div className="portfolio-overview-grid">
+          <section className="portfolio-overview-card portfolio-overview-profile">
+            <div className="portfolio-section-heading"><div><span className="page-kicker">RESUMO DO PROJETO</span><h2>Informações principais</h2></div><span className="portfolio-verified-badge"><Check size={14} /> Cadastro ativo</span></div>
+            {project.description && <p className="portfolio-project-description">{project.description}</p>}
+            <div className="portfolio-project-attributes">
+              <div><span><Layers3 size={15} />Tipologias</span><b>{typologySummary}</b></div>
+              <div><span><Building2 size={15} />Incorporadora</span><b>{project.developer?.name || project.organization?.name || "Não informada"}</b></div>
+              <div><span><HardHat size={15} />Construtora</span><b>{project.builder?.name || "Não informada"}</b></div>
+              <div><span><MapPin size={15} />Localização</span><b>{[project.neighborhood, project.city, project.state].filter(Boolean).join(" · ") || "Não informada"}</b></div>
+            </div>
+          </section>
+          <section className="portfolio-overview-card portfolio-overview-towers">
+            <div className="portfolio-section-heading"><div><span className="page-kicker">CONFIGURAÇÃO</span><h2>Torres e pavimentos</h2></div><Layers3 size={19} /></div>
+            {project.towers.length ? project.towers.map((tower) => <div className="portfolio-tower-row" key={tower.id}><span className="portfolio-tower-icon"><Building2 size={17} /></span><div><b>{tower.name}</b><small>{tower.floors} pavimentos · {tower.units.length} unidades detalhadas</small></div><ArrowRight size={16} /></div>) : <div className="portfolio-inline-empty"><Building2 size={18} /><span>As torres ainda não foram cadastradas.</span></div>}
+          </section>
         </div>
 
-        {/* Ações rápidas */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          <Link
-            href={`/projects/${project.id}/matrix`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            <Grid3X3 size={16} strokeWidth={1.5} />
-            Matriz
-          </Link>
-          <Link
-            href={`/projects/${project.id}/documents`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            <FileText size={16} strokeWidth={1.5} />
-            Documentos
-          </Link>
-          <Link
-            href={`/towers/new?projectId=${project.id}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            <Plus size={16} strokeWidth={1.5} />
-            Nova Torre
-          </Link>
-          <Link
-            href={`/units/new?projectId=${project.id}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            <Plus size={16} strokeWidth={1.5} />
-            Nova Unidade
-          </Link>
-          <Link
-            href={`/projects/${project.id}/import-units`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            <FileText size={16} strokeWidth={1.5} />
-            Importar Unidades
-          </Link>
-          <Link
-            href={`/projects/${project.id}/edit`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] text-sm text-gray-300 hover:border-gray-600 transition"
-          >
-            Editar
-          </Link>
-        </div>
-
-        {/* Torres e unidades */}
-        {project.towers.length === 0 ? (
-          <div className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-8 text-center">
-            <p className="text-gray-500">Nenhuma torre cadastrada.</p>
+        <section className="portfolio-destinations-section">
+          <div className="onboarding-section-title"><div><span className="page-kicker">ÁREAS DO EMPREENDIMENTO</span><h2>O que você quer consultar?</h2><p>As informações ficam separadas por área, com navegação contextual do próprio projeto.</p></div></div>
+          <div className="project-destination-grid portfolio-project-destinations">
+            {destinations.map((item) => <Link href={item.href} className="project-destination-card" key={item.title}><span className={`destination-icon ${item.tone}`}><item.icon size={20} /></span><span className="destination-copy"><b>{item.title}</b><small>{item.description}</small><em>{item.meta}</em></span><ArrowRight size={17} /></Link>)}
           </div>
-        ) : (
-          <div className="space-y-6">
-            {project.towers.map((tower) => (
-              <div key={tower.id} className="bg-[#1a1a1a] border border-[#2a2a2a] rounded-3xl p-5">
-                <h3 className="text-base font-medium text-gray-200 mb-4">
-                  {tower.name}
-                  <span className="text-sm text-gray-600 ml-2">({tower.floors} andares)</span>
-                </h3>
-
-                {tower.units.length === 0 ? (
-                  <p className="text-sm text-gray-600">Sem unidades.</p>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="text-left text-xs text-gray-500 border-b border-[#2a2a2a]">
-                          <th className="pb-2 pr-4 font-medium">Unidade</th>
-                          <th className="pb-2 pr-4 font-medium">Tipologia</th>
-                          <th className="pb-2 pr-4 font-medium">Andar</th>
-                          <th className="pb-2 pr-4 font-medium">Área (m²)</th>
-                          <th className="pb-2 pr-4 font-medium">Vagas</th>
-                          <th className="pb-2 pr-4 font-medium">R$/m²</th>
-                          <th className="pb-2 pr-4 font-medium">Preço</th>
-                          <th className="pb-2 font-medium">Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {tower.units.map((unit) => (
-                          <tr
-                            key={unit.id}
-                            onClick={() => router.push(`/units/${unit.id}`)}
-                            className="border-b border-[#2a2a2a] hover:bg-[#2a2a2a] cursor-pointer transition"
-                          >
-                            <td className="py-3 pr-4 font-medium text-gray-300">{unit.unitNumber}</td>
-                            <td className="py-3 pr-4 text-gray-400">{unit.typology || "—"}</td>
-                            <td className="py-3 pr-4 text-gray-400">{unit.floor}º</td>
-                            <td className="py-3 pr-4 text-gray-400">{unit.area.toFixed(2)}</td>
-                            <td className="py-3 pr-4 text-gray-400">{unit.parkingSpaces}</td>
-                            <td className="py-3 pr-4 text-gray-400">
-                              {unit.pricePerSquareMeter ? `R$ ${unit.pricePerSquareMeter.toLocaleString("pt-BR")}` : "—"}
-                            </td>
-                            <td className="py-3 pr-4 text-gray-200 font-medium">
-                              {unit.currentPrice ? `R$ ${unit.currentPrice.toLocaleString("pt-BR")}` : "—"}
-                            </td>
-                            <td className="py-3">
-                              <span className={`text-xs px-2 py-1 rounded-full ${statusBadge[unit.status] || statusBadge.UNAVAILABLE}`}>
-                                {unit.status}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        )}
+        </section>
       </div>
     </main>
   );
