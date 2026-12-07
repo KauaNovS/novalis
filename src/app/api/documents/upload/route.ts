@@ -31,7 +31,7 @@ async function POSTHandler(req: NextRequest) {
     if (file.size <= 0 || file.size > MAX_FILE_SIZE) return NextResponse.json({ error: 'O arquivo deve ter até 25 MB.' }, { status: 400 });
     const extension = file.name.split('.').pop()?.toLowerCase() || '';
     if (!ALLOWED_EXTENSIONS.has(extension)) return NextResponse.json({ error: 'Formato não permitido. Envie PDF, Excel, CSV ou imagem.' }, { status: 415 });
-    const allowedCategories = ['MEMORIAL', 'PRICE_TABLE', 'SALES_MIRROR', 'IMPLANTATION', 'FLOORPLAN', 'LEGAL', 'COMMON_AREA', 'OTHER'];
+    const allowedCategories = ['BOOK', 'MEMORIAL', 'PRICE_TABLE', 'SALES_MIRROR', 'IMPLANTATION', 'FLOORPLAN', 'LEGAL', 'COMMON_AREA', 'OTHER'];
     const normalizedCategory = category && allowedCategories.includes(category) ? category : 'OTHER';
     const bytes = Buffer.from(await file.arrayBuffer());
     const checksum = createHash('sha256').update(bytes).digest('hex');

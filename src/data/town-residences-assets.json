@@ -1,0 +1,1564 @@
+{
+  "projectSlug": "town-residences-by-lindenberg",
+  "book": [
+    {
+      "page": 1,
+      "title": "Capa do book",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-01.webp"
+    },
+    {
+      "page": 2,
+      "title": "O eixo Berrini–Chucri Zaidan",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-02.webp"
+    },
+    {
+      "page": 3,
+      "title": "Um novo jeito de habitar São Paulo",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-03.webp"
+    },
+    {
+      "page": 4,
+      "title": "São Paulo: uma potência global",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-04.webp"
+    },
+    {
+      "page": 5,
+      "title": "Localização e principais eixos",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-05.webp"
+    },
+    {
+      "page": 6,
+      "title": "Mobilidade no entorno",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-06.webp"
+    },
+    {
+      "page": 7,
+      "title": "Entre a avenida e o Morumbi Shopping",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-07.webp"
+    },
+    {
+      "page": 8,
+      "title": "Conexões com a região",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-08.webp"
+    },
+    {
+      "page": 9,
+      "title": "Um endereço estratégico para morar ou investir",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-09.webp"
+    },
+    {
+      "page": 10,
+      "title": "Serviços e gestão da unidade",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-10.webp"
+    },
+    {
+      "page": 11,
+      "title": "Arquitetura e interiores",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-11.webp"
+    },
+    {
+      "page": 12,
+      "title": "Características das áreas comuns",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-12.webp"
+    },
+    {
+      "page": 13,
+      "title": "Mais de 30 opções de experiências",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-13.webp"
+    },
+    {
+      "page": 14,
+      "title": "Serviços para o dia a dia",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-14.webp"
+    },
+    {
+      "page": 15,
+      "title": "Esporte, saúde e bem-estar",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-15.webp"
+    },
+    {
+      "page": 16,
+      "title": "Portaria",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-16.webp"
+    },
+    {
+      "page": 17,
+      "title": "Loja e conveniência",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-17.webp"
+    },
+    {
+      "page": 18,
+      "title": "Design e mobiliário",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-18.webp"
+    },
+    {
+      "page": 19,
+      "title": "Lobby",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-19.webp"
+    },
+    {
+      "page": 20,
+      "title": "Party Music Club",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-20.webp"
+    },
+    {
+      "page": 21,
+      "title": "Minimarket",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-21.webp"
+    },
+    {
+      "page": 22,
+      "title": "Lavanderia",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-22.webp"
+    },
+    {
+      "page": 23,
+      "title": "Lounge pet",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-23.webp"
+    },
+    {
+      "page": 24,
+      "title": "Pet place e pet care",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-24.webp"
+    },
+    {
+      "page": 25,
+      "title": "Piscina indoor de 25 metros",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-25.webp"
+    },
+    {
+      "page": 26,
+      "title": "Sand court",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-26.webp"
+    },
+    {
+      "page": 27,
+      "title": "Voo lazer",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-27.webp"
+    },
+    {
+      "page": 28,
+      "title": "Piscina de 100 metros",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-28.webp"
+    },
+    {
+      "page": 29,
+      "title": "Pool bungalows e aqua spa",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-29.webp"
+    },
+    {
+      "page": 30,
+      "title": "Pool deck e kids pool",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-30.webp"
+    },
+    {
+      "page": 31,
+      "title": "Pool bar",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-31.webp"
+    },
+    {
+      "page": 32,
+      "title": "Vista da piscina",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-32.webp"
+    },
+    {
+      "page": 33,
+      "title": "Cocktail party e dining party",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-33.webp"
+    },
+    {
+      "page": 34,
+      "title": "Dining terrace",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-34.webp"
+    },
+    {
+      "page": 35,
+      "title": "Gourmet lounge",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-35.webp"
+    },
+    {
+      "page": 36,
+      "title": "Sports bar",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-36.webp"
+    },
+    {
+      "page": 37,
+      "title": "Teen games",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-37.webp"
+    },
+    {
+      "page": 38,
+      "title": "Podcast studio e influencer studio",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-38.webp"
+    },
+    {
+      "page": 39,
+      "title": "Sauna e aqua therapy",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-39.webp"
+    },
+    {
+      "page": 40,
+      "title": "Salas de massagem",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-40.webp"
+    },
+    {
+      "page": 41,
+      "title": "Beauty room",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-41.webp"
+    },
+    {
+      "page": 42,
+      "title": "Kids club e playground",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-42.webp"
+    },
+    {
+      "page": 43,
+      "title": "Quadra de tênis",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-43.webp"
+    },
+    {
+      "page": 44,
+      "title": "Detalhe da fachada",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-44.webp"
+    },
+    {
+      "page": 45,
+      "title": "Fitness center",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-45.webp"
+    },
+    {
+      "page": 46,
+      "title": "Fitness e bem-estar",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-46.webp"
+    },
+    {
+      "page": 47,
+      "title": "Academia",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-47.webp"
+    },
+    {
+      "page": 48,
+      "title": "Spinning e pilates",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-48.webp"
+    },
+    {
+      "page": 49,
+      "title": "Body check",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-49.webp"
+    },
+    {
+      "page": 50,
+      "title": "Lounge rooftop e grill social",
+      "category": "Áreas comuns",
+      "src": "/town-residences/book/page-50.webp"
+    },
+    {
+      "page": 51,
+      "title": "Implantação do térreo",
+      "category": "Implantação",
+      "src": "/town-residences/book/page-51.webp"
+    },
+    {
+      "page": 52,
+      "title": "Implantação do 3º pavimento",
+      "category": "Implantação",
+      "src": "/town-residences/book/page-52.webp"
+    },
+    {
+      "page": 53,
+      "title": "Implantação do 38º pavimento",
+      "category": "Implantação",
+      "src": "/town-residences/book/page-53.webp"
+    },
+    {
+      "page": 54,
+      "title": "Studio de 29 m²",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-54.webp"
+    },
+    {
+      "page": 55,
+      "title": "Apartamento de 39 m²",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-55.webp"
+    },
+    {
+      "page": 56,
+      "title": "Apartamento de 69 m²",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-56.webp"
+    },
+    {
+      "page": 57,
+      "title": "Apartamento de 75 m²",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-57.webp"
+    },
+    {
+      "page": 58,
+      "title": "Apartamento de 87 m² · plantas tipo e opção",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-58.webp"
+    },
+    {
+      "page": 59,
+      "title": "Apartamento de 87 m² · perspectivas",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-59.webp"
+    },
+    {
+      "page": 60,
+      "title": "Apartamento de 100 m² · plantas tipo e opção",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-60.webp"
+    },
+    {
+      "page": 61,
+      "title": "Apartamento de 100 m² · perspectivas",
+      "category": "Plantas",
+      "src": "/town-residences/book/page-61.webp"
+    },
+    {
+      "page": 62,
+      "title": "Ficha técnica do empreendimento",
+      "category": "Projeto",
+      "src": "/town-residences/book/page-62.webp"
+    }
+  ],
+  "implantation": [
+    {
+      "page": 51,
+      "title": "Térreo",
+      "category": "Implantação",
+      "src": "/town-residences/implantation/ground-floor.webp"
+    },
+    {
+      "page": 52,
+      "title": "3º pavimento de lazer",
+      "category": "Implantação",
+      "src": "/town-residences/implantation/third-floor.webp"
+    },
+    {
+      "page": 53,
+      "title": "38º pavimento",
+      "category": "Implantação",
+      "src": "/town-residences/implantation/thirty-eighth-floor.webp"
+    }
+  ],
+  "plants": [
+    {
+      "id": "01",
+      "title": "Final(is) 1 · Opção · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-01.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 20 PAV - OP.pdf"
+    },
+    {
+      "id": "02",
+      "title": "Final(is) 1 · Opção PCD · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção PCD",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-02.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 20 PAV - PCD.pdf"
+    },
+    {
+      "id": "03",
+      "title": "Final(is) 1 · Opção · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-03.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 21 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "04",
+      "title": "Final(is) 1 · Opção PCD · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção PCD",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-04.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 21 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "05",
+      "title": "Final(is) 1 · Opção · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-05.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 4 AO 19 PAV - OP.pdf"
+    },
+    {
+      "id": "06",
+      "title": "Final(is) 1 · Opção PCD · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-06.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 1 - 4 AO 19 PAV - PCD.pdf"
+    },
+    {
+      "id": "07",
+      "title": "Final(is) 15 e 19 · Opção PCD · 4º pavimento",
+      "category": "Plantas",
+      "finals": [
+        15,
+        19
+      ],
+      "finalLabel": "Final(is) 15 e 19",
+      "variant": "Opção PCD",
+      "floorRange": "4º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 4
+      },
+      "src": "/town-residences/plants/plan-07.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 15 e 19 - 4 PAV - PCD.pdf"
+    },
+    {
+      "id": "08",
+      "title": "Final(is) 17 e 21 · Opção PCD · 4º pavimento",
+      "category": "Plantas",
+      "finals": [
+        17,
+        21
+      ],
+      "finalLabel": "Final(is) 17 e 21",
+      "variant": "Opção PCD",
+      "floorRange": "4º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 4
+      },
+      "src": "/town-residences/plants/plan-08.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 17 e 21 - 4 PAV - PCD.pdf"
+    },
+    {
+      "id": "09",
+      "title": "Final(is) 2 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        2
+      ],
+      "finalLabel": "Final(is) 2",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-09.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 2 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "10",
+      "title": "Final(is) 3 · Opção · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        3
+      ],
+      "finalLabel": "Final(is) 3",
+      "variant": "Opção",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-10.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 3 - 4 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "11",
+      "title": "Final(is) 3 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        3
+      ],
+      "finalLabel": "Final(is) 3",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-11.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 3 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "12",
+      "title": "Final(is) 31 · Opção · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        31
+      ],
+      "finalLabel": "Final(is) 31",
+      "variant": "Opção",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-12.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 31 - 4 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "13",
+      "title": "Final(is) 31 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        31
+      ],
+      "finalLabel": "Final(is) 31",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-13.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 31 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "14",
+      "title": "Final(is) 32 · Opção · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        32
+      ],
+      "finalLabel": "Final(is) 32",
+      "variant": "Opção",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-14.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 32 - 4 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "15",
+      "title": "Final(is) 32 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        32
+      ],
+      "finalLabel": "Final(is) 32",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-15.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 32 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "16",
+      "title": "Final(is) 33 · Opção · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-16.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 20 PAV - OP.pdf"
+    },
+    {
+      "id": "17",
+      "title": "Final(is) 33 · Opção PCD · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção PCD",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-17.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 20 PAV - PCD.pdf"
+    },
+    {
+      "id": "18",
+      "title": "Final(is) 33 · Opção · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-18.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 21 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "19",
+      "title": "Final(is) 33 · Opção PCD · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção PCD",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-19.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 21 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "20",
+      "title": "Final(is) 33 · Opção · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-20.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 4 AO 19 PAV - OP.pdf"
+    },
+    {
+      "id": "21",
+      "title": "Final(is) 33 · Opção PCD · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-21.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 33 - 4 AO 19 PAV - PCD.pdf"
+    },
+    {
+      "id": "22",
+      "title": "Final(is) 34 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        34
+      ],
+      "finalLabel": "Final(is) 34",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-22.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 34 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "23",
+      "title": "Final(is) 4 · Opção · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        4
+      ],
+      "finalLabel": "Final(is) 4",
+      "variant": "Opção",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-23.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 4 - 4 AO 36 PAV - OP.pdf"
+    },
+    {
+      "id": "24",
+      "title": "Final(is) 4 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        4
+      ],
+      "finalLabel": "Final(is) 4",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-24.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 4 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "25",
+      "title": "Final(is) 5 e 27 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        5,
+        27
+      ],
+      "finalLabel": "Final(is) 5 e 27",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-25.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 5 e 27 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "26",
+      "title": "Final(is) 6 e 28 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        6,
+        28
+      ],
+      "finalLabel": "Final(is) 6 e 28",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-26.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 6 e 28 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "27",
+      "title": "Final(is) 7 e 29 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        7,
+        29
+      ],
+      "finalLabel": "Final(is) 7 e 29",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-27.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 7 e 29 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "28",
+      "title": "Final(is) 8 e 30 · Opção PCD · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        8,
+        30
+      ],
+      "finalLabel": "Final(is) 8 e 30",
+      "variant": "Opção PCD",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-28.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-OP-R6-FINAL 8 e 30 - 4 AO 36 PAV - PCD.pdf"
+    },
+    {
+      "id": "29",
+      "title": "Final(is) 11, 15, 19 e 23 · Padrão · Conforme indicado na prancha",
+      "category": "Plantas",
+      "finals": [
+        11,
+        15,
+        19,
+        23
+      ],
+      "finalLabel": "Final(is) 11, 15, 19 e 23",
+      "variant": "Padrão",
+      "floorRange": "Conforme indicado na prancha",
+      "floors": null,
+      "src": "/town-residences/plants/plan-29.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAIS 11 e 23 - 4 AO 36 PAV e  FINAIS 15 e 19 - 5 AO 36 PAV.pdf"
+    },
+    {
+      "id": "30",
+      "title": "Final(is) 1 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-30.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 1 - 20 PAV.pdf"
+    },
+    {
+      "id": "31",
+      "title": "Final(is) 1 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-31.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 1 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "32",
+      "title": "Final(is) 1 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        1
+      ],
+      "finalLabel": "Final(is) 1",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-32.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 1 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "33",
+      "title": "Final(is) 10 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        10
+      ],
+      "finalLabel": "Final(is) 10",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-33.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 10 - 20 PAV.pdf"
+    },
+    {
+      "id": "34",
+      "title": "Final(is) 10 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        10
+      ],
+      "finalLabel": "Final(is) 10",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-34.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 10 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "35",
+      "title": "Final(is) 10 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        10
+      ],
+      "finalLabel": "Final(is) 10",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-35.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 10 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "36",
+      "title": "Final(is) 12, 16 e 20 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        12,
+        16,
+        20
+      ],
+      "finalLabel": "Final(is) 12, 16 e 20",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-36.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 12, 16 e 20 - 20 PAV.pdf"
+    },
+    {
+      "id": "37",
+      "title": "Final(is) 12, 16 e 20 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        12,
+        16,
+        20
+      ],
+      "finalLabel": "Final(is) 12, 16 e 20",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-37.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 12, 16 e 20 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "38",
+      "title": "Final(is) 12, 16 e 20 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        12,
+        16,
+        20
+      ],
+      "finalLabel": "Final(is) 12, 16 e 20",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-38.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 12, 16 e 20 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "39",
+      "title": "Final(is) 13, 17, 21 e 25 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        13,
+        17,
+        21,
+        25
+      ],
+      "finalLabel": "Final(is) 13, 17, 21 e 25",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-39.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 13, 17, 21 e 25 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "40",
+      "title": "Final(is) 14, 18 e 22 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        14,
+        18,
+        22
+      ],
+      "finalLabel": "Final(is) 14, 18 e 22",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-40.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 14, 18 e 22 - 20 PAV.pdf"
+    },
+    {
+      "id": "41",
+      "title": "Final(is) 14, 18 e 22 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        14,
+        18,
+        22
+      ],
+      "finalLabel": "Final(is) 14, 18 e 22",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-41.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 14, 18 e 22 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "42",
+      "title": "Final(is) 14, 18 e 22 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        14,
+        18,
+        22
+      ],
+      "finalLabel": "Final(is) 14, 18 e 22",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-42.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 14, 18 e 22 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "43",
+      "title": "Final(is) 15 e 19 · Padrão · 4º pavimento",
+      "category": "Plantas",
+      "finals": [
+        15,
+        19
+      ],
+      "finalLabel": "Final(is) 15 e 19",
+      "variant": "Padrão",
+      "floorRange": "4º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 4
+      },
+      "src": "/town-residences/plants/plan-43.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 15 e 19 - 4 PAV.pdf"
+    },
+    {
+      "id": "44",
+      "title": "Final(is) 17 e 21 · Padrão · 4º pavimento",
+      "category": "Plantas",
+      "finals": [
+        17,
+        21
+      ],
+      "finalLabel": "Final(is) 17 e 21",
+      "variant": "Padrão",
+      "floorRange": "4º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 4
+      },
+      "src": "/town-residences/plants/plan-44.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 17 e 21 - 4 PAV.pdf"
+    },
+    {
+      "id": "45",
+      "title": "Final(is) 2 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        2
+      ],
+      "finalLabel": "Final(is) 2",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-45.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 2 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "46",
+      "title": "Final(is) 24 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        24
+      ],
+      "finalLabel": "Final(is) 24",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-46.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 24 - 20 PAV.pdf"
+    },
+    {
+      "id": "47",
+      "title": "Final(is) 24 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        24
+      ],
+      "finalLabel": "Final(is) 24",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-47.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 24 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "48",
+      "title": "Final(is) 24 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        24
+      ],
+      "finalLabel": "Final(is) 24",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-48.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 24 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "49",
+      "title": "Final(is) 26 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        26
+      ],
+      "finalLabel": "Final(is) 26",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-49.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 26  - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "50",
+      "title": "Final(is) 3 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        3
+      ],
+      "finalLabel": "Final(is) 3",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-50.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 3 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "51",
+      "title": "Final(is) 31 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        31
+      ],
+      "finalLabel": "Final(is) 31",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-51.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 31 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "52",
+      "title": "Final(is) 32 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        32
+      ],
+      "finalLabel": "Final(is) 32",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-52.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 32 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "53",
+      "title": "Final(is) 33 · Padrão · 20º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Padrão",
+      "floorRange": "20º pavimento",
+      "floors": {
+        "from": 20,
+        "to": 20
+      },
+      "src": "/town-residences/plants/plan-53.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 33 - 20 PAV.pdf"
+    },
+    {
+      "id": "54",
+      "title": "Final(is) 33 · Padrão · 21º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Padrão",
+      "floorRange": "21º ao 36º pavimento",
+      "floors": {
+        "from": 21,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-54.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 33 - 21 AO 36 PAV.pdf"
+    },
+    {
+      "id": "55",
+      "title": "Final(is) 33 · Padrão · 4º ao 19º pavimento",
+      "category": "Plantas",
+      "finals": [
+        33
+      ],
+      "finalLabel": "Final(is) 33",
+      "variant": "Padrão",
+      "floorRange": "4º ao 19º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 19
+      },
+      "src": "/town-residences/plants/plan-55.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 33 - 4 AO 19 PAV.pdf"
+    },
+    {
+      "id": "56",
+      "title": "Final(is) 34 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        34
+      ],
+      "finalLabel": "Final(is) 34",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-56.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 34 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "57",
+      "title": "Final(is) 4 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        4
+      ],
+      "finalLabel": "Final(is) 4",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-57.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 4 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "58",
+      "title": "Final(is) 5 e 27 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        5,
+        27
+      ],
+      "finalLabel": "Final(is) 5 e 27",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-58.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 5 e 27 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "59",
+      "title": "Final(is) 6 e 28 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        6,
+        28
+      ],
+      "finalLabel": "Final(is) 6 e 28",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-59.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 6 e 28 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "60",
+      "title": "Final(is) 7 e 29 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        7,
+        29
+      ],
+      "finalLabel": "Final(is) 7 e 29",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-60.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 7 e 29 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "61",
+      "title": "Final(is) 8 e 30 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        8,
+        30
+      ],
+      "finalLabel": "Final(is) 8 e 30",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-61.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 8 e 30 - 4 AO 36 PAV.pdf"
+    },
+    {
+      "id": "62",
+      "title": "Final(is) 9 · Padrão · 4º ao 36º pavimento",
+      "category": "Plantas",
+      "finals": [
+        9
+      ],
+      "finalLabel": "Final(is) 9",
+      "variant": "Padrão",
+      "floorRange": "4º ao 36º pavimento",
+      "floors": {
+        "from": 4,
+        "to": 36
+      },
+      "src": "/town-residences/plants/plan-62.webp",
+      "sourceName": "GAROA-PLCONTRAC-ROQ1-TIP-R6-FINAL 9  - 4 AO 36 PAV.pdf"
+    }
+  ],
+  "technicalFacts": {
+    "unitCount": 1156,
+    "towers": 1,
+    "unitsPerTypicalFloor": 34,
+    "typicalFloors": {
+      "from": 4,
+      "to": 37
+    },
+    "address": "Avenida Roque Petroni Júnior, 675",
+    "neighborhood": "Brooklin",
+    "city": "São Paulo",
+    "state": "SP",
+    "source": "Memorial Descritivo de Acabamento — padrão residencial, R03"
+  },
+  "bookPdf": "/town-residences/book/town-residences-book.pdf",
+  "memorials": [
+    {
+      "name": "Memorial de acabamento · padrão residencial",
+      "revision": "R03",
+      "src": "/town-residences/materials/memorial-padrao-residencial-r03.pdf",
+      "category": "Memorial descritivo"
+    },
+    {
+      "name": "Memorial · kit conforto",
+      "revision": "R01",
+      "src": "/town-residences/materials/memorial-kit-conforto-r01.pdf",
+      "category": "Kits"
+    },
+    {
+      "name": "Memorial · kit automação",
+      "revision": "R01",
+      "src": "/town-residences/materials/memorial-kit-automacao-r01.pdf",
+      "category": "Kits"
+    },
+    {
+      "name": "Memorial · kit gourmet",
+      "revision": "R01",
+      "src": "/town-residences/materials/memorial-kit-gourmet-r01.pdf",
+      "category": "Kits"
+    },
+    {
+      "name": "Memorial · kit grill",
+      "revision": "R01",
+      "src": "/town-residences/materials/memorial-kit-grill-r01.pdf",
+      "category": "Kits"
+    }
+  ],
+  "finalTypologies": {
+    "1": "3 dormitórios",
+    "2": "2 suítes",
+    "3": "2 dormitórios",
+    "4": "2 dormitórios",
+    "5": "1 dormitório",
+    "6": "1 dormitório",
+    "7": "1 dormitório",
+    "8": "1 dormitório",
+    "9": "Studio",
+    "10": "Studio",
+    "11": "Studio",
+    "12": "Studio",
+    "13": "Studio",
+    "14": "Studio",
+    "15": "Studio",
+    "16": "Studio",
+    "17": "Studio",
+    "18": "Studio",
+    "19": "Studio",
+    "20": "Studio",
+    "21": "Studio",
+    "22": "Studio",
+    "23": "Studio",
+    "24": "Studio",
+    "25": "Studio",
+    "26": "Studio",
+    "27": "1 dormitório",
+    "28": "1 dormitório",
+    "29": "1 dormitório",
+    "30": "1 dormitório",
+    "31": "2 dormitórios",
+    "32": "2 dormitórios",
+    "33": "3 dormitórios",
+    "34": "2 suítes"
+  },
+  "materialNotice": "Minutas contratuais e convenção condominial devem permanecer no armazenamento privado de documentos do projeto."
+}

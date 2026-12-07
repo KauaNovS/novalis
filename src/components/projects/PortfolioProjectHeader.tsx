@@ -13,10 +13,13 @@ interface PortfolioProjectHeaderProps {
 }
 
 const sections = [
-  { label: "Visão geral", segment: "" },
-  { label: "Unidades", segment: "/matrix" },
+  { label: "Resumo", segment: "" },
+  { label: "Espelho", segment: "/mirror" },
+  { label: "Preços", segment: "/prices" },
+  { label: "Galeria", segment: "/gallery" },
+  { label: "Implantação", segment: "/implantation" },
+  { label: "Ficha técnica", segment: "/technical-sheet" },
   { label: "Materiais", segment: "/documents" },
-  { label: "Importar unidades", segment: "/import-units" },
 ];
 
 export default function PortfolioProjectHeader({
@@ -60,7 +63,8 @@ export default function PortfolioProjectHeader({
       <nav className="project-context-nav" aria-label={`Áreas de ${displayName}`}>
         {sections.map(({ label, segment }) => {
           const href = `${basePath}${segment}`;
-          const active = segment ? pathname === href || pathname.startsWith(`${href}/`) : pathname === basePath;
+          const isMirrorPath = segment === "/mirror" && (pathname === `${basePath}/matrix` || pathname.startsWith(`${basePath}/matrix/`));
+          const active = segment ? pathname === href || pathname.startsWith(`${href}/`) || isMirrorPath : pathname === basePath;
           return (
             <Link
               key={href}
