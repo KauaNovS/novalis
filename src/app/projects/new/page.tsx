@@ -48,6 +48,8 @@ export default function NewProjectPage() {
   // Outros
   const [totalUnits, setTotalUnits] = useState("");
   const [totalTowers, setTotalTowers] = useState("");
+  const [totalFloors, setTotalFloors] = useState("");
+  const [projectStage, setProjectStage] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
 
@@ -124,6 +126,8 @@ export default function NewProjectPage() {
           zone,
           totalUnits,
           totalTowers,
+          totalFloors,
+          projectStage,
           ...(isMaster ? { organizationId } : {}),
         }),
       });
@@ -204,6 +208,17 @@ export default function NewProjectPage() {
                 className="w-full px-4 py-2.5 rounded-xl bg-[#222] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600 resize-y"
                 rows={3}
               />
+            </div>
+
+            <div>
+              <label className="block text-xs text-gray-500 mb-1">Estágio do empreendimento</label>
+              <select value={projectStage} onChange={(e) => setProjectStage(e.target.value)} className="w-full px-4 py-2.5 rounded-xl bg-[#222] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600">
+                <option value="">Selecione...</option>
+                <option value="BREVE_LANCAMENTO">Breve lançamento</option>
+                <option value="LANCAMENTO">Lançamento</option>
+                <option value="EM_CONSTRUCAO">Em construção</option>
+                <option value="PRONTO">Pronto para morar</option>
+              </select>
             </div>
 
             {/* Incorporadora e Construtora */}
@@ -341,7 +356,7 @@ export default function NewProjectPage() {
             </div>
 
             {/* Total de unidades e torres */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="block text-xs text-gray-500 mb-1">
                   Total de Unidades
@@ -361,6 +376,18 @@ export default function NewProjectPage() {
                   type="number"
                   value={totalTowers}
                   onChange={(e) => setTotalTowers(e.target.value)}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#222] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-500 mb-1">
+                  Pavimentos por torre
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  value={totalFloors}
+                  onChange={(e) => setTotalFloors(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#222] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600"
                 />
               </div>
