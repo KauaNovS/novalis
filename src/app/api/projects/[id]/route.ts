@@ -38,9 +38,18 @@ async function GETHandler(
       canDocuments ? prisma.document.findMany({ where: { projectId: id, status: { not: 'ARCHIVED' } }, orderBy: { uploadedAt: 'desc' }, select: { id: true, name: true, type: true, mimeType: true, size: true, status: true, category: true, reviewStatus: true, version: true, uploadedAt: true, publishedAt: true } }) : Promise.resolve([]),
       prisma.projectImage.findMany({ where: { projectId: id }, orderBy: { order: 'asc' }, select: { id: true, url: true, order: true } }),
     ]);
-    const safeUnits = canPrices ? units : units.map((unit) => {
-      const privatePriceFields = new Set(['currentPrice', 'pricePerSquareMeter', 'documentPricePerSquareMeter', 'calculatedPricePerSquareMeter']);
-      return Object.fromEntries(Object.entries(unit).filter(([key]) => !privatePriceFields.has(key)));
+    const safeUnits = canPrices ? units : units.map(({
+      currentPrice,
+      pricePerSquareMeter,
+      documentPricePerSquareMeter,
+      calculatedPricePerSquareMeter,
+      ...unit
+    }) => {
+      void currentPrice;
+      void pricePerSquareMeter;
+      void documentPricePerSquareMeter;
+      void calculatedPricePerSquareMeter;
+      return unit;
     });
     const towersWithUnits = towers.map((tower) => ({
       ...tower,
