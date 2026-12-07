@@ -14,11 +14,22 @@ interface Builder {
   name: string;
 }
 
+interface Organization {
+  id: string;
+  name: string;
+  type: string | null;
+  active: boolean;
+  verificationStatus: string;
+}
+
 export default function NewProjectPage() {
   const router = useRouter();
 
   const [developers, setDevelopers] = useState<Developer[]>([]);
   const [builders, setBuilders] = useState<Builder[]>([]);
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [organizationId, setOrganizationId] = useState("");
+  const [isMaster, setIsMaster] = useState(false);
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -44,6 +55,21 @@ export default function NewProjectPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    const token = localStorage.getItem("token") || "";
+    fetch("/api/users/me", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => res.ok ? res.json() : null)
+      .then((data) => setIsMaster(data?.role === "MASTER"))
+      .catch(() => {});
+    fetch("/api/organizations", { headers: { Authorization: `Bearer ${token}` } })
+      .then((res) => res.ok ? res.json() : [])
+      .then((data) => {
+        if (Array.isArray(data)) {
+          const eligible = data.filter((item) => item.active && item.verificationStatus === "APPROVED" && ["DEVELOPER", "BUILDER"].includes(item.type));
+          setOrganizations(eligible);
+          if (eligible.length === 1) setOrganizationId(eligible[0].id);
+        }
+      })
+      .catch(() => {});
     fetch("/api/developers")
       .then((res) => res.json())
       .then((data) => {
@@ -98,6 +124,7 @@ export default function NewProjectPage() {
           zone,
           totalUnits,
           totalTowers,
+          ...(isMaster ? { organizationId } : {}),
         }),
       });
 
@@ -180,6 +207,17 @@ export default function NewProjectPage() {
             </div>
 
             {/* Incorporadora e Construtora */}
+            {isMaster && (
+              <div>
+                <label className="block text-xs text-gray-500 mb-1">Organização responsável pelo cadastro*</label>
+                <select value={organizationId} onChange={(e) => setOrganizationId(e.target.value)} required className="w-full px-4 py-2.5 rounded-xl bg-[#222] border border-[#2a2a2a] text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-gray-600">
+                  <option value="">Selecione uma organização aprovada...</option>
+                  {organizations.map((organization) => <option key={organization.id} value={organization.id}>{organization.name}</option>)}
+                </select>
+                {organizations.length === 0 && <p className="mt-1 text-xs text-amber-600">Cadastre e aprove a organização em Perfil → Empresas vinculadas antes de criar o empreendimento.</p>}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs text-gray-500 mb-1">

@@ -84,6 +84,7 @@ export default function IdentityProfilePage() {
 
   if (!profile) return <main className="identity-page"><div className="identity-loading">Carregando sua conta…</div></main>;
   const profileReady = profile.cpfRegistered && profile.emailVerified && profile.phoneVerified;
+  const canRegisterOrganization = profile.role === "MASTER" || profileReady;
   const manageableOrganizations = profile.memberships.filter(item => item.status === "APPROVED" && item.organization.verificationStatus === "APPROVED" && ["OWNER", "ADMIN"].includes(item.role));
 
   return <main className="identity-page">
@@ -127,9 +128,9 @@ export default function IdentityProfilePage() {
         <label>Nome fantasia<input value={companyName} onChange={event => setCompanyName(event.target.value)} required placeholder="Nome usado no mercado"/></label>
         <label>Razão social<input value={legalName} onChange={event => setLegalName(event.target.value)} required placeholder="Como consta no CNPJ"/></label>
         <label>CNPJ<input value={cnpj} onChange={event => setCnpj(event.target.value)} required inputMode="numeric" placeholder="00.000.000/0000-00"/></label>
-        <button disabled={busy || !profileReady}>{busy ? "Enviando…" : "Cadastrar empresa"}</button>
+        <button disabled={busy || !canRegisterOrganization}>{busy ? "Enviando…" : "Cadastrar empresa"}</button>
       </form>
-      <p className="identity-note">A empresa fica em análise até conferirmos o CNPJ e o vínculo do responsável. Após aprovada, cada membro recebe acesso conforme sua função.</p>
+      <p className="identity-note">A empresa fica em análise até conferirmos o CNPJ e o vínculo do responsável. Após aprovada, cada membro recebe acesso conforme sua função. Cadastros administrativos também passam por essa análise.</p>
     </section>
 
     <section className="identity-card">

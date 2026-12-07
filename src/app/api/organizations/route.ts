@@ -49,7 +49,9 @@ async function POSTHandler(req: NextRequest) {
       return NextResponse.json({ error: 'Informe nome fantasia, razão social, CNPJ válido e categoria da empresa.' }, { status: 400 });
     }
     const person = await prisma.user.findUnique({ where: { id: user.id }, select: { identityStatus: true, emailVerifiedAt: true, phoneVerifiedAt: true, cpfHash: true } });
-    if (!person?.cpfHash || (person.identityStatus === 'PENDING' && (!person.emailVerifiedAt || !person.phoneVerifiedAt))) {
+    // Masters may curate a company record from official project documents.
+    // It still starts PENDING and cannot own a publishable project until reviewed.
+    if (user.role !== 'MASTER' && (!person?.cpfHash || (person.identityStatus === 'PENDING' && (!person.emailVerifiedAt || !person.phoneVerifiedAt)))) {
       return NextResponse.json({ error: 'Confirme sua identidade pessoal antes de cadastrar uma empresa.' }, { status: 403 });
     }
     const cnpjHash = identity.hashIdentity(`cnpj:${cnpj}`);
