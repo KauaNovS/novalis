@@ -11,7 +11,7 @@ const primaryItems = [
   { href: "/projects", label: "Empreendimentos", icon: Layers3 },
 ];
 
-type UserInfo = { name?: string; role?: string };
+type UserInfo = { name?: string; role?: string; avatar?: string | null };
 type WorkspaceFeatures = { partnerships: boolean };
 
 export default function Sidebar() {
@@ -21,14 +21,17 @@ export default function Sidebar() {
   const [features, setFeatures] = useState<WorkspaceFeatures>({ partnerships: false });
 
   useEffect(() => {
-    fetch("/api/users/me", { cache: "no-store" })
+    const loadUser = () => fetch("/api/users/me", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : null)
-      .then((data) => setUser(data ? { name: data.name, role: data.role } : null))
+      .then((data) => setUser(data ? { name: data.name, role: data.role, avatar: data.avatar } : null))
       .catch(() => setUser(null));
+    void loadUser();
+    window.addEventListener("novalis-profile-updated", loadUser);
     fetch("/api/workspace", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : null)
       .then((data) => setFeatures({ partnerships: Boolean(data?.features?.partnerships) }))
       .catch(() => setFeatures({ partnerships: false }));
+    return () => window.removeEventListener("novalis-profile-updated", loadUser);
   }, []);
 
   async function logout() {
@@ -64,7 +67,7 @@ export default function Sidebar() {
     </nav>
     <div className="rail-bottom">
       {user && <Link href="/profile" className="rail-profile" aria-label={`Perfil de ${user.name || "usuário"}`}>
-        <span className="rail-avatar">{initials}</span><span className="rail-profile-copy"><b>{user.name || "Minha conta"}</b><small>{user.role === "MASTER" ? "Administrador" : "Conta Novalis"}</small></span>
+        {user.avatar ? <img className="rail-avatar" src={user.avatar} alt=""/> : <span className="rail-avatar">{initials}</span>}<span className="rail-profile-copy"><b>{user.name || "Minha conta"}</b><small>{user.role === "MASTER" ? "Administrador" : "Conta Novalis"}</small></span>
       </Link>}
       <button onClick={logout} className="rail-link rail-logout"><LogOut size={17} aria-hidden="true"/><span>Sair</span></button>
     </div>

@@ -17,6 +17,7 @@ export default function DeveloperDetailPage() {
   return <main className="catalog-page">
     <header className="topline"><Link href="/developers" className="back-catalog"><ArrowLeft size={15}/> Incorporadoras</Link><div className="breadcrumb"><span>NOVALIS</span><b>/</b><strong>{company.name}</strong></div></header>
     <div className="catalog-content company-profile-page">
+      <Link href="/developers" className="catalog-back-link"><ArrowLeft size={15}/> Voltar para incorporadoras</Link>
       <section className="company-profile-hero"><div className="company-profile-mark">{company.initial}</div><div><span className="page-kicker">PERFIL DA INCORPORADORA</span><h1>{company.name}</h1><p>{company.note}</p><span className="company-verified"><Check size={14}/> Responsável pelo TAG Aclimação</span></div></section>
       <div className="company-profile-heading"><div><span className="page-kicker">EMPREENDIMENTOS DA EMPRESA</span><h2>Projeto vinculado</h2></div><span>1 empreendimento</span></div>
       <Link href="/projects/tag-aclimacao" className="company-project-feature">

@@ -17,7 +17,8 @@ const positions: Record<number,[number,number,number,number]> = {
   1:[435,420,520,500],2:[425,503,540,595],3:[305,503,420,595],4:[325,428,410,500],5:[325,345,410,425],6:[325,258,410,340],7:[325,175,410,255],8:[360,128,480,172],9:[483,155,558,220],10:[483,247,558,330],11:[560,155,640,220],12:[560,247,640,330],13:[642,155,717,220],14:[642,247,717,330],15:[720,155,800,225],16:[720,247,800,330],17:[805,130,890,225],18:[805,228,890,330]
 };
 const balconySide: Record<number,[number,number]> = {1:[0,1],2:[0,1],3:[0,1],4:[-1,0],5:[-1,0],6:[-1,0],7:[-1,0],8:[0,-1],9:[0,-1],10:[0,1],11:[0,-1],12:[0,1],13:[0,-1],14:[0,1],15:[0,-1],16:[0,1],17:[1,0],18:[1,0]};
-const seasons = [{key:"verão",label:"Verão",decl:-23.44},{key:"outono",label:"Outono",decl:0},{key:"inverno",label:"Inverno",decl:23.44},{key:"primavera",label:"Primavera",decl:0}];
+// Solar declination for the southern hemisphere: summer peaks in December, winter in June.
+const seasons = [{key:"verão",label:"Verão",decl:23.44},{key:"outono",label:"Outono",decl:0},{key:"inverno",label:"Inverno",decl:-23.44},{key:"primavera",label:"Primavera",decl:0}];
 const floorLevel = (value:string) => value==="Subsolo" ? -1 : value==="Térreo" ? 0 : Number.parseInt(value,10) || 0;
 const floorName = (value:string) => value==="Subsolo" || value==="Térreo" ? value : value.replace("º","º andar");
 const areaText = (area:number) => area.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -70,7 +71,8 @@ function ThreeView({mode,selected,onSelect,season,hour,variant}:{mode:"building"
     let target=new THREE.Vector3(0,11,0);
     if(mode==="building"){
      const n=20,extent=44,verts:number[]=[],indices:number[]=[];
-     for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){const x=-extent/2+extent*ix/n,z=-extent/2+extent*iz/n,y=(x+extent/2)*(3/68);verts.push(x,y,z);if(ix<n&&iz<n){const a=iz*(n+1)+ix,b=a+1,c=a+n+1,d=c+1;indices.push(a,c,b,b,c,d)}}
+     // No survey/topographic source was supplied: show a level study surface instead of invented terrain.
+     for(let iz=0;iz<=n;iz++)for(let ix=0;ix<=n;ix++){const x=-extent/2+extent*ix/n,z=-extent/2+extent*iz/n;verts.push(x,0,z);if(ix<n&&iz<n){const a=iz*(n+1)+ix,b=a+1,c=a+n+1,d=c+1;indices.push(a,c,b,b,c,d)}}
      const terrainGeo=new THREE.BufferGeometry();terrainGeo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));terrainGeo.setIndex(indices);terrainGeo.computeVertexNormals();const terrain=new THREE.Mesh(terrainGeo,new THREE.MeshStandardMaterial({color:"#d9e2d0",roughness:1}));terrain.receiveShadow=true;scene.add(terrain);
      const asphalt=new THREE.MeshStandardMaterial({color:"#47505b",roughness:.95}),curb=new THREE.MeshStandardMaterial({color:"#aab0b7",roughness:1});
      const road1=new THREE.Mesh(new THREE.BoxGeometry(7,.15,60),asphalt);road1.position.set(-18,.18,0);road1.receiveShadow=true;scene.add(road1);
@@ -84,19 +86,22 @@ function ThreeView({mode,selected,onSelect,season,hour,variant}:{mode:"building"
      };
      label("AV. ARMANDO FERENTINI",-18,0,Math.PI/2);label("RUA CRUZ E SOUZA",0,17,0);
      const building=new THREE.Group();scene.add(building);
-     const mats:Record<Category,any>={h:new THREE.MeshStandardMaterial({color:categoryColor.h,roughness:.55}),p:new THREE.MeshStandardMaterial({color:categoryColor.p,roughness:.5}),n:new THREE.MeshStandardMaterial({color:categoryColor.n,roughness:.55}),g:new THREE.MeshStandardMaterial({color:categoryColor.g,roughness:.55})};
+     const categoryMats:Record<Category,any>={h:new THREE.MeshStandardMaterial({color:categoryColor.h,roughness:.7}),p:new THREE.MeshStandardMaterial({color:categoryColor.p,roughness:.7}),n:new THREE.MeshStandardMaterial({color:categoryColor.n,roughness:.7}),g:new THREE.MeshStandardMaterial({color:categoryColor.g,roughness:.7})};
+     const facadeColor="#e9e6df";
      const windowMat=new THREE.MeshStandardMaterial({color:"#91bdd0",roughness:.22,metalness:.12,transparent:true,opacity:.78});
      const balconyMat=new THREE.MeshStandardMaterial({color:"#f4f5f4",roughness:.42});
      const byKey=new Map(allUnits.map(unit=>[unit.key,unit])),scale=.042;
      for(const row of floors){const level=floorLevel(row.floor),base=level*3.05;row.units.forEach((raw,index)=>{
       if(!raw)return;const final=index+1,rect=positions[final],unit=byKey.get(row.floor+"|"+final);if(!rect||!unit)return;
       const w=(rect[2]-rect[0])*scale,d=(rect[3]-rect[1])*scale,x=((rect[0]+rect[2])/2-600)*scale,z=((rect[1]+rect[3])/2-330)*scale;
-      const box=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.25,w-.07),2.78,Math.max(.25,d-.07)),mats[unit.category]);box.position.set(x,base+1.4,z);box.castShadow=true;box.receiveShadow=true;box.userData.unit=unit;building.add(box);units.push(box);
+      const box=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.25,w-.07),2.78,Math.max(.25,d-.07)),new THREE.MeshStandardMaterial({color:facadeColor,roughness:.78}));box.position.set(x,base+1.4,z);box.castShadow=true;box.receiveShadow=true;box.userData.unit=unit;building.add(box);units.push(box);
       const side=balconySide[final];
       const win=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(side[0])?.08:Math.max(.45,w*.54),1.12,Math.abs(side[0])?Math.max(.45,d*.54):.08),windowMat);
       win.position.set(x+side[0]*(w/2+.04),base+1.48,z+side[1]*(d/2+.04));building.add(win);
       const balcony=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(side[0])?Math.max(.3,d*.24):Math.max(.45,w*.48),.12,Math.abs(side[0])?Math.max(.45,w*.48):Math.max(.3,d*.24)),balconyMat);
       balcony.position.set(x+side[0]*(w/2+.14),base+.67,z+side[1]*(d/2+.14));building.add(balcony);
+      const rail=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(side[0])?.09:Math.max(.3,w*.42),.1,Math.abs(side[0])?Math.max(.3,d*.42):.09),categoryMats[unit.category]);
+      rail.position.set(x+side[0]*(w/2+.23),base+.86,z+side[1]*(d/2+.23));building.add(rail);
      })};
      const roof=new THREE.Mesh(new THREE.BoxGeometry(25,.5,23),new THREE.MeshStandardMaterial({color:"#d8d9d7",roughness:.88}));roof.position.set(0,9*3.05+3,0);roof.castShadow=true;building.add(roof);
      const northLine=new THREE.Mesh(new THREE.BoxGeometry(.14,.08,8),new THREE.MeshStandardMaterial({color:"#d34e51"}));northLine.position.set(19,.5,-18);scene.add(northLine);
@@ -135,19 +140,30 @@ export default function TagSalesExplorer(){
  const [category,setCategory]=useState<"all"|Category>("all"),[floorFilter,setFloorFilter]=useState("Todos"),[query,setQuery]=useState("");
  const [season,setSeason]=useState("primavera"),[hour,setHour]=useState(12),[selected,setSelected]=useState<UnitRecord|null>(null);
  const [detailTab,setDetailTab]=useState<"planta"|"interior"|"fotos">("planta"),[variant,setVariant]=useState<"padrao"|"integrado">("padrao"),[photoIndex,setPhotoIndex]=useState(0);
+ useEffect(()=>{
+  const syncSelectionFromHistory=()=>{
+   const number=window.location.hash.startsWith("#unit-")?window.location.hash.slice(6):"";
+   setSelected(number?allUnits.find(unit=>unit.number===number)||null:null);
+  };
+  const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==="Escape"&&window.location.hash.startsWith("#unit-"))window.history.back()};
+  syncSelectionFromHistory();
+  window.addEventListener("popstate",syncSelectionFromHistory);
+  window.addEventListener("keydown",closeOnEscape);
+  return()=>{window.removeEventListener("popstate",syncSelectionFromHistory);window.removeEventListener("keydown",closeOnEscape)};
+ },[]);
  const filtered=useMemo(()=>allUnits.filter(unit=>(category==="all"||unit.category===category)&&(floorFilter==="Todos"||unit.floor===floorFilter)&&(!query||unit.number.toLowerCase().includes(query.trim().toLowerCase())||unit.floor.toLowerCase().includes(query.trim().toLowerCase()))),[category,floorFilter,query]);
  const rowsForMirror=floors;
  const totals=allUnits.reduce((acc,unit)=>({...acc,[unit.category]:acc[unit.category]+1}),{h:0,p:0,n:0,g:0});
  const photos=selected?.bedrooms===2?facePhotos.filter(item=>item.title.includes("2 dormitórios")||item.title.includes("Apartamento")):facePhotos.filter(item=>!item.title.includes("2 dormitórios"));
- const choose=(unit:UnitRecord)=>{setSelected(unit);setDetailTab("planta");setVariant("padrao");setPhotoIndex(0)};
- const close=()=>setSelected(null);
+ const choose=(unit:UnitRecord)=>{if(window.location.hash!=="#unit-"+unit.number)window.history.pushState({novalisUnit:unit.number},"","#unit-"+unit.number);setSelected(unit);setDetailTab("planta");setVariant("padrao");setPhotoIndex(0)};
+ const close=()=>{if(window.location.hash.startsWith("#unit-"))window.history.back();else setSelected(null)};
  const time=String(Math.floor(hour)).padStart(2,"0")+":"+String(Math.round((hour%1)*60)).padStart(2,"0");
  return <main className="catalog-page tag-sales-page">
   <ProjectHeader/>
   <div className="tag-sales-content">
    <div className="tag-sales-heading"><div><span className="page-kicker">ESTOQUE INTERATIVO · TAG ACLIMAÇÃO</span><h1>Espelho de vendas</h1><p>Unidades e maquete integradas. Selecione um final para consultar sua planta e as imagens do book.</p></div><div className="tag-sales-total"><b>{allUnits.length}</b><span>unidades no espelho</span></div></div>
    <section className="tag-filter-bar" aria-label="Filtros do espelho"><label className="tag-unit-search"><Search size={15}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Buscar unidade ou pavimento"/></label><label className="tag-floor-select"><span>Pavimento</span><select value={floorFilter} onChange={event=>setFloorFilter(event.target.value)}><option>Todos</option>{floors.map(row=><option key={row.floor}>{floorName(row.floor)}</option>)}</select></label><div className="tag-category-filters">{(["all","h","p","n","g"] as const).map(key=><button key={key} className={category===key?"active":""} onClick={()=>setCategory(key)}>{key==="all"?"Todas":categoryName[key]}<b>{key==="all"?allUnits.length:totals[key]}</b></button>)}</div></section>
-   <section className="tag-live-layout"><div className="tag-model-column"><div className="tag-model-header"><div><span className="page-kicker">MAQUETE INTERATIVA</span><h2>Edifício e unidades</h2></div><span className="tag-model-hint"><ZoomIn size={14}/> Arraste para girar · role para aproximar</span></div><div className="tag-model-stage"><ThreeView mode="building" selected={selected} onSelect={choose} season={season} hour={hour} variant={variant}/><div className="tag-model-nameplate"><b>TAG ACLIMAÇÃO</b><span>Rua Cruz e Souza × Av. Armando Ferentini</span></div><div className="tag-north-control"><span>N</span><Compass size={36}/><i>↑</i></div><div className="tag-model-legend">{(["h","p","n","g"] as Category[]).map(key=><span key={key}><i style={{background:categoryColor[key]}}/>{categoryName[key]}</span>)}</div></div><div className="tag-sun-controls"><div className="tag-sun-heading"><span><Sun size={14}/> INSOLAÇÃO ESTIMADA</span><b>{time} · {seasons.find(item=>item.key===season)?.label}</b></div><div className="tag-season-buttons">{seasons.map(item=><button key={item.key} className={season===item.key?"active":""} onClick={()=>setSeason(item.key)}>{item.label}</button>)}</div><label className="tag-sun-slider"><span>06:00</span><input type="range" min="6" max="18" step=".25" value={hour} onChange={event=>setHour(Number(event.target.value))}/><span>18:00</span></label><p>Trajeto solar calculado de forma aproximada para São Paulo.</p></div></div>
+   <section className="tag-live-layout"><div className="tag-model-column"><div className="tag-model-header"><div><span className="page-kicker">ESTUDO VOLUMÉTRICO INTERATIVO</span><h2>Edifício e unidades</h2></div><span className="tag-model-hint"><ZoomIn size={14}/> Arraste para girar · role para aproximar</span></div><div className="tag-model-stage"><ThreeView mode="building" selected={selected} onSelect={choose} season={season} hour={hour} variant={variant}/><div className="tag-model-nameplate"><b>TAG ACLIMAÇÃO</b><span>Rua Cruz e Souza × Av. Armando Ferentini</span></div><div className="tag-north-control"><span>N</span><Compass size={36}/><i>↑</i></div><div className="tag-model-legend">{(["h","p","n","g"] as Category[]).map(key=><span key={key}><i style={{background:categoryColor[key]}}/>{categoryName[key]}</span>)}</div><div className="tag-model-disclaimer">Visualização aproximada baseada em PDFs e imagens · topografia não fornecida</div></div><div className="tag-sun-controls"><div className="tag-sun-heading"><span><Sun size={14}/> INSOLAÇÃO ESTIMADA</span><b>{time} · {seasons.find(item=>item.key===season)?.label}</b></div><div className="tag-season-buttons">{seasons.map(item=><button key={item.key} className={season===item.key?"active":""} onClick={()=>setSeason(item.key)}>{item.label}</button>)}</div><label className="tag-sun-slider"><span>06:00</span><input type="range" min="6" max="18" step=".25" value={hour} onChange={event=>setHour(Number(event.target.value))}/><span>18:00</span></label><p>Estimativa solar para São Paulo; orientação e sombras não substituem estudo técnico georreferenciado.</p></div></div>
     <aside className="tag-selected-card">{selected?<><div className="tag-selected-photo"><img src={photos[photoIndex]?.src||"/tag-aclimacao/apartamento.jpg"} alt={photos[photoIndex]?.title||"Apartamento do book"}/><span>IMAGEM ILUSTRATIVA DO BOOK</span></div><div className="tag-selected-copy"><span className="page-kicker">UNIDADE SELECIONADA</span><h2>{selected.number}</h2><p>{selected.floor} · {selected.bedrooms} dormitório{selected.bedrooms===1?"":"s"}</p><div className="tag-selected-facts"><span><Ruler size={14}/>{areaText(selected.area)} m²</span><span><BedDouble size={14}/>{categoryName[selected.category]}</span></div><strong>{brl(selected.price)}</strong><button className="tag-open-unit" onClick={()=>setDetailTab("planta")}>Abrir planta, fotos e modelo interno <Expand size={15}/></button></div></>:<div className="tag-empty-selection"><span className="tag-empty-icon"><ImageIcon size={21}/></span><b>Selecione uma unidade</b><p>Clique em uma unidade na maquete ou em um final da matriz para consultar a planta e as imagens do book.</p></div>}</aside>
    </section>
    <section className="tag-mirror-card"><header><div><span className="page-kicker">ESPELHO INTERATIVO · ORDEM DO DOCUMENTO</span><h2>Matriz por pavimento e final</h2></div><span>Selecione um final para ver os detalhes da unidade</span></header><div className="tag-mirror-scroll"><table><thead><tr><th>Pavimento</th>{Array.from({length:18},(_,index)=><th key={index}>{String(index+1).padStart(2,"0")}</th>)}</tr></thead><tbody>{rowsForMirror.map(row=><tr key={row.floor} className={row.floor==="Térreo"?"tag-ground-row":row.floor==="Subsolo"?"tag-basement-row":""}><th>{floorName(row.floor)}</th>{row.units.map((raw,index)=>{const key=row.floor+"|"+(index+1);if(!raw)return <td key={key}><span className="tag-empty-cell"/></td>;const record=allUnits.find(unit=>unit.key===key)!;const visible=filtered.some(unit=>unit.key===key);return <td key={key}><button className={"tag-mirror-unit "+(selected?.key===key?"selected":"")+(visible?"":" dimmed")} style={{background:categoryColor[raw.category]}} onClick={()=>choose(record)} title={record.number+" · "+areaText(raw.area)+" m² · "+categoryName[raw.category]}><b>{String(index+1).padStart(2,"0")}</b><small>{areaText(raw.area)}</small></button></td>})}</tr>)}</tbody></table></div><footer><span>{allUnits.length} unidades · {allUnits.filter(unit=>unit.category!=="p").length} comerciais · {allUnits.filter(unit=>unit.category==="p").length} permutas</span><span>Informações organizadas conforme o espelho do TAG.</span></footer></section>

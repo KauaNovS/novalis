@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./design-system.css";
 import { Providers } from "./providers";
 import RouteGuard from "@/components/layout/RouteGuard";
 
