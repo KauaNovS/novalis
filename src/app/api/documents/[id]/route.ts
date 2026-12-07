@@ -8,6 +8,15 @@ import { get } from '@vercel/blob';
 
 export const runtime = 'nodejs';
 
+const PUBLIC_TOWN_MATERIALS = new Set([
+  '/town-residences/book/town-residences-book.pdf',
+  '/town-residences/materials/memorial-padrao-residencial-r03.pdf',
+  '/town-residences/materials/memorial-kit-automacao-r01.pdf',
+  '/town-residences/materials/memorial-kit-conforto-r01.pdf',
+  '/town-residences/materials/memorial-kit-gourmet-r01.pdf',
+  '/town-residences/materials/memorial-kit-grill-r01.pdf',
+]);
+
 async function GETHandler(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const user = await getUserFromRequest(req);
   if (!user) return NextResponse.json({ error: 'Não autenticado.' }, { status: 401 });
@@ -16,6 +25,7 @@ async function GETHandler(req: NextRequest, { params }: { params: Promise<{ id: 
   if (!document) return NextResponse.json({ error: 'Documento não encontrado.' }, { status: 404 });
   const allowed = user.role === 'MASTER' || (document.projectId ? await userHasProjectPermission(user.id, document.projectId, 'documents.read') : false);
   if (!allowed) return NextResponse.json({ error: 'Acesso não autorizado.' }, { status: 403 });
+  if (document.path && PUBLIC_TOWN_MATERIALS.has(document.path)) return NextResponse.redirect(new URL(document.path, req.url));
   if (!document.path || document.path.startsWith('/') || /^https?:\/\//i.test(document.path)) return NextResponse.json({ error: 'Este documento legado ainda não está em armazenamento privado.' }, { status: 410 });
   const blob = await get(document.path, { access: 'private', useCache: false });
   if (!blob || blob.statusCode !== 200) return NextResponse.json({ error: 'Arquivo não encontrado no armazenamento.' }, { status: 404 });

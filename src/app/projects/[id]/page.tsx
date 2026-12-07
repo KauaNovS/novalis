@@ -232,9 +232,13 @@ export default function ProjectDetailPage() {
     : "Tipologias não cadastradas";
 
   const destinations = [
-    { title: "Unidades e estoque", description: registeredUnits ? "Consulte a matriz de unidades cadastradas e seus detalhes." : "Abra a matriz do projeto ou importe o espelho para detalhar as unidades.", href: `/projects/${project.id}/matrix`, icon: Grid3X3, tone: "blue", meta: `${registeredUnits.toLocaleString("pt-BR")} cadastradas` },
-    { title: "Materiais do projeto", description: "Acesse documentos oficiais, memoriais, tabelas e apresentações.", href: `/projects/${project.id}/documents`, icon: FileText, tone: "green", meta: `${documentCount.toLocaleString("pt-BR")} documentos` },
-    { title: "Importar unidades", description: "Cadastre ou atualize o inventário a partir dos dados do empreendimento.", href: `/projects/${project.id}/import-units`, icon: Upload, tone: "violet", meta: "Gestão de inventário" },
+    { title: "Espelho de unidades", description: "Navegue pelos finais de cada pavimento e consulte as plantas de referência.", href: `/projects/${project.id}/mirror`, icon: Grid3X3, tone: "blue", meta: `${registeredUnits.toLocaleString("pt-BR")} unidades individualizadas` },
+    { title: "Tabela de preços", description: "Consulte os valores cadastrados por andar ou envie uma tabela vigente.", href: `/projects/${project.id}/prices`, icon: FileText, tone: "green", meta: "Consulta por pavimento" },
+    { title: "Galeria do projeto", description: "Book completo, áreas comuns, unidades e plantas em uma galeria ampliável.", href: `/projects/${project.id}/gallery`, icon: Building2, tone: "violet", meta: "Book + pranchas oficiais" },
+    { title: "Implantação", description: "Veja os recortes das pranchas de implantação do térreo e áreas de lazer.", href: `/projects/${project.id}/implantation`, icon: MapPin, tone: "blue", meta: "3 pavimentos ilustrados" },
+    { title: "Ficha técnica", description: "Consulte os dados do projeto transcritos do memorial e do book.", href: `/projects/${project.id}/technical-sheet`, icon: HardHat, tone: "green", meta: "Fonte identificada" },
+    { title: "Materiais e documentos", description: "Abra os arquivos oficiais privados e gerencie novas revisões.", href: `/projects/${project.id}/documents`, icon: FileText, tone: "violet", meta: `${documentCount.toLocaleString("pt-BR")} documentos privados` },
+    { title: "Gerenciar unidades", description: "Importe ou atualize unidades quando receber um espelho comercial vigente.", href: `/projects/${project.id}/import-units`, icon: Upload, tone: "blue", meta: "Área de gestão" },
   ];
 
   return (
