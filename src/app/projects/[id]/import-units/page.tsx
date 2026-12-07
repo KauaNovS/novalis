@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Upload, FileJson } from "lucide-react";
+import PortfolioProjectHeader from "@/components/projects/PortfolioProjectHeader";
 
 export default function ImportUnitsPage() {
   const { id } = useParams();
@@ -81,7 +82,9 @@ export default function ImportUnitsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
+    <main className="catalog-page">
+      <PortfolioProjectHeader projectId={String(id)} />
+      <div className="project-onboarding portfolio-project-subpage">
       <div className="max-w-4xl mx-auto">
         {/* Voltar */}
         <button
@@ -164,6 +167,7 @@ export default function ImportUnitsPage() {
             </button>
           </form>
         </div>
+      </div>
       </div>
     </main>
   );

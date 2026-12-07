@@ -14,6 +14,7 @@ import {
   BookOpen,
   Presentation,
 } from "lucide-react";
+import PortfolioProjectHeader from "@/components/projects/PortfolioProjectHeader";
 
 interface ProjectDocument {
   id: string;
@@ -141,7 +142,9 @@ export default function ProjectDocumentsPage() {
   const isImage = (doc: ProjectDocument) => doc.mimeType.startsWith("image/");
 
   return (
-    <main className="min-h-screen bg-[#0f0f0f] p-6 md:p-8">
+    <main className="catalog-page">
+      <PortfolioProjectHeader projectId={String(id)} />
+      <div className="project-onboarding portfolio-project-subpage">
       <div className="max-w-6xl mx-auto">
         {/* Topo */}
         <div className="flex items-center justify-between mb-6">
@@ -256,6 +259,7 @@ export default function ProjectDocumentsPage() {
         )}
       </div>
 
+      </div>
       {/* Modal de Upload */}
       {showUpload && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
